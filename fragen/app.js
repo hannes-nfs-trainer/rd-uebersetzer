@@ -126,11 +126,13 @@ function speichere(f, wert) {
 }
 
 function ergebnis(f, wert) {
-  const ziel = f.springe?.[wert[0]];
+  const ziel = f.springe?.[wert[0]] || f.weiter;
   const next = ziel ? fragen.find(x => x.id === ziel) : fragen[fragen.indexOf(f) + 1];
+  const extra = Object.entries(f.angebot || {}).filter(([a]) => wert.includes(a)).map(([, id]) => fragen.find(x => x.id === id));
   zeige(el('div', { class: 'ergebnis' + (istWarnung(f, wert) ? ' warn' : ''), role: 'status' },
       el('p', {}, f.kurz), el('p', { class: 'gross' }, alsText(f, wert))),
     el('div', { class: 'stapel' },
+      ...extra.map(x => el('button', { class: 'haupt', klick: () => stelle(x) }, `Zum Reiter ${daten.bereiche.find(b => b.id === x.bereich).name}`)),
       next ? el('button', { class: 'haupt', klick: () => stelle(next) }, `Weiter: ${next.kurz}`) : null,
       el('button', { klick: () => stelle(f) }, 'Frage noch einmal stellen'),
       el('button', { klick: liste }, 'Andere Frage wählen')));
@@ -151,7 +153,8 @@ function koerper(tippe) {
       ['arm_' + li, '<path d="M44 80 L26 88 L12 190 L30 194 L46 120 Z"/>'],
       ['arm_' + re, '<path d="M116 80 L134 88 L148 190 L130 194 L114 120 Z"/>'],
       vorne ? ['brust', '<path d="M46 78 L114 78 L112 132 L48 132 Z"/>'] : ['ruecken', '<path d="M46 78 L114 78 L110 176 L50 176 Z"/>'],
-      vorne ? ['bauch', '<path d="M48 132 L112 132 L110 176 L50 176 Z"/>'] : null,
+      ...(vorne ? [['bauch_ro', '<path d="M48 132H80V154H49Z"/>'], ['bauch_lo', '<path d="M80 132H112L111 154H80Z"/>'],
+        ['bauch_ru', '<path d="M49 154H80V176H50Z"/>'], ['bauch_lu', '<path d="M80 154H111L110 176H80Z"/>']] : []),
       ['becken', '<path d="M50 176 L110 176 L116 212 L44 212 Z"/>'],
       ['bein_' + li, '<path d="M44 212 L79 212 L74 350 L50 350 Z"/>'],
       ['bein_' + re, '<path d="M81 212 L116 212 L110 350 L86 350 Z"/>'],
@@ -163,7 +166,16 @@ function koerper(tippe) {
     fig.querySelectorAll('[data-r]').forEach(p => p.addEventListener('click', () => tippe(p.dataset.r)));
     return fig;
   };
-  return el('div', { class: 'koerper' }, figur(true), figur(false));
+  // Vergrößerte Ausschnitte, damit kleine Stellen auch mit Handschuhen zu treffen sind
+  const detail = (titel, formen) => {
+    const fig = el('figure', { lang: 'de' });
+    fig.innerHTML = `<svg viewBox="0 0 130 104" aria-hidden="true">${formen.map(([r, d]) => `<path data-r="${r}" d="${d}"/>`).join('')}</svg><figcaption class="leise">${titel}</figcaption>`;
+    fig.querySelectorAll('[data-r]').forEach(p => p.addEventListener('click', () => tippe(p.dataset.r)));
+    return fig;
+  };
+  return el('div', {}, el('div', { class: 'koerper' }, figur(true), figur(false)), el('div', { class: 'koerper' },
+    detail('Kopf von vorne', [['ohr_r', 'M32 34C12 24 8 44 14 62C18 76 28 80 35 72Z'], ['ohr_l', 'M98 34C118 24 122 44 116 62C112 76 102 80 95 72Z'], ['kopf', 'M65 7C88 7 96 26 95 50C94 76 80 98 65 98S36 76 35 50C34 26 42 7 65 7Z'], ['nase', 'M65 34L82 72Q65 82 48 72Z']]),
+    detail('Bauch von vorne', [['bauch_ro', 'M10 6H65V52H12Z'], ['bauch_lo', 'M65 6H120L118 52H65Z'], ['bauch_ru', 'M12 52H65V98H16Z'], ['bauch_lu', 'M65 52H118L114 98H65Z']])));
 }
 
 (async () => {

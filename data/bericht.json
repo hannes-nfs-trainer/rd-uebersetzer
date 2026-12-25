@@ -124,6 +124,76 @@
   ]
  },
  {
+  "name": "Brustschmerz",
+  "themen": [
+   {
+    "thema": "Gefühl in der Brust",
+    "fragen": "6.1",
+    "tafel": "th_gefuehl"
+   },
+   {
+    "thema": "Fläche",
+    "fragen": "6.2",
+    "tafel": "th_flaeche"
+   },
+   {
+    "thema": "Dauer",
+    "fragen": "6.3",
+    "tafel": "th_dauer"
+   },
+   {
+    "thema": "Zieht wohin",
+    "fragen": "6.4",
+    "tafel": "th_zieht"
+   },
+   {
+    "thema": "Begleitbeschwerden",
+    "fragen": "6.5",
+    "tafel": "th_begleit"
+   },
+   {
+    "thema": "Bei Anstrengung",
+    "fragen": "6.6",
+    "tafel": "th_ja.th_belastung"
+   },
+   {
+    "thema": "Beim Einatmen",
+    "fragen": "6.7",
+    "tafel": "th_ja.th_atmen"
+   },
+   {
+    "thema": "Beim Drücken",
+    "fragen": "6.8",
+    "tafel": "th_ja.th_druecken"
+   },
+   {
+    "thema": "Beim Vorbeugen besser",
+    "fragen": "6.9",
+    "tafel": "th_ja.th_vorbeugen"
+   },
+   {
+    "thema": "Sodbrennen",
+    "fragen": "6.10",
+    "tafel": "th_ja.th_sodbrennen"
+   },
+   {
+    "thema": "Bein geschwollen",
+    "fragen": "6.11",
+    "tafel": "th_ja.th_bein"
+   },
+   {
+    "thema": "Verletzung",
+    "fragen": "6.12",
+    "tafel": "th_ja.th_verletzung"
+   },
+   {
+    "thema": "Wie früherer Herzinfarkt",
+    "fragen": "6.13",
+    "tafel": "th_ja.th_infarkt"
+   }
+  ]
+ },
+ {
   "name": "Vorgeschichte",
   "themen": [
    {

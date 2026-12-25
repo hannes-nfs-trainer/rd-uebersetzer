@@ -196,9 +196,15 @@
      "typ": "koerper",
      "antworten": [
       "kopf",
+      "nase",
+      "ohr_r",
+      "ohr_l",
       "nacken",
       "brust",
-      "bauch",
+      "bauch_ro",
+      "bauch_lo",
+      "bauch_ru",
+      "bauch_lu",
       "ruecken",
       "becken",
       "arm_l",
@@ -209,7 +215,10 @@
      "warnung_bei": [
       "nacken",
       "brust"
-     ]
+     ],
+     "angebot": {
+      "brust": "6.1"
+     }
     },
     {
      "id": "3.3",
@@ -288,7 +297,291 @@
       "haltung",
       "medikamente",
       "nichts"
-     ]
+     ],
+     "weiter": "4.1"
+    }
+   ]
+  },
+  {
+   "id": "thorax",
+   "name": "Brustschmerz",
+   "fragen": [
+    {
+     "id": "6.1",
+     "kurz": "Gefühl in der Brust",
+     "typ": "mehrere",
+     "antworten": [
+      "th_druck",
+      "brennend",
+      "stechend",
+      "reissend"
+     ],
+     "warnung_bei": [
+      "th_druck",
+      "reissend"
+     ],
+     "hinweis": {
+      "th_druck": [
+       "herz"
+      ],
+      "brennend": [
+       "andere"
+      ],
+      "stechend": [
+       "andere"
+      ],
+      "reissend": [
+       "gefahr"
+      ]
+     }
+    },
+    {
+     "id": "6.2",
+     "kurz": "Fläche",
+     "typ": "eine",
+     "antworten": [
+      "th_gross",
+      "th_klein"
+     ],
+     "warnung_bei": [
+      "th_gross"
+     ],
+     "hinweis": {
+      "th_gross": [
+       "herz"
+      ],
+      "th_klein": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "6.3",
+     "kurz": "Dauer",
+     "typ": "eine",
+     "antworten": [
+      "th_sek",
+      "th_u20",
+      "th_ue20"
+     ],
+     "warnung_bei": [
+      "th_ue20"
+     ],
+     "hinweis": {
+      "th_sek": [
+       "andere"
+      ],
+      "th_ue20": [
+       "herz"
+      ]
+     }
+    },
+    {
+     "id": "6.4",
+     "kurz": "Zieht wohin",
+     "typ": "mehrere",
+     "antworten": [
+      "nein",
+      "arm_l",
+      "arm_r",
+      "kiefer",
+      "ruecken",
+      "oberbauch"
+     ],
+     "warnung_bei": [
+      "arm_l",
+      "arm_r",
+      "kiefer",
+      "ruecken",
+      "oberbauch"
+     ],
+     "hinweis": {
+      "arm_l": [
+       "herz"
+      ],
+      "arm_r": [
+       "herz"
+      ],
+      "kiefer": [
+       "herz"
+      ],
+      "ruecken": [
+       "gefahr"
+      ],
+      "oberbauch": [
+       "herz"
+      ]
+     }
+    },
+    {
+     "id": "6.5",
+     "kurz": "Begleitbeschwerden",
+     "typ": "mehrere",
+     "antworten": [
+      "atemnot",
+      "schweiss",
+      "uebelerbr",
+      "herzrasen",
+      "th_bluthusten",
+      "th_husten",
+      "fieber",
+      "keineweiteren"
+     ],
+     "warnung_bei": [
+      "atemnot",
+      "schweiss",
+      "uebelerbr",
+      "th_bluthusten"
+     ],
+     "hinweis": {
+      "atemnot": [
+       "herz",
+       "gefahr"
+      ],
+      "schweiss": [
+       "herz"
+      ],
+      "uebelerbr": [
+       "herz"
+      ],
+      "th_bluthusten": [
+       "gefahr"
+      ],
+      "th_husten": [
+       "andere"
+      ],
+      "fieber": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "6.6",
+     "kurz": "Bei Anstrengung",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "herz"
+      ]
+     }
+    },
+    {
+     "id": "6.7",
+     "kurz": "Beim Einatmen",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "andere",
+       "gefahr"
+      ]
+     }
+    },
+    {
+     "id": "6.8",
+     "kurz": "Beim Drücken",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "hinweis": {
+      "ja": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "6.9",
+     "kurz": "Beim Vorbeugen besser",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "hinweis": {
+      "ja": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "6.10",
+     "kurz": "Sodbrennen",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "hinweis": {
+      "ja": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "6.11",
+     "kurz": "Bein geschwollen",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "gefahr"
+      ]
+     }
+    },
+    {
+     "id": "6.12",
+     "kurz": "Verletzung",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "gefahr"
+      ]
+     }
+    },
+    {
+     "id": "6.13",
+     "kurz": "Wie früherer Herzinfarkt",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "herz"
+      ]
+     }
     }
    ]
   },

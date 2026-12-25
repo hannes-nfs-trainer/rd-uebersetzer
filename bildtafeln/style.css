@@ -1,5 +1,5 @@
 :root{color-scheme:light dark;--grund:light-dark(#fff,#0c0d10);--i:light-dark(#14161c,#f4f4f0);--w:light-dark(#fff,#1d2027);--r:light-dark(#d8182a,#ff5a63);--b:light-dark(#1467c8,#66adff);--linie:light-dark(#b9bdc6,#4a505c);--leise:light-dark(#4b505b,#c0c4cd);--gelb:#ffd400;
---start:#ffd400;--symptome:#ff8a5c;--schmerz:#ff7d92;--anamnese:#6cc5ff;--massnahmen:#5fdcc0;--transport:#c3a6ff}
+--start:#ffd400;--symptome:#ff8a5c;--schmerz:#ff7d92;--thorax:#b9dc4f;--anamnese:#6cc5ff;--massnahmen:#5fdcc0;--transport:#c3a6ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -13,7 +13,7 @@ h1,h2,h3,p,ul,figure{margin:0;padding:0}
 
 
 #buch{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr) 50px;padding-top:env(safe-area-inset-top)}
-[data-kapitel=start]{--k:var(--start)}[data-kapitel=symptome]{--k:var(--symptome)}[data-kapitel=schmerz]{--k:var(--schmerz)}[data-kapitel=anamnese]{--k:var(--anamnese)}[data-kapitel=massnahmen]{--k:var(--massnahmen)}[data-kapitel=transport]{--k:var(--transport)}
+[data-kapitel=start]{--k:var(--start)}[data-kapitel=symptome]{--k:var(--symptome)}[data-kapitel=schmerz]{--k:var(--schmerz)}[data-kapitel=thorax]{--k:var(--thorax)}[data-kapitel=anamnese]{--k:var(--anamnese)}[data-kapitel=massnahmen]{--k:var(--massnahmen)}[data-kapitel=transport]{--k:var(--transport)}
 header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px}
 header button{min-height:48px;padding:0 12px;font-weight:700;border-radius:10px}
 #neu{color:var(--r)}
@@ -43,7 +43,7 @@ header button{min-height:48px;padding:0 12px;font-weight:700;border-radius:10px}
 #register button[aria-current]{margin-right:0;box-shadow:inset 6px 0 0 #14161c}
 #register span{writing-mode:vertical-rl;font-weight:700;font-size:14px;padding-block:6px}
 #register button[aria-current] span{font-weight:800}
-[data-kap=start]{--k:var(--start)}[data-kap=symptome]{--k:var(--symptome)}[data-kap=schmerz]{--k:var(--schmerz)}[data-kap=anamnese]{--k:var(--anamnese)}[data-kap=massnahmen]{--k:var(--massnahmen)}[data-kap=transport]{--k:var(--transport)}
+[data-kap=start]{--k:var(--start)}[data-kap=symptome]{--k:var(--symptome)}[data-kap=schmerz]{--k:var(--schmerz)}[data-kap=thorax]{--k:var(--thorax)}[data-kap=anamnese]{--k:var(--anamnese)}[data-kap=massnahmen]{--k:var(--massnahmen)}[data-kap=transport]{--k:var(--transport)}
 footer{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:2px solid var(--linie)}
 footer button{width:84px;height:56px;border-radius:12px;background:var(--i);color:var(--grund);display:grid;place-items:center}
 footer button:disabled{opacity:.2}
@@ -93,3 +93,4 @@ dialog::backdrop{background:#000b}
 #leiste+footer{border-top:0}
 
 header button{font-size:15px;line-height:1.15;padding:0 8px}#wechsel{border:2px solid var(--linie)}
+.koerper.detail{flex:none;min-height:0;height:150px;margin-top:4px}.koerper .fest{fill:var(--linie);opacity:.45}

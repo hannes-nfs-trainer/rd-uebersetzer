@@ -13,6 +13,10 @@
    "name": "Schmerz"
   },
   {
+   "id": "thorax",
+   "name": "Brust"
+  },
+  {
    "id": "anamnese",
    "name": "Anamnese"
   },
@@ -278,6 +282,15 @@
      "id": "kopf"
     },
     {
+     "id": "nase"
+    },
+    {
+     "id": "ohr_r"
+    },
+    {
+     "id": "ohr_l"
+    },
+    {
      "id": "hals"
     },
     {
@@ -289,7 +302,16 @@
      "warnung": true
     },
     {
-     "id": "bauch"
+     "id": "bauch_ro"
+    },
+    {
+     "id": "bauch_lo"
+    },
+    {
+     "id": "bauch_ru"
+    },
+    {
+     "id": "bauch_lu"
     },
     {
      "id": "becken"
@@ -359,6 +381,15 @@
      "id": "kopf"
     },
     {
+     "id": "nase"
+    },
+    {
+     "id": "ohr_r"
+    },
+    {
+     "id": "ohr_l"
+    },
+    {
      "id": "hals",
      "warnung": true
     },
@@ -370,7 +401,16 @@
      "id": "brust"
     },
     {
-     "id": "bauch"
+     "id": "bauch_ro"
+    },
+    {
+     "id": "bauch_lo"
+    },
+    {
+     "id": "bauch_ru"
+    },
+    {
+     "id": "bauch_lu"
     },
     {
      "id": "becken"
@@ -466,6 +506,361 @@
     {
      "id": "nichts",
      "schliesst_aus": true
+    }
+   ]
+  },
+  {
+   "id": "th_gefuehl",
+   "kapitel": "thorax",
+   "kurz": "Gefühl in der Brust",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "th_druck",
+     "hinweis": [
+      "herz"
+     ],
+     "warnung": true
+    },
+    {
+     "id": "brennend",
+     "hinweis": [
+      "andere"
+     ]
+    },
+    {
+     "id": "stechend",
+     "hinweis": [
+      "andere"
+     ]
+    },
+    {
+     "id": "reissend",
+     "hinweis": [
+      "gefahr"
+     ],
+     "warnung": true
+    }
+   ]
+  },
+  {
+   "id": "th_flaeche",
+   "kapitel": "thorax",
+   "kurz": "Fläche",
+   "typ": "wahl",
+   "mehrere": false,
+   "punkte": [
+    {
+     "id": "th_gross",
+     "hinweis": [
+      "herz"
+     ],
+     "warnung": true
+    },
+    {
+     "id": "th_klein",
+     "hinweis": [
+      "andere"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "th_dauer",
+   "kapitel": "thorax",
+   "kurz": "Dauer",
+   "typ": "wahl",
+   "mehrere": false,
+   "punkte": [
+    {
+     "id": "th_sek",
+     "hinweis": [
+      "andere"
+     ]
+    },
+    {
+     "id": "th_u20"
+    },
+    {
+     "id": "th_ue20",
+     "hinweis": [
+      "herz"
+     ],
+     "warnung": true
+    }
+   ]
+  },
+  {
+   "id": "th_zieht",
+   "kapitel": "thorax",
+   "kurz": "Zieht wohin",
+   "typ": "koerper",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "kopf"
+    },
+    {
+     "id": "nase"
+    },
+    {
+     "id": "ohr_r"
+    },
+    {
+     "id": "ohr_l"
+    },
+    {
+     "id": "hals",
+     "warnung": true,
+     "hinweis": [
+      "herz"
+     ]
+    },
+    {
+     "id": "nacken"
+    },
+    {
+     "id": "bauch_ro",
+     "warnung": true,
+     "hinweis": [
+      "herz"
+     ]
+    },
+    {
+     "id": "bauch_lo",
+     "warnung": true,
+     "hinweis": [
+      "herz"
+     ]
+    },
+    {
+     "id": "bauch_ru"
+    },
+    {
+     "id": "bauch_lu"
+    },
+    {
+     "id": "becken"
+    },
+    {
+     "id": "ruecken",
+     "warnung": true,
+     "hinweis": [
+      "gefahr"
+     ]
+    },
+    {
+     "id": "arm_r",
+     "warnung": true,
+     "hinweis": [
+      "herz"
+     ]
+    },
+    {
+     "id": "arm_l",
+     "warnung": true,
+     "hinweis": [
+      "herz"
+     ]
+    },
+    {
+     "id": "bein_r"
+    },
+    {
+     "id": "bein_l"
+    },
+    {
+     "id": "nein_keine_stelle",
+     "schliesst_aus": true
+    }
+   ],
+   "ohne": [
+    "brust"
+   ]
+  },
+  {
+   "id": "th_begleit",
+   "kapitel": "thorax",
+   "kurz": "Begleitbeschwerden",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "atemnot",
+     "hinweis": [
+      "herz",
+      "gefahr"
+     ],
+     "warnung": true
+    },
+    {
+     "id": "schweiss",
+     "hinweis": [
+      "herz"
+     ],
+     "warnung": true
+    },
+    {
+     "id": "uebelkeit",
+     "hinweis": [
+      "herz"
+     ],
+     "warnung": true
+    },
+    {
+     "id": "herzrasen"
+    },
+    {
+     "id": "th_bluthusten",
+     "hinweis": [
+      "gefahr"
+     ],
+     "warnung": true
+    },
+    {
+     "id": "th_husten",
+     "hinweis": [
+      "andere"
+     ]
+    },
+    {
+     "id": "fieber",
+     "hinweis": [
+      "andere"
+     ]
+    },
+    {
+     "id": "keine",
+     "schliesst_aus": true
+    }
+   ]
+  },
+  {
+   "id": "th_ja",
+   "kapitel": "thorax",
+   "kurz": "Kurze Fragen zur Brust",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "th_belastung",
+     "kurz": "Bei Anstrengung",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "herz"
+      ]
+     },
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "th_atmen",
+     "kurz": "Beim Einatmen",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "andere",
+       "gefahr"
+      ]
+     },
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "th_druecken",
+     "kurz": "Beim Drücken",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "th_vorbeugen",
+     "kurz": "Beim Vorbeugen besser",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "th_sodbrennen",
+     "kurz": "Sodbrennen",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "andere"
+      ]
+     }
+    },
+    {
+     "id": "th_bein",
+     "kurz": "Bein geschwollen",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "gefahr"
+      ]
+     },
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "th_verletzung",
+     "kurz": "Verletzung",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "gefahr"
+      ]
+     },
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "th_infarkt",
+     "kurz": "Wie früherer Herzinfarkt",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "hinweis_bei": {
+      "a_ja": [
+       "herz"
+      ]
+     },
+     "warnung_bei": [
+      "a_ja"
+     ]
     }
    ]
   },

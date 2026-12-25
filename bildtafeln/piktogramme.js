@@ -140,6 +140,23 @@ const PIKTO = {
 const ARM = 'M35 62Q21 65 19 86L9 156Q8 170 17 169Q24 168 25 158L37 104Z', BEIN = 'M38 180L64 188L61 278Q50 286 42 278Z';
 const spiegel = 'transform="translate(130 0) scale(-1 1)"';
 const KOERPER = [
-  { name: 'vorne', teile: [['kopf', 'M65 4C80 4 83 16 82 27C81 40 73 48 65 48S49 40 48 27C47 16 50 4 65 4Z'], ['hals', 'M55 46Q65 53 75 46V60H55Z'], ['brust', 'M38 63Q65 56 92 63L90 108H40Z'], ['bauch', 'M40 111H90L88 148H42Z'], ['becken', 'M42 151H88L92 178L65 185L38 178Z'], ['arm_r', ARM], ['arm_l', ARM, 1], ['bein_r', BEIN], ['bein_l', BEIN, 1]] },
+  { name: 'vorne', teile: [['kopf', 'M65 4C80 4 83 16 82 27C81 40 73 48 65 48S49 40 48 27C47 16 50 4 65 4Z'], ['hals', 'M55 46Q65 53 75 46V60H55Z'], ['brust', 'M38 63Q65 56 92 63L90 108H40Z'], ['bauch_ro', 'M40 111H64V129H41Z'], ['bauch_lo', 'M66 111H90L89 129H66Z'], ['bauch_ru', 'M41 131H64V148H42Z'], ['bauch_lu', 'M66 131H89L88 148H66Z'], ['becken', 'M42 151H88L92 178L65 185L38 178Z'], ['arm_r', ARM], ['arm_l', ARM, 1], ['bein_r', BEIN], ['bein_l', BEIN, 1]] },
   { name: 'hinten', teile: [['kopf', 'M65 4C80 4 83 16 82 27C82 34 79 38 77 42H53C51 38 48 34 48 27C47 16 50 4 65 4Z'], ['nacken', 'M54 44H76V60H54Z'], ['ruecken', 'M38 63Q65 56 92 63L88 148H42Z'], ['becken', 'M42 151H88L92 178L65 185L38 178Z'], ['arm_l', ARM], ['arm_r', ARM, 1], ['bein_l', BEIN], ['bein_r', BEIN, 1]] },
 ];
+// Vergrößerte Ausschnitte, damit kleine Stellen auch mit Handschuhen zu treffen sind
+const DETAILS = [
+  { name: 'Kopf von vorne', teile: [['ohr_r', 'M32 34C12 24 8 44 14 62C18 76 28 80 35 72Z'], ['ohr_l', 'M98 34C118 24 122 44 116 62C112 76 102 80 95 72Z'], ['kopf', 'M65 7C88 7 96 26 95 50C94 76 80 98 65 98S36 76 35 50C34 26 42 7 65 7Z'], ['nase', 'M65 34L82 72Q65 82 48 72Z']] },
+  { name: 'Bauch von vorne', teile: [['bauch_ro', 'M10 6H64V51H12Z'], ['bauch_lo', 'M66 6H120L118 51H66Z'], ['bauch_ru', 'M12 53H64V98H16Z'], ['bauch_lu', 'M66 53H118L114 98H66Z']] },
+];
+Object.assign(PIKTO, {
+  th_druck: PIKTO.drueckend, th_klein: bueste + o('r', 62, 80, 6) + l('r', 'M62 66V70M76 80H72M52 70L55 73', 4),
+  th_gross: bueste + `<ellipse cx="50" cy="83" rx="27" ry="13" fill="var(--r)"/>`,
+  th_sek: uhr(0, 12), th_u20: uhr(0, 120), th_ue20: uhr(0, 240),
+  th_husten: gross + augen + `<ellipse cx="62" cy="66" rx="10" ry="9" fill="var(--w)"/>` + l('b', 'M78 66H96M76 76L92 86M76 56L92 48', 5),
+  th_bluthusten: gross + augen + `<ellipse cx="62" cy="66" rx="10" ry="9" fill="var(--w)"/>` + tropfen('r', 84, 60, .7) + tropfen('r', 88, 84, .7) + tropfen('r', 70, 90, .6),
+  th_belastung: PIKTO.anstrengung, th_atmen: PIKTO.einatmen, th_druecken: PIKTO.druck,
+  th_vorbeugen: o('i', 60, 24, 10) + l('i', 'M52 40Q38 50 34 72H64L70 92', 11) + l('i', 'M52 44L70 60', 7) + l('b', 'M14 46V92M14 84H46V92', 5) + l('r', 'M34 20Q46 6 60 8M52 2L61 8L55 16', 4),
+  th_sodbrennen: bueste + `<g transform="translate(35 62) scale(.3)">${flamme}</g>` + l('r', 'M50 62V48M44 53L50 46L56 53', 4),
+  th_bein: l('i', 'M30 8V88H42', 13) + l('i', 'M66 8V88H80', 13) + `<ellipse cx="66" cy="56" rx="17" ry="26" fill="var(--r)"/>`,
+  th_verletzung: bueste + blitz(50, 80, 1), th_infarkt: PIKTO.infarkt,
+});

@@ -53,4 +53,6 @@ button:active{background:var(--wahl)}
 .warn .gross{color:var(--rot)}
 #band{border-width:2px 0 0;border-radius:0;min-height:48px;padding:4px 10px;display:flex;align-items:center;font-size:15px}
 #leiste{border-top:0!important}
-.koerper+.antworten{grid-template-columns:1fr 1fr;gap:10px}
+div:has(>.koerper)+.antworten{grid-template-columns:1fr 1fr;gap:10px}
+.fertig{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--bg)}
+.fertig[disabled]{position:static}

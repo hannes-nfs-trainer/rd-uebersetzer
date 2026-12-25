@@ -58,10 +58,12 @@ const kachel = (t, p) => {
   return `<button class="kachel" data-wahl="${p.id}" aria-pressed="${!!e}">${bild(p.id)}<span class="txt">${paar(p.id)}</span></button>`;
 };
 function koerper(t) {
-  const figur = k => `<figure><svg viewBox="0 0 130 288" role="group" aria-label="Körper ${k.name}">${k.teile.map(([id, d, sp]) =>
-    `<path d="${d}" ${sp ? spiegel : ''} data-wahl="${id}" role="button" tabindex="0" aria-label="${esc(de(id))}" aria-pressed="${!!eintrag(t, id)}"/>`).join('')}</svg><figcaption lang="de">${k.name}</figcaption></figure>`;
+  const da = id => t.punkte.some(p => p.id === id);
+  const figur = h => k => `<figure><svg viewBox="0 0 130 ${h}" role="group" aria-label="Körper ${k.name}">${k.teile.map(([id, d, sp]) =>
+    !da(id) ? `<path d="${d}" class="fest"/>` : `<path d="${d}" ${sp ? spiegel : ''} data-wahl="${id}" role="button" tabindex="0" aria-label="${esc(de(id))}" aria-pressed="${!!eintrag(t, id)}"/>`).join('')}</svg><figcaption lang="de">${k.name}</figcaption></figure>`;
   const gewaehlt = Object.keys(antworten[t.id] || {}).filter(p => t.punkte.some(q => q.id === p && !q.schliesst_aus));
-  return `<div class="koerper" dir="ltr">${KOERPER.map(figur).join('')}</div>
+  return `<div class="koerper" dir="ltr">${KOERPER.map(figur(288)).join('')}</div>
+    <div class="koerper detail" dir="ltr">${DETAILS.map(figur(104)).join('')}</div>
     <div class="chips">${gewaehlt.map(p => `<button data-wahl="${p}">${paar(p)}<i aria-hidden="true">×</i></button>`).join('')}</div>
     <div class="extras eins">${t.punkte.filter(p => p.schliesst_aus).map(p => `<button data-wahl="${p.id}" aria-pressed="${!!eintrag(t, p.id)}">${paar(p.id)}</button>`).join('')}</div>`;
 }

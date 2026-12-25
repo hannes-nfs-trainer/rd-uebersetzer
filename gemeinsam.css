@@ -27,3 +27,5 @@ dialog.ez-bericht[open]{display:flex;flex-direction:column}
 dialog.ez-klein{margin:auto;width:min(420px,92vw);border-radius:16px;padding:20px}
 .ez-klein h2{margin:0 0 6px;font-size:24px}.ez-klein p{margin:0}
 .ez-klein button{width:100%;margin-top:12px}
+.ez .ez-ordnung{margin-top:14px;padding:4px 14px 6px;background:var(--ez-f);border:2px solid var(--ez-b);border-radius:12px}
+.ez .ez-ordnung h2{margin:8px 0}.ez .ez-ordnung h3{margin-top:12px}.ez .ez-ordnung p{margin:2px 0}.ez .ez-ordnung b{display:block}.ez .ez-ordnung .ez-hinweis{margin:14px 0 8px}

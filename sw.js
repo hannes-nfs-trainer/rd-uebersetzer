@@ -2,7 +2,7 @@
 // Bei jeder Änderung an Inhalten oder Code die Versionsnummer erhöhen.
 const V = 'rd-uebersetzer-1';
 const DATEIEN = ['./', 'index.html', 'gemeinsam.js', 'gemeinsam.css', 'manifest.json', 'icon-180.png', 'icon-512.png',
-  'data/sprachen.json', 'data/bericht.json',
+  'data/sprachen.json', 'data/bericht.json', 'data/hinweise.json',
   'fragen/', 'fragen/style.css', 'fragen/app.js', 'fragen/data/fragen.json',
   'fragen/data/texte.de.json', 'fragen/data/texte.en.json', 'fragen/data/texte.ar.json',
   'bildtafeln/', 'bildtafeln/style.css', 'bildtafeln/app.js', 'bildtafeln/piktogramme.js', 'bildtafeln/data/tafeln.json',
