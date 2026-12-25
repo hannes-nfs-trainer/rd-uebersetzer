@@ -1,13 +1,12 @@
 /* Ruhige, neutrale Flächen. Farbe nur als schmale Kante je Bereich, Rot nur für Warnhinweise.
    Groß ist nur, was der Patient liest. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101417);--flaeche:light-dark(#fff,#1a2025);--text:light-dark(#0f1c26,#f1f5f8);--leise:light-dark(#475763,#b0bec8);--rand:light-dark(#c5ccd1,#454f57);--blau:light-dark(#2f5f86,#9dbdd6);--aufblau:light-dark(#fff,#10202c);--rot:light-dark(#a83832,#eba49d);--rotbg:light-dark(#fbf0ef,#2f1e1d);--wahl:light-dark(#e3ebf1,#2a3943)}
-[data-b=start]{--k:light-dark(#8c7c47,#bfb185)}
-[data-b=beschwerde]{--k:light-dark(#9c6f52,#cda58c)}
-[data-b=schmerz]{--k:light-dark(#98626c,#cb9ea6)}
-[data-b=thorax]{--k:light-dark(#737d4d,#b2bb8f)}
-[data-b=vorgeschichte],[data-b=kontra]{--k:light-dark(#527796,#9ab8cf)}
-[data-b=massnahmen]{--k:light-dark(#4d7f73,#97c0b6)}
-[data-b=transport]{--k:light-dark(#766b93,#b5abcd)}
+[data-b=start]{--k:light-dark(#6f6030,#bfb185);--hell:#f6f0de}
+[data-b=beschwerde]{--k:light-dark(#86563a,#cda58c);--hell:#f8ebe2}
+[data-b=schmerz],[data-b=thorax]{--k:light-dark(#864b57,#cb9ea6);--hell:#f8e8eb}
+[data-b=vorgeschichte],[data-b=kontra]{--k:light-dark(#3a6081,#9ab8cf);--hell:#e4eef6}
+[data-b=massnahmen]{--k:light-dark(#33665a,#97c0b6);--hell:#e1f0ec}
+[data-b=transport]{--k:light-dark(#5d517c,#b5abcd);--hell:#ece8f5}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -36,24 +35,47 @@ main{flex:1;min-height:0;overflow:hidden auto;outline:0;display:flex;flex-direct
 .sprachen small{display:block;font-size:13px;color:var(--leise)}
 .start>button{margin-top:8px;text-align:center}
 
-/* Liste der Fragen, nur für das Personal */
-.reiter{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
-.unterreiter{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.reiter button,.unterreiter button{min-height:44px;padding:4px;text-align:center;font-size:14px;line-height:1.15;border-bottom:3px solid var(--k)}
-.reiter [aria-current],.unterreiter [aria-current]{background:color-mix(in oklab,var(--flaeche),var(--k) 16%);border-color:var(--k);font-weight:700}
-.blatt{display:flex;flex-direction:column;gap:12px}
-.gruppe{display:flex;flex-direction:column;gap:5px}
-.hauptfrage{width:100%;padding:4px 12px;font-size:calc(var(--p,15px) + 2px);line-height:1.2;font-weight:700;border-left:5px solid var(--k)}
-.unterfragen{display:grid;grid-template-columns:repeat(var(--sp,2),minmax(0,1fr));grid-auto-rows:1fr;gap:5px;margin-left:18px}
-.unterfrage{min-height:46px;padding:3px 10px;font-size:var(--p,15px);line-height:1.2;background:none}
-.gruppe span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;font-weight:600;line-height:1.2;margin-top:2px;color:var(--blau)}
-.da{background:var(--wahl)}
-.gruppe .warn span{color:var(--rot)}
+/* Übersicht und Themen, nur für das Personal. --k ist die Schriftfarbe des Themas, --hell seine Fläche. */
+[data-b]{--ton-bg:light-dark(var(--hell),color-mix(in oklab,var(--flaeche),var(--k) 17%))}
+.symbol{flex:none;display:grid}
+.symbol svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.uebersicht{flex:1 0 auto;display:flex;flex-direction:column;gap:13px;padding:2px 4px 6px}
+.titel{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.titel h1{margin:0;font-size:19.5px}
+.sprachwahl{flex:none;min-height:46px;border:0;border-radius:23px;background:var(--wahl);font-weight:600}
+.schritte{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px;line-height:1.3;color:var(--leise)}
+.schritte b{display:block;color:var(--blau)}
+.letzte{margin:0;overflow-wrap:anywhere}
+.letzte small{display:block;font-size:14px;color:var(--leise)}
+.uebersicht small,.blatt small{line-height:1.3}
+.los{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;padding:12px 18px;border:0;border-radius:18px}
+.los b{display:block;font-size:19px}.los small{display:block;font-size:15px;font-weight:400}
+.themen{flex:1 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(128px,1fr);gap:12px}
+.themen button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:13px 14px;border:0;border-radius:18px;background:var(--ton-bg)}
+.themen .oben{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:14px;color:var(--k)}
+.themen svg{width:34px;height:34px;stroke-width:1.8}
+.themen span:last-child b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.themen small{display:block;font-size:14px;color:var(--leise);overflow-wrap:anywhere}
+.themenkopf{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--ton-bg)}
+.themenkopf h1{flex:1;min-width:0;margin:0;font-size:21px;overflow-wrap:anywhere}
+.themenkopf button{flex:none;width:50px;height:50px;padding:0;display:grid;place-items:center;border:0;border-radius:50%}
+.themenkopf b{flex:none;font-size:14px;color:var(--k)}
+.teile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.teile button{min-height:52px;text-align:center;font-weight:600;border-radius:14px}
+.teile [aria-current]{background:var(--ton-bg);border-color:var(--k)}
+.blatt{display:grid;gap:9px;padding-bottom:8px}
+.blatt button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:8px 16px;border-radius:16px;font-size:17px;font-weight:700;line-height:1.25}
+.blatt .unterfrage{margin-inline-start:16px;font-weight:500}
+.blatt .alle{border:0;background:var(--k);color:var(--bg)}
+.blatt small{display:block;font-size:15px;font-weight:600;color:var(--k)}
+.blatt .symbol{color:var(--k)}
+.blatt .warn small{color:var(--rot)}
 
 /* Frage an den Patienten */
 .patient{flex:1 0 auto;display:flex;flex-direction:column;gap:8px}
 .kopf{display:flex;align-items:center;gap:6px}
 .kopf .leise{margin:0 0 0 auto;min-width:0;text-align:right;font-size:12px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.kopf .leise b{display:block}
 .hoeren{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 12px;font-size:15px}
 .hoeren::before{content:"";width:22px;height:22px;background:var(--blau);-webkit-mask:var(--ton) center/contain no-repeat;mask:var(--ton) center/contain no-repeat;--ton:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l6 5V4L7 9Z'/%3E%3Cpath d='M16 8q3 4 0 8M19 5q5 7 0 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
 .hoeren.spielt{background:var(--wahl);border-color:var(--blau)}
@@ -74,8 +96,8 @@ main{flex:1;min-height:0;overflow:hidden auto;outline:0;display:flex;flex-direct
 .immer{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
 .immer button{min-height:54px;padding:4px 8px;font-size:17px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .immer small{font-size:12px}
-[data-sp="2"] .antworten>:last-child:nth-child(odd),[data-sp="3"] .antworten>:last-child:nth-child(3n+1),[data-sp="2"] .unterfragen>:last-child:nth-child(odd),[data-sp="3"] .unterfragen>:last-child:nth-child(3n+1){grid-column:1/-1}
-[data-sp="3"] .antworten>:last-child:nth-child(3n+2),[data-sp="3"] .unterfragen>:last-child:nth-child(3n+2){grid-column:span 2}
+[data-sp="2"] .antworten>:last-child:nth-child(odd),[data-sp="3"] .antworten>:last-child:nth-child(3n+1){grid-column:1/-1}
+[data-sp="3"] .antworten>:last-child:nth-child(3n+2){grid-column:span 2}
 .skala{flex:1 0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px}
 .skala button{min-height:56px;font-size:clamp(30px,6vh,60px);font-weight:800;text-align:center;padding:0;border-bottom-width:6px}
 .skala button:first-child{grid-column:span 2}
@@ -108,7 +130,8 @@ main{flex:1;min-height:0;overflow:hidden auto;outline:0;display:flex;flex-direct
 #band{display:flex;align-items:center;gap:6px;flex:1;min-width:0;min-height:32px;padding:3px 0;border:0;background:none;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--leise);scale:none}
 #band i{flex:none;font-style:normal;color:var(--text);padding:3px 8px;border-radius:8px;border:1px solid var(--rand)}
 #band i.warn{background:var(--rotbg);border-color:var(--rot)}
-#fuss nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#fuss nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding-top:0}
+#blaettern[hidden]+nav{padding-top:8px}
 #fuss nav button{padding:4px;font-size:14.5px;white-space:nowrap;text-align:center}
 #neu{color:var(--leise)}
 #zahl{display:inline-block;min-width:24px;padding:1px 6px;border-radius:12px;background:var(--wahl);font-size:13px}
@@ -145,6 +168,6 @@ dialog.klein{margin:auto;width:min(420px,92vw);border-radius:14px;padding:18px}
 .klein h2{margin:0 0 4px;font-size:18px;color:inherit}.klein p{margin:0}
 .klein button{width:100%;margin-top:10px}
 
-@media(max-height:500px){.patient{gap:4px}.skala{grid-template-columns:repeat(6,1fr)}.karten{flex-direction:row;flex-basis:190px}.koerper.detail{flex:1.9 1 0}.reiter{grid-template-columns:repeat(6,1fr)}#fuss{display:flex;gap:10px;align-items:center;padding-top:6px}#blaettern{padding:0;flex:1}#fuss nav{flex:1.4}#band{visibility:hidden}}
-@media(min-width:700px){.reiter{grid-template-columns:repeat(6,1fr)}.karten{flex-direction:row}.koerper.detail{flex:1.4 1 0}}
+@media(max-height:500px){.patient{gap:4px}.skala{grid-template-columns:repeat(6,1fr)}.karten{flex-direction:row;flex-basis:190px}.koerper.detail{flex:1.9 1 0}.themen{grid-template-columns:repeat(3,minmax(0,1fr))}#fuss{display:flex;gap:10px;align-items:center;padding-top:6px}#blaettern{padding:0;flex:1}#fuss nav{flex:1.4}#band{visibility:hidden}}
+@media(min-width:700px){.blatt{grid-template-columns:1fr 1fr}.blatt .alle{grid-column:1/-1}.blatt .unterfrage{margin:0}.themen{grid-template-columns:repeat(3,minmax(0,1fr))}.karten{flex-direction:row}.koerper.detail{flex:1.4 1 0}}
 @media(prefers-reduced-motion:reduce){*,dialog{transition:none!important}}

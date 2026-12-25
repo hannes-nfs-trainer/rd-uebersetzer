@@ -15,7 +15,7 @@ Die App läuft nach dem ersten Öffnen offline und sendet keine Antworten. Adres
 - `app.js`: Ablauf und Darstellung
 - `bericht.js`: Kurzbericht und „Brustschmerz einordnen“
 - `ton.js`: Vorlesen
-- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage, `reihe` stellt die Fragen eines Bereichs direkt nacheinander.
+- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage, `reihe` stellt die Fragen eines Bereichs direkt nacheinander. `sampler` ist die Reihenfolge für „Der Reihe nach fragen“, `text` und `symbol` gehören zur Fläche des Themas auf der Übersicht.
 - `data/texte.<sprache>.json`: Texte je Sprache
 - `data/bericht.json`: Reihenfolge und Kurztexte im Bericht. Jede neue Frage braucht hier einen Eintrag. `null` lässt eine Antwort in der Kurzfassung weg.
 - `data/hinweise.json`: Gruppen und Warntext der Übersicht „Brustschmerz einordnen“
