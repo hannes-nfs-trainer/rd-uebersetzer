@@ -4,23 +4,87 @@
   "name": "English",
   "deutsch": "Englisch",
   "dir": "ltr",
-  "stimme": "en-GB",
-  "zeichen": "🇬🇧"
+  "zeichen": "🇬🇧",
+  "ton": "ton/en-f2498a8c.bin"
+ },
+ {
+  "id": "fr",
+  "name": "Français",
+  "deutsch": "Französisch",
+  "dir": "ltr",
+  "zeichen": "🇫🇷",
+  "ton": "ton/fr-53b07f42.bin"
  },
  {
   "id": "ar",
   "name": "العربية",
   "deutsch": "Arabisch",
   "dir": "rtl",
-  "stimme": "ar-SA",
-  "zeichen": "ع"
+  "zeichen": "ع",
+  "ton": "ton/ar-8e7c72a5.bin"
+ },
+ {
+  "id": "uk",
+  "name": "Українська",
+  "deutsch": "Ukrainisch",
+  "dir": "ltr",
+  "zeichen": "🇺🇦",
+  "ton": "ton/uk-1e56f6a2.bin"
+ },
+ {
+  "id": "ru",
+  "name": "Русский",
+  "deutsch": "Russisch",
+  "dir": "ltr",
+  "zeichen": "🇷🇺",
+  "ton": "ton/ru-bbf498d1.bin"
+ },
+ {
+  "id": "tr",
+  "name": "Türkçe",
+  "deutsch": "Türkisch",
+  "dir": "ltr",
+  "zeichen": "🇹🇷",
+  "ton": "ton/tr-16e3a877.bin"
+ },
+ {
+  "id": "fa",
+  "name": "فارسی",
+  "deutsch": "Persisch",
+  "dir": "rtl",
+  "zeichen": "فا",
+  "ton": "ton/fa-e5e06909.bin"
+ },
+ {
+  "id": "ro",
+  "name": "Română",
+  "deutsch": "Rumänisch",
+  "dir": "ltr",
+  "zeichen": "🇷🇴",
+  "ton": "ton/ro-748e6df3.bin"
+ },
+ {
+  "id": "it",
+  "name": "Italiano",
+  "deutsch": "Italienisch",
+  "dir": "ltr",
+  "zeichen": "🇮🇹",
+  "ton": "ton/it-12985bea.bin"
+ },
+ {
+  "id": "es",
+  "name": "Español",
+  "deutsch": "Spanisch",
+  "dir": "ltr",
+  "zeichen": "🇪🇸",
+  "ton": "ton/es-aa25ab3d.bin"
  },
  {
   "id": "de",
   "name": "Deutsch",
   "deutsch": "Deutsch",
   "dir": "ltr",
-  "stimme": "de-DE",
-  "zeichen": "🇩🇪"
+  "zeichen": "🇩🇪",
+  "ton": "ton/de-add13019.bin"
  }
 ]

@@ -194,5 +194,19 @@
  "frage_7.11": "Bitte öffnen Sie den Mund.",
  "frage_7.12": "Bitte lächeln Sie und zeigen Sie die Zähne.",
  "frage_7.13": "Bitte strecken Sie beide Arme nach vorne und schließen Sie die Augen.",
- "frage_7.14": "Bitte drücken Sie meine Hände, so fest Sie können."
+ "frage_7.14": "Bitte drücken Sie meine Hände, so fest Sie können.",
+ "cannabis": "Cannabis (Gras, Haschisch)",
+ "kokain": "Kokain oder Crack",
+ "speed": "Speed (Amphetamin)",
+ "ecstasy": "Ecstasy (MDMA)",
+ "crystal": "Crystal Meth",
+ "opioide": "Heroin, Methadon oder Ähnliches",
+ "benzos": "Beruhigungsmittel oder Schlafmittel",
+ "ghb": "Liquid Ecstasy (GHB, GBL)",
+ "ketamin": "Ketamin",
+ "lsd": "LSD oder Pilze",
+ "lachgas": "Lachgas",
+ "spice": "Künstliches Cannabis (Spice)",
+ "frage_4.14": "Welche Drogen haben Sie genommen? Das ist wichtig, damit wir Sie richtig behandeln können.",
+ "frage_4.15": "Wann haben Sie die Drogen zuletzt genommen?"
 }

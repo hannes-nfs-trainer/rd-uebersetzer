@@ -1,19 +1,29 @@
 # Rettungsdienst-Übersetzer
 
-Prototyp für die Verständigung mit wachen Patienten. Inhalte und Übersetzungen sind ungeprüft und nicht für den echten Einsatz gedacht. Die App läuft nach dem ersten Öffnen offline und sendet keine Daten.
+Prototyp für die Verständigung mit wachen Patienten, die kein Deutsch sprechen. Das Personal wählt eine Frage, der Patient tippt die Antwort an. Inhalte und Übersetzungen sind ungeprüft und nicht für den echten Einsatz gedacht.
 
-- `index.html`: Auswahl von Version und Sprache
-- `fragen/`: Das Personal wählt eine Frage, der Patient tippt die Antwort an.
-- `bildtafeln/`: Personal und Patient schauen gemeinsam auf Bildtafeln.
-- `gemeinsam.js`: Stand des Einsatzes, Wechsel, gemeinsamer Bericht, „Neuer Einsatz“
+Die App läuft nach dem ersten Öffnen offline und sendet keine Antworten. Adresse: https://hannes-nfs-trainer.github.io/rd-uebersetzer/
+
+## Auf dem Handy installieren
+
+- iPhone (Safari): Teilen, dann „Zum Home-Bildschirm“.
+- Android (Chrome): „App auf diesem Handy installieren“ auf der Startseite antippen, oder im Menü mit den drei Punkten „App installieren“ wählen.
+- Danach einmal mit Internet offen lassen, bis unten „Vorlesen ist für alle Sprachen offline bereit“ steht (rund 25 MB, am besten im WLAN).
+
+## Aufbau
+
+- `app.js`: Ablauf und Darstellung
+- `bericht.js`: Kurzbericht und „Brustschmerz einordnen“
+- `ton.js`: Vorlesen
+- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage.
+- `data/texte.<sprache>.json`: Texte je Sprache
+- `data/bericht.json`: Reihenfolge und Kurztexte im Bericht. Jede neue Frage braucht hier einen Eintrag. `null` lässt eine Antwort in der Kurzfassung weg.
+- `data/hinweise.json`: Gruppen und Warntext der Übersicht „Brustschmerz einordnen“
+- `data/sprachen.json`: Sprachen und ihr Tonpaket
+- `ton/`: ein Tonpaket je Sprache, erzeugt mit `werkzeug/ton.py`
 
 ## Inhalte ändern
 
-- `fragen/data/fragen.json`, `bildtafeln/data/tafeln.json`: Fragen, Antworten, Warnhinweise
-- `*/data/texte.<sprache>.json`: Texte je Sprache
-- `data/bericht.json`: Reihenfolge im Bericht und welche Frage welcher Bildtafel entspricht. Jede neue Frage braucht hier einen Eintrag.
-- `data/bericht.json` enthält auch die Kurztexte des Berichts (`kurz`, `texte`); `null` lässt eine Antwort in der Kurzfassung weg.
-- `unter` ordnet eine spezifische Frage ihrer Hauptfrage zu, bei Kapiteln das Unterkapitel dem Oberkapitel.
-- `data/hinweise.json`: Gruppen und Warntext der Übersicht „Brustschmerz einordnen“. Welche Antwort in welche Gruppe gehört, steht als `hinweis` bei den Fragen und Tafeln.
-- `data/sprachen.json`: Sprachen. Eine neue Sprache braucht hier einen Eintrag und in beiden Versionen eine Textdatei, die auch in `sw.js` steht.
-- Nach jeder Änderung die Version `V` in `sw.js` erhöhen, sonst zeigen iPhones weiter den alten Stand.
+1. Texte in `data/` ändern. Eine neue Sprache braucht einen Eintrag in `data/sprachen.json`, eine Textdatei und das Kürzel in `sw.js`.
+2. Tonpakete der betroffenen Sprachen neu erzeugen. Fehlt zu einem Text der Ton, springt die Stimme des Geräts ein.
+3. Die Version `V` in `sw.js` erhöhen, sonst zeigen installierte Apps weiter den alten Stand.

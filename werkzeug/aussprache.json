@@ -1,0 +1,57 @@
+{
+ "fr": {
+  "Hôpital St. Josefskrankenhaus": "Hôpital Sankt Josefs Krankenhaus.",
+  "Hôpital Diakoniekrankenhaus": "Hôpital Diakonie Krankenhaus.",
+  "Hôpital Lorettokrankenhaus": "Hôpital Loretto Krankenhaus."
+ },
+ "es": {
+  "Hospital St. Josefskrankenhaus": "Hospital Sankt Josefs Krankenhaus.",
+  "Hospital Diakoniekrankenhaus": "Hospital Diakonie Krankenhaus.",
+  "Hospital Lorettokrankenhaus": "Hospital Loretto Krankenhaus."
+ },
+ "it": {
+  "Ospedale St. Josefskrankenhaus": "Ospedale Sankt Josefs Krankenhaus.",
+  "Ospedale Diakoniekrankenhaus": "Ospedale Diakonie Krankenhaus.",
+  "Ospedale Lorettokrankenhaus": "Ospedale Loretto Krankenhaus."
+ },
+ "ro": {
+  "Spitalul St. Josefskrankenhaus": "Spitalul Sankt Josefs Krankenhaus.",
+  "Spitalul Diakoniekrankenhaus": "Spitalul Diakonie Krankenhaus.",
+  "Spitalul Lorettokrankenhaus": "Spitalul Loretto Krankenhaus."
+ },
+ "tr": {
+  "St. Josefskrankenhaus Hastanesi": "Sankt Josefs Krankenhaus Hastanesi.",
+  "Diakoniekrankenhaus Hastanesi": "Diakonie Krankenhaus Hastanesi.",
+  "Lorettokrankenhaus Hastanesi": "Loretto Krankenhaus Hastanesi."
+ },
+ "en": {
+  "St. Josefskrankenhaus hospital": "Sankt Josefs Krankenhaus hospital.",
+  "Diakoniekrankenhaus hospital": "Diakonie Krankenhaus hospital.",
+  "Lorettokrankenhaus hospital": "Loretto Krankenhaus hospital."
+ },
+ "ru": {
+  "Университетская клиника Фрайбурга (Uniklinik)": "Университетская клиника Фрайбурга, Униклиник.",
+  "Больница St. Josefskrankenhaus": "Больница Санкт Йозефс Кранкенхаус.",
+  "Больница Diakoniekrankenhaus": "Больница Диакони Кранкенхаус.",
+  "Больница Lorettokrankenhaus": "Больница Лоретто Кранкенхаус."
+ },
+ "uk": {
+  "Університетська лікарня Фрайбурга (Uniklinik)": "Університетська лікарня Фрайбурга, Уніклінік.",
+  "Лікарня St. Josefskrankenhaus": "Лікарня Санкт Йозефс Кранкенхаус.",
+  "Лікарня Diakoniekrankenhaus": "Лікарня Діаконі Кранкенхаус.",
+  "Лікарня Lorettokrankenhaus": "Лікарня Лоретто Кранкенхаус."
+ },
+ "fa": {
+  "بیمارستان دانشگاهی فرایبورگ (Uniklinik)": "بیمارستان دانشگاهی فرایبورگ، یونی کلینیک.",
+  "بیمارستان St. Josefskrankenhaus": "بیمارستان سانکت یوزف.",
+  "بیمارستان Diakoniekrankenhaus": "بیمارستان دیاکونی.",
+  "بیمارستان Lorettokrankenhaus": "بیمارستان لورتو.",
+  "آسم یا بیماری مزمن ریه (COPD)": "آسم یا بیماری مزمن ریه.",
+  "اکستازی (MDMA)": "اکستازی.",
+  "اکستازی مایع (GHB، GBL)": "اکستازی مایع."
+ },
+ "ar": {
+  "إكستاسي (MDMA)": "إكستاسي.",
+  "إكستاسي سائل (GHB، GBL)": "إكستاسي سائل."
+ }
+}

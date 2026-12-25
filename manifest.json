@@ -1,1 +1,33 @@
-{"name":"Rettungsdienst-Übersetzer","short_name":"RD Übersetzer","lang":"de","start_url":"./","scope":"./","display":"standalone","background_color":"#0b4f8a","theme_color":"#0b4f8a","icons":[{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "id": "./",
+ "name": "Rettungsdienst-Übersetzer",
+ "short_name": "RD Übersetzer",
+ "description": "Fragen zum Antippen für Patienten, die kein Deutsch sprechen. Läuft ohne Internet.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f5f6",
+ "theme_color": "#f4f5f6",
+ "categories": [
+  "medical"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

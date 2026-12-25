@@ -1,12 +1,11 @@
 // Legt alles beim ersten Öffnen ab, danach läuft die App ohne Netz.
 // Bei jeder Änderung an Inhalten oder Code die Versionsnummer erhöhen.
-const V = 'rd-uebersetzer-3';
-const DATEIEN = ['./', 'index.html', 'gemeinsam.js', 'gemeinsam.css', 'manifest.json', 'icon-180.png', 'icon-512.png',
-  'data/sprachen.json', 'data/bericht.json', 'data/hinweise.json',
-  'fragen/', 'fragen/style.css', 'fragen/app.js', 'fragen/data/fragen.json',
-  'fragen/data/texte.de.json', 'fragen/data/texte.en.json', 'fragen/data/texte.ar.json',
-  'bildtafeln/', 'bildtafeln/style.css', 'bildtafeln/app.js', 'bildtafeln/piktogramme.js', 'bildtafeln/data/tafeln.json',
-  'bildtafeln/data/texte.de.json', 'bildtafeln/data/texte.en.json', 'bildtafeln/data/texte.ar.json'];
+// Die Tonpakete liegen getrennt im Speicher „rd-ton“ (siehe ton.js), damit sie nicht jedes Mal neu laden.
+const V = 'rd-uebersetzer-4';
+const SPRACHEN = ['de', 'en', 'fr', 'ar', 'uk', 'ru', 'tr', 'fa', 'ro', 'it', 'es'];
+const DATEIEN = ['./', 'index.html', 'app.js', 'bericht.js', 'ton.js', 'style.css', 'manifest.json',
+  'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
+  'data/sprachen.json', 'data/fragen.json', 'data/bericht.json', 'data/hinweise.json', ...SPRACHEN.map(s => `data/texte.${s}.json`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V)
   .then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

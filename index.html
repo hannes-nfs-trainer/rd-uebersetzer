@@ -4,51 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b4f8a">
+<meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101417" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="RD Übersetzer">
 <title>Rettungsdienst-Übersetzer</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="fragen/style.css">
-<style>
-fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-legend,h2{font-size:19px;font-weight:700;margin:0 0 8px;padding:0}
-label{position:relative;display:block;min-height:84px;padding:8px 12px;border:2px solid var(--rand);border-radius:12px;background:var(--flaeche);font-weight:700;font-size:21px;cursor:pointer}
-label span{display:block;font-weight:400;font-size:15px;line-height:1.3;color:var(--leise);margin-top:4px}
-label input{position:absolute;opacity:0}
-label{--v:light-dark(#0b4f8a,#7dbdf0);--vbg:light-dark(#dcebf8,#152c3f);border-color:var(--v)}label+label{--v:light-dark(#a34700,#ffb066);--vbg:light-dark(#ffe9d6,#3b2411)}label:has(:checked){background:var(--vbg);box-shadow:inset 0 0 0 3px var(--v)}
-label:has(:focus-visible){outline:4px solid var(--blau);outline-offset:2px}
-#sprachen{flex:1;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-auto-rows:minmax(58px,1fr);gap:8px}
-main>.leise{margin:8px 0 0;font-size:13px}main>h1{font-size:24px;margin:2px 0 8px}
-.sprache{display:flex;align-items:center;gap:10px;min-height:58px;padding:4px 10px;font-size:22px;font-weight:700;line-height:1.15}
-.sprache i{font-style:normal;font-size:32px;width:38px;flex:none;text-align:center}
-.sprache small{display:block;font-size:14px;font-weight:400;color:var(--leise)}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Rettungsdienst-Übersetzer</h1>
-  <fieldset><legend>Version</legend>
-    <label><input type="radio" name="version" value="fragen/" checked>Fragen<span>Du wählst eine Frage, der Patient tippt die Antwort an.</span></label>
-    <label><input type="radio" name="version" value="bildtafeln/">Bildtafeln<span>Ihr schaut gemeinsam auf Bilder.</span></label>
-  </fieldset>
-  <h2>Sprache des Patienten</h2>
-  <div class="stapel" id="sprachen"></div>
-  <p class="leise">Prototyp: Inhalte und Übersetzungen sind ungeprüft. Nicht im echten Einsatz verwenden.</p>
-</main>
-<script src="gemeinsam.js"></script>
-<script>
-Einsatz.lade('data/sprachen.json').then(liste => {
-  for (const s of liste) {
-    const b = document.createElement('button'); b.className = 'sprache';
-    b.innerHTML = '<i aria-hidden="true"></i><span><span></span><small></small></span>';
-    b.children[0].textContent = s.zeichen;
-    b.children[1].children[0].textContent = s.name; b.children[1].children[0].lang = s.id;
-    b.children[1].children[1].textContent = s.deutsch;
-    b.onclick = () => { Einsatz.setzeSprache(s.id); location.href = document.querySelector('input:checked').value; };
-    document.getElementById('sprachen').append(b);
-  }
-}).catch(() => { document.getElementById('sprachen').textContent = 'Die Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; });
-</script>
+<main id="inhalt" tabindex="-1"></main>
+<div id="fuss" lang="de" hidden>
+  <button id="band" aria-label="Bericht öffnen"></button>
+  <nav aria-label="Personal">
+    <button id="alle">Alle Fragen</button>
+    <button id="bericht">Bericht <b id="zahl">0</b></button>
+    <button id="neu">Neuer Einsatz</button>
+  </nav>
+</div>
+<script src="ton.js"></script>
+<script src="bericht.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

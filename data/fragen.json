@@ -794,7 +794,50 @@
       "alkohol",
       "drogen"
      ],
-     "unter": "4.10"
+     "folge": {
+      "drogen": "4.14"
+     },
+     "weiter": "7.1"
+    },
+    {
+     "id": "4.14",
+     "kurz": "Welche Drogen",
+     "typ": "mehrere",
+     "antworten": [
+      "cannabis",
+      "kokain",
+      "speed",
+      "ecstasy",
+      "crystal",
+      "opioide",
+      "benzos",
+      "ghb",
+      "ketamin",
+      "lsd",
+      "lachgas",
+      "spice",
+      "anderes"
+     ],
+     "warnung_bei": [
+      "opioide",
+      "benzos",
+      "ghb"
+     ],
+     "folge": {
+      "*": "4.15"
+     },
+     "unter": "4.11"
+    },
+    {
+     "id": "4.15",
+     "kurz": "Drogen zuletzt",
+     "typ": "eine",
+     "antworten": [
+      "u2h",
+      "h2_6",
+      "m6h"
+     ],
+     "unter": "4.11"
     }
    ]
   },
