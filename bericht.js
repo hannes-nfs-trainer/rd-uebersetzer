@@ -77,7 +77,7 @@ const Bericht = (() => {
       ${einordnung(alle)}
       ${alle.length ? `<details><summary>Einzelne Antworten ansehen und ändern (${alle.length})</summary>${aufbau.map(b => { const x = alle.filter(t => t.bereich === b.name); return x.length ? `<h3>${esc(b.name)}</h3>${x.map(zeile).join('')}` : ''; }).join('')}</details>` : ''}
       <button data-sprache>Sprache ändern</button>
-      <p class="leise">Prototyp mit ungeprüften Inhalten. Die Antworten bleiben nur auf diesem Gerät und verschwinden mit „Neuer Einsatz“ oder beim Schließen der App.</p></div>`;
+      <p class="leise">Prototyp mit ungeprüften Inhalten. Die Antworten bleiben nur auf diesem Gerät. „Neuer Einsatz“ löscht sie sofort, sonst löscht die App sie beim nächsten Öffnen nach 4 Stunden.</p></div>`;
   }
   return { bereite: x => ({ aufbau, hinweise, texte, fragen, antworten } = x), anzahl: () => themen().length, band, seite };
 })();

@@ -1,5 +1,5 @@
 // Ablauf und Darstellung. Alle Inhalte liegen in data/*.json.
-// Der Stand liegt nur auf diesem Gerät und nur bis zum Schließen der App (sessionStorage).
+// Der Einsatz liegt nur auf diesem Gerät (localStorage), höchstens HALTBAR lange nach der letzten Eingabe.
 const $ = s => document.querySelector(s);
 const main = $('#inhalt');
 let daten, sprachen, texte = {}, fragen, offen = null, installieren = null; // offen: Frage, die gerade zu sehen ist
@@ -7,8 +7,12 @@ let entwurf = null, weg = []; // entwurf: sichert eine angetippte, noch nicht be
 // lauf: Fragen, die gerade ohne Zwischenseite nacheinander kommen. heim: Seite, auf der es danach weitergeht
 const leer = () => ({ sprache: null, bereich: null, antworten: {}, vorlesen: false, lauf: null });
 let z = leer();
-try { z = { ...z, ...JSON.parse(sessionStorage.getItem('einsatz')) }; } catch { /* leer beginnen */ }
-const merken = () => { try { sessionStorage.setItem('einsatz', JSON.stringify(z)); } catch { /* kein Speicher */ } };
+const HALTBAR = 4 * 60 * 60 * 1000;
+const abgelaufen = () => !(Date.now() - z.stand < HALTBAR);
+try { z = { ...z, ...JSON.parse(localStorage.getItem('einsatz')) }; if (abgelaufen()) { z = leer(); localStorage.removeItem('einsatz'); } } catch { /* leer beginnen */ }
+const merken = () => { z.stand = Date.now(); try { localStorage.setItem('einsatz', JSON.stringify(z)); } catch { /* kein Speicher */ } };
+const vergiss = () => { entwurf = null; z = leer(); try { localStorage.removeItem('einsatz'); } catch { /* kein Speicher */ } };
+const hatAntworten = () => Object.keys(z.antworten).length > 0;
 const lade = async n => { const r = await fetch(n); if (!r.ok) throw Error(n); return r.json(); };
 
 function el(tag, eig = {}, ...kinder) {
@@ -49,7 +53,7 @@ function zeige(art, ...k) {
   main.replaceChildren(...k);
   main.scrollTop = 0;
   $('#fuss').hidden = !z.sprache || ort() === 'start';
-  zeigeStand();
+  zeigeStand(); bleibWach();
   k.filter(x => !('fest' in x.dataset)).forEach(x => blende(x, art));
 }
 
@@ -88,8 +92,9 @@ function zurueck(o) {
 addEventListener('popstate', () => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); (z.sprache && seite[ort()] || start)('zurueck'); });
 
 function start(art = 'neu') {
+  if (neuerStand && !hatAntworten()) return location.reload();
   offen = null; weg = []; nochmal = null; z.lauf = null;
-  const stand = el('p', { class: 'leise', id: 'tonstand', role: 'status' });
+  const stand = el('div', { class: 'leise', id: 'tonstand' });
   const appleTipp = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
   zeige(art, el('section', { class: 'start' },
     el('h1', {}, 'Rettungsdienst-Übersetzer'), el('h2', {}, 'Sprache des Patienten'),
@@ -100,11 +105,18 @@ function start(art = 'neu') {
     stand, el('p', { class: 'leise' }, 'Prototyp: Inhalte und Übersetzungen sind ungeprüft. Nicht im echten Einsatz verwenden.')));
   zeigeTonstand();
 }
-let geladen = null;
+// Einmaliges Laden für den Betrieb ohne Internet
+let geladen = null; // { zahl, gesamt, stockt, voll } aus ton.js
 function zeigeTonstand() {
-  const e = $('#tonstand'); if (!e || geladen === null) return;
-  e.textContent = geladen === sprachen.length ? 'Vorlesen ist für alle Sprachen offline bereit.' : `Vorlesen offline: ${geladen} von ${sprachen.length} Sprachen geladen.`;
+  const e = $('#tonstand'); if (!e) return;
+  const g = geladen, anteil = g && Math.floor(100 * g.zahl / g.gesamt);
+  if (!g) return navigator.connection?.saveData ? e.replaceChildren(el('button', { klick: ladeTon }, 'Alle Sprachen für offline laden (30 MB)')) : undefined;
+  if (g.zahl === g.gesamt) return e.replaceChildren('Alles geladen: Die App und alle Sprachen sind ohne Internet bereit.');
+  e.replaceChildren(g.voll ? `Der Speicher des Handys ist voll. ${anteil} % sind geladen. Bitte Platz schaffen und die App neu öffnen.`
+    : g.stockt ? `Keine Verbindung. ${anteil} % sind geladen, der Rest folgt von selbst.`
+    : `Wird einmalig für offline geladen: ${anteil} %. Bitte die App so lange offen lassen.`, el('progress', { max: g.gesamt, value: g.zahl, 'aria-hidden': 'true' }));
 }
+const ladeTon = () => Ton.ladeAlle(sprachen, () => z.sprache, g => { geladen = g; zeigeTonstand(); }).catch(() => {});
 async function waehle(id) {
   try { texte[id] ||= await lade(`data/texte.${id}.json`); } catch { return fehlt(); }
   z.sprache = id; z.bereich ||= daten.bereiche[0].id; merken();
@@ -169,7 +181,8 @@ function laufe(ids, heim) {
 // Fragen, die nach den bisherigen Antworten keinen Sinn ergeben, z. B. der Ort bei „keine Schmerzen“
 function entfaellt(f) {
   const i = fragen.indexOf(f), wert = q => z.antworten[q.id]?.wert || [];
-  return fragen.some((q, j) => j < i && q.springe && i < fragen.indexOf(frage(q.springe[wert(q)[0]])))
+  return Object.entries(f.erledigt || {}).some(([id, a]) => wert(frage(id)).includes(a)) // schon beantwortet, z. B. „Schmerzen“ als Hauptbeschwerde
+    || fragen.some((q, j) => j < i && q.springe && i < fragen.indexOf(frage(q.springe[wert(q)[0]])))
     || fragen.some(q => Object.values(q.folge || {}).includes(f.id) && folgefrage(q, wert(q)) !== f);
 }
 const laufstelle = () => Math.max(...[...weg, offen].map(f => z.lauf.ids.indexOf(f?.id)));
@@ -188,6 +201,10 @@ function vorige(f) {
   return z.lauf.ids.slice(0, Math.max(z.lauf.ids.indexOf(f.id), 0)).map(frage).findLast(x => !entfaellt(x));
 }
 function weiter(f) { weg.push(offen); stelle(f); }
+// Nach einer Antwort kommt sofort die nächste Frage. Ein versehentlicher Doppeltipp darf sie nicht gleich mit beantworten.
+let gesperrt = 0;
+function gleich(f) { weiter(f); gesperrt = performance.now() + 400; }
+main.addEventListener('click', e => { if (performance.now() < gesperrt) e.stopPropagation(); }, true);
 function blaettere(vor) {
   entwurf?.(); entwurf = null; // erst sichern, denn die Antwort bestimmt, wohin es weitergeht
   if (vor) return weiter(naechste(offen));
@@ -196,7 +213,7 @@ function blaettere(vor) {
 }
 
 function stelle(f, art = 'vor') {
-  offen = f; z.bereich = f.bereich; merken(); gehe('frage');
+  offen = f; z.bereich = f.bereich; z.frage = f.id; merken(); gehe('frage');
   if (f.typ !== 'personalwahl') return patient(f, undefined, art);
   nochmal = null;
   zeige(art, el('section', {}, el('h1', {}, f.kurz), el('div', { class: 'stapel' }, ...f.antworten.map(a => el('button', { klick: () => patient(f, a, 'vor') }, de(a))))));
@@ -286,10 +303,10 @@ function speichere(f, wert) {
   const b = daten.bereiche.find(x => x.id === f.bereich);
   if (z.lauf && !wert.includes('unverstanden') && !angebote(f, wert).length) {
     const next = folgefrage(f, wert) || imLauf(true);
-    return next ? weiter(next) : zurueck(z.lauf.heim);
+    return next ? gleich(next) : zurueck(z.lauf.heim);
   }
   const folge = folgefrage(f, wert) || (b.reihe && !wert.includes('unverstanden') && b.fragen[b.fragen.indexOf(f) + 1]);
-  if (!z.lauf && folge) weiter(folge); else ergebnis(f, wert);
+  if (!z.lauf && folge) gleich(folge); else ergebnis(f, wert);
 }
 
 // Weiterführendes Thema zu einer Antwort, z. B. „Brustschmerz“ beim Ort „Brust“
@@ -354,7 +371,14 @@ function zeigeBericht() {
 }
 function fragNeu() {
   dialog('klein', '<h2>Alle Antworten löschen?</h2><p>Das lässt sich nicht rückgängig machen.</p><button class="gefahr" data-neu>Löschen und neu beginnen</button><button>Abbrechen</button>',
-    b => { if (!('neu' in b.dataset)) return; entwurf = null; z = leer(); merken(); zurueck('start'); });
+    b => { if (!('neu' in b.dataset)) return; vergiss(); zurueck('start'); });
+}
+// Nach einem Neustart der App: nie stillschweigend mit den Antworten des vorigen Patienten weitermachen
+function fragFortsetzen() {
+  const n = Bericht.anzahl(), um = new Date(z.stand).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  dialog('klein', `<h2>Einsatz fortsetzen?</h2><p>${spr().deutsch}, ${n === 1 ? '1 Antwort' : `${n} Antworten`}, zuletzt um ${um} Uhr.</p><button class="haupt" data-fort>Fortsetzen</button><button data-neu>Neuer Einsatz</button>`,
+    b => { if ('neu' in b.dataset) { vergiss(); start(); } else waehle(z.sprache); });
+  $('dialog').addEventListener('cancel', e => e.preventDefault()); // hier muss man sich entscheiden
 }
 $('#zurueck').onclick = () => blaettere(false);
 $('#vor').onclick = () => blaettere(true);
@@ -363,9 +387,28 @@ $('#bericht').onclick = $('#band').onclick = zeigeBericht;
 $('#neu').onclick = fragNeu;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installieren = e; if (sprachen && ort() === 'start') start(); });
 addEventListener('pagehide', () => Ton.stopp());
-document.addEventListener('visibilitychange', () => { if (document.hidden) Ton.stopp(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return Ton.stopp();
+  if (z.sprache && abgelaufen()) { vergiss(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); zurueck('start'); }
+  bleibWach(); navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {});
+});
 
-const fehlt = () => { main.textContent = 'Die Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; };
+// Der Bildschirm bleibt an, solange ein Einsatz läuft, damit das Handy beim Lesen nicht sperrt.
+let wach = null;
+async function bleibWach() {
+  if (ort() === 'start') { wach?.release().catch(() => {}); wach = null; return; }
+  if (document.hidden || (wach && !wach.released)) return;
+  try { wach = await navigator.wakeLock.request('screen'); } catch { /* nicht unterstützt oder Stromsparmodus */ }
+}
+
+// Ein neuer Stand der App wird nur auf der Startseite übernommen, nie mitten im Einsatz.
+let neuerStand = false, hatteStand = !!navigator.serviceWorker?.controller;
+navigator.serviceWorker?.addEventListener('controllerchange', () => {
+  if (hatteStand) { neuerStand = true; if (ort() === 'start' && !hatAntworten()) location.reload(); }
+  hatteStand = true;
+});
+
+const fehlt = () => main.replaceChildren(el('p', {}, 'Die Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'), el('button', { class: 'haupt', klick: () => location.reload() }, 'Erneut versuchen'));
 (async () => {
   let aufbau, hinweise;
   try {
@@ -376,9 +419,13 @@ const fehlt = () => { main.textContent = 'Die Inhalte konnten nicht geladen werd
   fragen = daten.bereiche.flatMap(b => b.fragen);
   Bericht.bereite({ aufbau, hinweise, texte: texte.de, fragen, antworten: () => z.antworten });
   if (!z.sprache) history.replaceState(null, '');
-  // Nach dem Neuladen geht es mit der Übersicht weiter
-  if (ort() === 'start') start(); else { history.replaceState({ ort: 'uebersicht', pfad: [...pfad().slice(0, -1), 'uebersicht'] }, ''); Ton.bereite(spr()); uebersicht(); }
+  // Nach dem Neuladen geht es genau dort weiter, wo man war
+  if (ort() !== 'start') Ton.bereite(spr());
+  if (ort() === 'frage') { if (frage(z.frage)) stelle(frage(z.frage), 'neu'); else zurueck('uebersicht'); } else (seite[ort()] || start)('neu');
+  if (ort() === 'start' && z.sprache && hatAntworten()) fragFortsetzen();
   navigator.storage?.persist?.().catch(() => {});
   navigator.serviceWorker?.register('sw.js').catch(() => {});
-  if (!navigator.connection?.saveData) Ton.ladeAlle(sprachen, n => { geladen = n; zeigeTonstand(); }).catch(() => {});
+  if (navigator.connection?.saveData) zeigeTonstand(); else ladeTon();
+  // Alle Texte gleich holen, dann wechselt die Sprache ohne Wartezeit und passt immer zum Stand der App
+  for (const s of sprachen) try { texte[s.id] ||= await lade(`data/texte.${s.id}.json`); } catch { /* wird beim Wählen noch einmal versucht */ }
 })();

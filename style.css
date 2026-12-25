@@ -33,6 +33,8 @@ main{flex:1;min-height:0;overflow:hidden auto;outline:0;display:flex;flex-direct
 .sprachen i{font-style:normal;font-size:26px;width:32px;flex:none;text-align:center}
 .sprachen b{display:block;font-size:clamp(17px,5vw,20px);line-height:1.2}
 .sprachen small{display:block;font-size:13px;color:var(--leise)}
+#tonstand progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:var(--blau)}
+#tonstand button{width:100%;text-align:center;color:var(--text)}
 .start>button{margin-top:8px;text-align:center}
 
 /* Übersicht und Themen, nur für das Personal. --k ist die Schriftfarbe des Themas, --hell seine Fläche. */
