@@ -180,5 +180,19 @@
  "frage_6.10": "Haben Sie Sodbrennen oder steigt Ihnen Säure in den Mund?",
  "frage_6.11": "Ist eines Ihrer Beine geschwollen oder tut es weh?",
  "frage_6.12": "Sind Sie gestürzt oder haben Sie einen Schlag auf die Brust bekommen?",
- "frage_6.13": "Hatten Sie schon einmal einen Herzinfarkt oder Angina pectoris, und fühlt es sich jetzt genauso an?"
+ "frage_6.13": "Hatten Sie schon einmal einen Herzinfarkt oder Angina pectoris, und fühlt es sich jetzt genauso an?",
+ "frage_7.1": "Wir möchten Ihren Blutdruck messen. Die Manschette drückt kurz am Arm. Sind Sie einverstanden?",
+ "frage_7.2": "Wir möchten Ihren Blutzucker messen. Das ist ein kleiner Stich in den Finger. Sind Sie einverstanden?",
+ "frage_7.3": "Wir möchten Ihnen Sauerstoff geben. Dafür setzen wir Ihnen eine Maske auf. Sind Sie einverstanden?",
+ "frage_7.4": "Wir möchten Ihr Herz prüfen. Dafür kleben wir Elektroden auf Ihre Brust. Das tut nicht weh. Sind Sie einverstanden?",
+ "frage_7.5": "Bitte bleiben Sie ruhig sitzen und atmen Sie ganz normal weiter.",
+ "frage_7.6": "Wir möchten eine dünne Nadel in Ihre Vene legen. So können wir Ihnen Medikamente geben. Sind Sie einverstanden?",
+ "frage_7.7": "Wir möchten Ihnen ein Medikament geben. Sind Sie einverstanden?",
+ "frage_7.8": "Wir möchten Ihren Hals mit einer Halskrause schützen. Sind Sie einverstanden?",
+ "frage_7.9": "Bitte legen Sie sich hin.",
+ "frage_7.10": "Bitte atmen Sie langsam und tief ein und aus.",
+ "frage_7.11": "Bitte öffnen Sie den Mund.",
+ "frage_7.12": "Bitte lächeln Sie und zeigen Sie die Zähne.",
+ "frage_7.13": "Bitte strecken Sie beide Arme nach vorne und schließen Sie die Augen.",
+ "frage_7.14": "Bitte drücken Sie meine Hände, so fest Sie können."
 }

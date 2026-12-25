@@ -199,5 +199,6 @@
  "th_bein": "Is one of your legs swollen or painful?",
  "th_verletzung": "Did you fall or get hit in the chest?",
  "th_infarkt": "Have you had a heart attack or angina before, and does it feel the same now?",
- "q_th_ja": "Short questions about your chest pain"
+ "q_th_ja": "Short questions about your chest pain",
+ "ekg_ruhig": "Please sit still and keep breathing normally."
 }

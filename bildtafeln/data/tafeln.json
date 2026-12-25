@@ -14,7 +14,8 @@
   },
   {
    "id": "thorax",
-   "name": "Brust"
+   "name": "Brustschmerz",
+   "unter": "schmerz"
   },
   {
    "id": "anamnese",
@@ -154,7 +155,8 @@
      "id": "keine",
      "schliesst_aus": true
     }
-   ]
+   ],
+   "rand": "Weitere"
   },
   {
    "id": "beginn",
@@ -195,7 +197,8 @@
     {
      "id": "langsam"
     }
-   ]
+   ],
+   "rand": "Wie begonnen"
   },
   {
    "id": "verlauf",
@@ -269,7 +272,8 @@
       "a_nein"
      ]
     }
-   ]
+   ],
+   "rand": "Kurze Fragen"
   },
   {
    "id": "ort",
@@ -542,7 +546,8 @@
      ],
      "warnung": true
     }
-   ]
+   ],
+   "rand": "Gefühl"
   },
   {
    "id": "th_flaeche",
@@ -734,7 +739,8 @@
      "id": "keine",
      "schliesst_aus": true
     }
-   ]
+   ],
+   "rand": "Begleitend"
   },
   {
    "id": "th_ja",
@@ -862,7 +868,8 @@
       "a_ja"
      ]
     }
-   ]
+   ],
+   "rand": "Kurze Fragen"
   },
   {
    "id": "allergien",
@@ -942,7 +949,8 @@
       "a_ja"
      ]
     }
-   ]
+   ],
+   "rand": "Medikamente"
   },
   {
    "id": "medgruppen",
@@ -983,7 +991,8 @@
     {
      "id": "anderes"
     }
-   ]
+   ],
+   "rand": "Wofür Medikamente"
   },
   {
    "id": "krankheiten",
@@ -1078,7 +1087,8 @@
       "a_ja"
      ]
     }
-   ]
+   ],
+   "rand": "OP, schwanger, Alkohol"
   },
   {
    "id": "mahlzeit",
@@ -1095,7 +1105,8 @@
     {
      "id": "m6h"
     }
-   ]
+   ],
+   "rand": "Mahlzeit"
   },
   {
    "id": "messen",
@@ -1125,6 +1136,13 @@
      "antworten": [
       "a_ja",
       "a_nein"
+     ]
+    },
+    {
+     "id": "ekg_ruhig",
+     "kurz": "Während des EKGs",
+     "antworten": [
+      "a_verstanden"
      ]
     },
     {
@@ -1167,7 +1185,8 @@
       "a_nein"
      ]
     }
-   ]
+   ],
+   "rand": "Behandlung"
   },
   {
    "id": "mitmachen",
@@ -1280,7 +1299,8 @@
       "a_bleibe"
      ]
     }
-   ]
+   ],
+   "rand": "Transport"
   },
   {
    "id": "klinik",
@@ -1307,7 +1327,8 @@
     {
      "id": "psychamb"
     }
-   ]
+   ],
+   "rand": "Klinik"
   }
  ]
 }

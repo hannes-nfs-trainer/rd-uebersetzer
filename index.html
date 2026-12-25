@@ -11,16 +11,18 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="fragen/style.css">
 <style>
-fieldset{border:0;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 legend,h2{font-size:19px;font-weight:700;margin:0 0 8px;padding:0}
-label{position:relative;display:block;min-height:104px;padding:12px;border:2px solid var(--rand);border-radius:12px;background:var(--flaeche);font-weight:700;font-size:21px;cursor:pointer}
+label{position:relative;display:block;min-height:84px;padding:8px 12px;border:2px solid var(--rand);border-radius:12px;background:var(--flaeche);font-weight:700;font-size:21px;cursor:pointer}
 label span{display:block;font-weight:400;font-size:15px;line-height:1.3;color:var(--leise);margin-top:4px}
 label input{position:absolute;opacity:0}
-label:has(:checked){border-color:var(--blau);background:var(--wahl);box-shadow:inset 0 0 0 2px var(--blau)}
+label{--v:light-dark(#0b4f8a,#7dbdf0);--vbg:light-dark(#dcebf8,#152c3f);border-color:var(--v)}label+label{--v:light-dark(#a34700,#ffb066);--vbg:light-dark(#ffe9d6,#3b2411)}label:has(:checked){background:var(--vbg);box-shadow:inset 0 0 0 3px var(--v)}
 label:has(:focus-visible){outline:4px solid var(--blau);outline-offset:2px}
-.sprache{display:flex;align-items:center;gap:18px;min-height:88px;font-size:26px;font-weight:700}
-.sprache i{font-style:normal;font-size:40px;width:52px;text-align:center}
-.sprache small{display:block;font-size:16px;font-weight:400;color:var(--leise)}
+#sprachen{flex:1;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));grid-auto-rows:minmax(58px,1fr);gap:8px}
+main>.leise{margin:8px 0 0;font-size:13px}main>h1{font-size:24px;margin:2px 0 8px}
+.sprache{display:flex;align-items:center;gap:10px;min-height:58px;padding:4px 10px;font-size:22px;font-weight:700;line-height:1.15}
+.sprache i{font-style:normal;font-size:32px;width:38px;flex:none;text-align:center}
+.sprache small{display:block;font-size:14px;font-weight:400;color:var(--leise)}
 </style>
 </head>
 <body>

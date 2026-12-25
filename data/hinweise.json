@@ -3,17 +3,17 @@
  "gruppen": [
   {
    "id": "herz",
-   "name": "Passt eher zu einer Herzursache"
+   "name": "Eher Herz"
   },
   {
    "id": "gefahr",
-   "name": "Andere gefährliche Ursache möglich, z. B. Lungenembolie, Aorta, Pneumothorax"
+   "name": "Andere Gefahr (Lunge, Aorta, Verletzung)"
   },
   {
    "id": "andere",
-   "name": "Kommt häufiger bei anderen Ursachen vor, z. B. Rippen, Muskeln, Herzbeutel, Magen"
+   "name": "Eher andere Ursache (Rippen, Muskeln, Herzbeutel, Magen)"
   }
  ],
- "keine": "Bisher keine Angabe.",
- "text": "Nur eine Sortierung der Antworten, keine Diagnose. Auch bei stechendem, atem- oder druckabhängigem Schmerz ist ein Herzinfarkt nicht ausgeschlossen. Untersuchung, 12-Kanal-EKG und eure Vorgaben entscheiden."
+ "keine": "keine Angabe",
+ "text": "Nur sortiert, keine Diagnose. Ein Herzinfarkt ist damit nie ausgeschlossen. Untersuchung, 12-Kanal-EKG und eure Vorgaben entscheiden."
 }

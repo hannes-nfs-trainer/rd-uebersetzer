@@ -199,5 +199,6 @@
  "th_bein": "Ist eines Ihrer Beine geschwollen oder tut es weh?",
  "th_verletzung": "Sind Sie gestürzt oder haben Sie einen Schlag auf die Brust bekommen?",
  "th_infarkt": "Hatten Sie schon einmal einen Herzinfarkt oder Angina pectoris, und fühlt es sich jetzt genauso an?",
- "q_th_ja": "Kurze Fragen zu den Brustschmerzen"
+ "q_th_ja": "Kurze Fragen zu den Brustschmerzen",
+ "ekg_ruhig": "Bitte bleiben Sie ruhig sitzen und atmen Sie ganz normal weiter."
 }

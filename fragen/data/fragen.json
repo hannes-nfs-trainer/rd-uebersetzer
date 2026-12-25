@@ -29,7 +29,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "unter": "1.1"
     },
     {
      "id": "1.3",
@@ -39,7 +40,8 @@
       "ja",
       "vorlesen"
      ],
-     "vorlesen_bei": "vorlesen"
+     "vorlesen_bei": "vorlesen",
+     "unter": "1.1"
     },
     {
      "id": "1.4",
@@ -64,7 +66,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "unter": "1.5"
     }
    ]
   },
@@ -111,7 +114,8 @@
      ],
      "warnung_bei": [
       "atemnot"
-     ]
+     ],
+     "unter": "2.1"
     },
     {
      "id": "2.3",
@@ -136,7 +140,8 @@
      ],
      "warnung_bei": [
       "ploetzlich"
-     ]
+     ],
+     "unter": "2.3"
     },
     {
      "id": "2.5",
@@ -149,7 +154,8 @@
      ],
      "warnung_bei": [
       "schlimmer"
-     ]
+     ],
+     "unter": "2.3"
     },
     {
      "id": "2.6",
@@ -158,7 +164,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "unter": "2.3"
     },
     {
      "id": "2.7",
@@ -218,7 +225,8 @@
      ],
      "angebot": {
       "brust": "6.1"
-     }
+     },
+     "unter": "3.1"
     },
     {
      "id": "3.3",
@@ -226,7 +234,8 @@
      "typ": "skala",
      "von": 0,
      "bis": 10,
-     "warnung_ab": 7
+     "warnung_ab": 7,
+     "unter": "3.1"
     },
     {
      "id": "3.4",
@@ -242,7 +251,8 @@
      ],
      "warnung_bei": [
       "reissend"
-     ]
+     ],
+     "unter": "3.1"
     },
     {
      "id": "3.5",
@@ -262,7 +272,8 @@
       "arm_r",
       "kiefer",
       "ruecken"
-     ]
+     ],
+     "unter": "3.1"
     },
     {
      "id": "3.6",
@@ -274,7 +285,8 @@
       "gegessen",
       "sturzunfall",
       "aufgewacht"
-     ]
+     ],
+     "unter": "3.1"
     },
     {
      "id": "3.7",
@@ -286,7 +298,8 @@
       "druecken",
       "beianstrengung",
       "nichtsdavon"
-     ]
+     ],
+     "unter": "3.1"
     },
     {
      "id": "3.8",
@@ -298,7 +311,8 @@
       "medikamente",
       "nichts"
      ],
-     "weiter": "4.1"
+     "weiter": "4.1",
+     "unter": "3.1"
     }
    ]
   },
@@ -353,7 +367,8 @@
       "th_klein": [
        "andere"
       ]
-     }
+     },
+     "unter": "6.1"
     },
     {
      "id": "6.3",
@@ -374,7 +389,8 @@
       "th_ue20": [
        "herz"
       ]
-     }
+     },
+     "unter": "6.1"
     },
     {
      "id": "6.4",
@@ -411,7 +427,8 @@
       "oberbauch": [
        "herz"
       ]
-     }
+     },
+     "unter": "6.1"
     },
     {
      "id": "6.5",
@@ -456,6 +473,60 @@
      }
     },
     {
+     "id": "6.11",
+     "kurz": "Bein geschwollen",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "gefahr"
+      ]
+     },
+     "unter": "6.5"
+    },
+    {
+     "id": "6.12",
+     "kurz": "Verletzung",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "gefahr"
+      ]
+     },
+     "unter": "6.5"
+    },
+    {
+     "id": "6.13",
+     "kurz": "Wie früherer Herzinfarkt",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "hinweis": {
+      "ja": [
+       "herz"
+      ]
+     },
+     "unter": "6.5"
+    },
+    {
      "id": "6.6",
      "kurz": "Bei Anstrengung",
      "typ": "eine",
@@ -488,7 +559,8 @@
        "andere",
        "gefahr"
       ]
-     }
+     },
+     "unter": "6.6"
     },
     {
      "id": "6.8",
@@ -502,7 +574,8 @@
       "ja": [
        "andere"
       ]
-     }
+     },
+     "unter": "6.6"
     },
     {
      "id": "6.9",
@@ -516,7 +589,8 @@
       "ja": [
        "andere"
       ]
-     }
+     },
+     "unter": "6.6"
     },
     {
      "id": "6.10",
@@ -530,60 +604,11 @@
       "ja": [
        "andere"
       ]
-     }
-    },
-    {
-     "id": "6.11",
-     "kurz": "Bein geschwollen",
-     "typ": "eine",
-     "antworten": [
-      "ja",
-      "nein"
-     ],
-     "warnung_bei": [
-      "ja"
-     ],
-     "hinweis": {
-      "ja": [
-       "gefahr"
-      ]
-     }
-    },
-    {
-     "id": "6.12",
-     "kurz": "Verletzung",
-     "typ": "eine",
-     "antworten": [
-      "ja",
-      "nein"
-     ],
-     "warnung_bei": [
-      "ja"
-     ],
-     "hinweis": {
-      "ja": [
-       "gefahr"
-      ]
-     }
-    },
-    {
-     "id": "6.13",
-     "kurz": "Wie früherer Herzinfarkt",
-     "typ": "eine",
-     "antworten": [
-      "ja",
-      "nein"
-     ],
-     "warnung_bei": [
-      "ja"
-     ],
-     "hinweis": {
-      "ja": [
-       "herz"
-      ]
-     }
+     },
+     "unter": "6.6"
     }
-   ]
+   ],
+   "unter": "schmerz"
   },
   {
    "id": "vorgeschichte",
@@ -626,7 +651,8 @@
      "antworten": [
       "habehier",
       "habenicht"
-     ]
+     ],
+     "unter": "4.2"
     },
     {
      "id": "4.4",
@@ -647,7 +673,8 @@
      "warnung_bei": [
       "blutverduenner",
       "insulin"
-     ]
+     ],
+     "unter": "4.2"
     },
     {
      "id": "4.5",
@@ -660,7 +687,8 @@
      ],
      "warnung_bei": [
       "mehr"
-     ]
+     ],
+     "unter": "4.2"
     },
     {
      "id": "4.6",
@@ -672,7 +700,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "unter": "4.2"
     },
     {
      "id": "4.7",
@@ -702,7 +731,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "unter": "4.7"
     },
     {
      "id": "4.9",
@@ -715,6 +745,34 @@
      ],
      "warnung_bei": [
       "ja"
+     ],
+     "unter": "4.7"
+    },
+    {
+     "id": "4.13",
+     "kurz": "Ansteckende Krankheit",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ],
+     "unter": "4.7"
+    },
+    {
+     "id": "4.12",
+     "kurz": "Ereignis",
+     "typ": "eine",
+     "antworten": [
+      "ohneunfall",
+      "sturz",
+      "verkehr",
+      "gewalt",
+      "verbrennung",
+      "schnitt",
+      "anderes"
      ]
     },
     {
@@ -735,33 +793,142 @@
       "nein",
       "alkohol",
       "drogen"
-     ]
-    },
+     ],
+     "unter": "4.10"
+    }
+   ]
+  },
+  {
+   "id": "massnahmen",
+   "name": "Maßnahmen",
+   "fragen": [
     {
-     "id": "4.12",
-     "kurz": "Ereignis",
+     "id": "7.1",
+     "kurz": "Blutdruck",
      "typ": "eine",
      "antworten": [
-      "ohneunfall",
-      "sturz",
-      "verkehr",
-      "gewalt",
-      "verbrennung",
-      "schnitt",
-      "anderes"
+      "ja",
+      "nein"
      ]
     },
     {
-     "id": "4.13",
-     "kurz": "Ansteckende Krankheit",
+     "id": "7.2",
+     "kurz": "Blutzucker",
      "typ": "eine",
      "antworten": [
       "ja",
       "nein"
      ],
-     "warnung_bei": [
-      "ja"
+     "unter": "7.1"
+    },
+    {
+     "id": "7.3",
+     "kurz": "Sauerstoff",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "unter": "7.1"
+    },
+    {
+     "id": "7.4",
+     "kurz": "EKG",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
      ]
+    },
+    {
+     "id": "7.5",
+     "kurz": "Während des EKGs",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ],
+     "unter": "7.4"
+    },
+    {
+     "id": "7.6",
+     "kurz": "Venöser Zugang",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ]
+    },
+    {
+     "id": "7.7",
+     "kurz": "Medikament geben",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "unter": "7.6"
+    },
+    {
+     "id": "7.8",
+     "kurz": "Halskrause",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ]
+    },
+    {
+     "id": "7.9",
+     "kurz": "Hinlegen",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ]
+    },
+    {
+     "id": "7.10",
+     "kurz": "Tief atmen",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ],
+     "unter": "7.9"
+    },
+    {
+     "id": "7.11",
+     "kurz": "Mund öffnen",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ],
+     "unter": "7.9"
+    },
+    {
+     "id": "7.12",
+     "kurz": "Lächeln",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ],
+     "unter": "7.9"
+    },
+    {
+     "id": "7.13",
+     "kurz": "Arme vorhalten",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ],
+     "unter": "7.9"
+    },
+    {
+     "id": "7.14",
+     "kurz": "Hände drücken",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ],
+     "unter": "7.9"
     }
    ]
   },
@@ -789,7 +956,23 @@
      ],
      "warnung_bei": [
       "nein"
-     ]
+     ],
+     "springe": {
+      "ja": "5.3"
+     }
+    },
+    {
+     "id": "5.7",
+     "kurz": "Transport abgelehnt",
+     "typ": "eine",
+     "antworten": [
+      "kommemit",
+      "bleibe"
+     ],
+     "warnung_bei": [
+      "bleibe"
+     ],
+     "unter": "5.2"
     },
     {
      "id": "5.3",
@@ -802,7 +985,19 @@
       "loretto",
       "zfp",
       "psychambulanz"
-     ]
+     ],
+     "unter": "5.2"
+    },
+    {
+     "id": "5.6",
+     "kurz": "Gehfähigkeit",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "mithilfe",
+      "nein"
+     ],
+     "unter": "5.2"
     },
     {
      "id": "5.4",
@@ -820,29 +1015,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
-    },
-    {
-     "id": "5.6",
-     "kurz": "Gehfähigkeit",
-     "typ": "eine",
-     "antworten": [
-      "ja",
-      "mithilfe",
-      "nein"
-     ]
-    },
-    {
-     "id": "5.7",
-     "kurz": "Transport abgelehnt",
-     "typ": "eine",
-     "antworten": [
-      "kommemit",
-      "bleibe"
      ],
-     "warnung_bei": [
-      "bleibe"
-     ]
+     "unter": "5.4"
     }
    ]
   }

@@ -1,81 +1,75 @@
 [
  {
-  "name": "Begrüßung",
-  "themen": [
-   {
-    "thema": "Vorstellung",
-    "fragen": "1.1",
-    "tafel": "start.rettungsdienst"
-   },
-   {
-    "thema": "App erklären",
-    "fragen": "1.2",
-    "tafel": "start.zeigen"
-   },
-   {
-    "thema": "Lesen möglich?",
-    "fragen": "1.3",
-    "tafel": "start.lesen"
-   },
-   {
-    "thema": "Beruhigen",
-    "fragen": "1.5",
-    "tafel": "start.ruhig"
-   },
-   {
-    "thema": "Nicht bewegen",
-    "fragen": "1.6",
-    "tafel": "start.nichtbewegen"
-   },
-   {
-    "thema": "Dolmetscher",
-    "fragen": "5.5",
-    "tafel": "start.dolmetscher"
-   }
-  ]
- },
- {
   "name": "Beschwerden",
   "themen": [
    {
     "thema": "Hauptbeschwerde",
     "fragen": "2.1",
-    "tafel": "haupt"
+    "tafel": "haupt",
+    "kurz": "{}"
    },
    {
     "thema": "Weitere Beschwerden",
     "fragen": "2.2",
-    "tafel": "weitere"
+    "tafel": "weitere",
+    "kurz": "dazu {}",
+    "texte": {
+     "Nein, keine": "keine weiteren Beschwerden"
+    }
    },
    {
     "thema": "Beginn",
     "fragen": "2.3",
-    "tafel": "beginn"
+    "tafel": "beginn",
+    "kurz": "{}",
+    "klein": true,
+    "zumSchmerz": true
    },
    {
     "thema": "Plötzlich oder langsam",
     "fragen": "2.4",
-    "tafel": "beginnart"
+    "tafel": "beginnart",
+    "kurz": "{} begonnen",
+    "klein": true,
+    "zumSchmerz": true
    },
    {
     "thema": "Verlauf",
     "fragen": "2.5",
-    "tafel": "verlauf"
+    "tafel": "verlauf",
+    "kurz": "jetzt {}",
+    "klein": true,
+    "texte": {
+     "Gleich": "unverändert"
+    },
+    "zumSchmerz": true
    },
    {
     "thema": "Schon einmal gehabt",
     "fragen": "2.6",
-    "tafel": "kurz.schonmal"
+    "tafel": "kurz.schonmal",
+    "texte": {
+     "Ja": "hatte das schon einmal",
+     "Nein": "zum ersten Mal"
+    }
    },
    {
     "thema": "Bewusstlosigkeit",
     "fragen": "2.7",
-    "tafel": "kurz.ohnmacht"
+    "tafel": "kurz.ohnmacht",
+    "texte": {
+     "Ja": "war ohnmächtig",
+     "Nein": "war nicht ohnmächtig"
+    }
    },
    {
     "thema": "Ereignis",
     "fragen": "4.12",
-    "tafel": "ereignis"
+    "tafel": "ereignis",
+    "kurz": "Ereignis: {}",
+    "texte": {
+     "Beschwerden ohne Unfall": "kein Unfall"
+    }
    }
   ]
  },
@@ -84,42 +78,73 @@
   "themen": [
    {
     "thema": "Schmerz vorhanden",
-    "fragen": "3.1"
+    "fragen": "3.1",
+    "texte": {
+     "Ja": "hat Schmerzen",
+     "Nein": "keine Schmerzen"
+    },
+    "nurAllein": true
    },
    {
     "thema": "Schmerzort",
     "fragen": "3.2",
-    "tafel": "ort"
+    "tafel": "ort",
+    "kurz": "Ort: {}"
    },
    {
     "thema": "Schmerzstärke",
     "fragen": "3.3",
-    "tafel": "staerke"
+    "tafel": "staerke",
+    "kurz": "Stärke {}"
    },
    {
     "thema": "Schmerzqualität",
     "fragen": "3.4",
-    "tafel": "art"
+    "tafel": "art",
+    "kurz": "{}",
+    "klein": true
    },
    {
     "thema": "Ausstrahlung",
     "fragen": "3.5",
-    "tafel": "ausstrahlung"
+    "tafel": "ausstrahlung",
+    "kurz": "zieht in: {}",
+    "texte": {
+     "Nein": "strahlt nicht aus"
+    }
    },
    {
     "thema": "Auslöser",
     "fragen": "3.6",
-    "tafel": "ausloeser"
+    "tafel": "ausloeser",
+    "kurz": "Auslöser: {}",
+    "texte": {
+     "Nichts, ich war in Ruhe": "in Ruhe begonnen",
+     "Körperliche Anstrengung": "bei Anstrengung begonnen",
+     "Ich bin davon aufgewacht": "davon aufgewacht",
+     "Gegessen": "beim Essen begonnen",
+     "Sturz oder Unfall": "nach Sturz oder Unfall"
+    }
    },
    {
     "thema": "Verstärkung",
     "fragen": "3.7",
-    "tafel": "verstaerkung"
+    "tafel": "verstaerkung",
+    "kurz": "stärker {}",
+    "klein": true,
+    "texte": {
+     "Nichts davon": "nicht stärker durch Bewegen, Einatmen, Druck oder Anstrengung"
+    }
    },
    {
     "thema": "Linderung",
     "fragen": "3.8",
-    "tafel": "linderung"
+    "tafel": "linderung",
+    "kurz": "besser durch {}",
+    "texte": {
+     "Nichts": "durch nichts besser",
+     "Eine bestimmte Haltung": "eine bestimmte Haltung"
+    }
    }
   ]
  },
@@ -129,67 +154,118 @@
    {
     "thema": "Gefühl in der Brust",
     "fragen": "6.1",
-    "tafel": "th_gefuehl"
+    "tafel": "th_gefuehl",
+    "kurz": "{}",
+    "klein": true,
+    "texte": {
+     "Druck, Enge oder ein schweres Gewicht": "Druck, Enge oder schweres Gewicht"
+    }
    },
    {
     "thema": "Fläche",
     "fragen": "6.2",
-    "tafel": "th_flaeche"
+    "tafel": "th_flaeche",
+    "texte": {
+     "Große Fläche": "großflächig",
+     "Kleine Stelle, ich kann mit einem Finger darauf zeigen": "kleine Stelle, mit einem Finger zu zeigen"
+    }
    },
    {
     "thema": "Dauer",
     "fragen": "6.3",
-    "tafel": "th_dauer"
+    "tafel": "th_dauer",
+    "kurz": "dauert {}",
+    "klein": true
    },
    {
     "thema": "Zieht wohin",
     "fragen": "6.4",
-    "tafel": "th_zieht"
+    "tafel": "th_zieht",
+    "kurz": "zieht in: {}",
+    "texte": {
+     "Nein": "strahlt nicht aus"
+    }
    },
    {
     "thema": "Begleitbeschwerden",
     "fragen": "6.5",
-    "tafel": "th_begleit"
+    "tafel": "th_begleit",
+    "kurz": "dazu {}",
+    "texte": {
+     "Nein, keine": "keine Begleitbeschwerden"
+    }
    },
    {
     "thema": "Bei Anstrengung",
     "fragen": "6.6",
-    "tafel": "th_ja.th_belastung"
+    "tafel": "th_ja.th_belastung",
+    "texte": {
+     "Ja": "kommt bei Belastung, besser in Ruhe",
+     "Nein": "nicht belastungsabhängig"
+    }
    },
    {
     "thema": "Beim Einatmen",
     "fragen": "6.7",
-    "tafel": "th_ja.th_atmen"
+    "tafel": "th_ja.th_atmen",
+    "texte": {
+     "Ja": "stärker beim Einatmen oder Husten",
+     "Nein": "nicht atemabhängig"
+    }
    },
    {
     "thema": "Beim Drücken",
     "fragen": "6.8",
-    "tafel": "th_ja.th_druecken"
+    "tafel": "th_ja.th_druecken",
+    "texte": {
+     "Ja": "stärker auf Druck",
+     "Nein": "nicht druckabhängig"
+    }
    },
    {
     "thema": "Beim Vorbeugen besser",
     "fragen": "6.9",
-    "tafel": "th_ja.th_vorbeugen"
+    "tafel": "th_ja.th_vorbeugen",
+    "texte": {
+     "Ja": "besser beim Vorbeugen",
+     "Nein": "nicht besser beim Vorbeugen"
+    }
    },
    {
     "thema": "Sodbrennen",
     "fragen": "6.10",
-    "tafel": "th_ja.th_sodbrennen"
+    "tafel": "th_ja.th_sodbrennen",
+    "texte": {
+     "Ja": "Sodbrennen",
+     "Nein": "kein Sodbrennen"
+    }
    },
    {
     "thema": "Bein geschwollen",
     "fragen": "6.11",
-    "tafel": "th_ja.th_bein"
+    "tafel": "th_ja.th_bein",
+    "texte": {
+     "Ja": "Bein geschwollen oder schmerzhaft",
+     "Nein": "kein Bein geschwollen oder schmerzhaft"
+    }
    },
    {
     "thema": "Verletzung",
     "fragen": "6.12",
-    "tafel": "th_ja.th_verletzung"
+    "tafel": "th_ja.th_verletzung",
+    "texte": {
+     "Ja": "Sturz oder Schlag auf die Brust",
+     "Nein": "keine Verletzung der Brust"
+    }
    },
    {
     "thema": "Wie früherer Herzinfarkt",
     "fragen": "6.13",
-    "tafel": "th_ja.th_infarkt"
+    "tafel": "th_ja.th_infarkt",
+    "texte": {
+     "Ja": "fühlt sich an wie früherer Herzinfarkt oder Angina pectoris",
+     "Nein": "nicht wie ein früherer Herzinfarkt"
+    }
    }
   ]
  },
@@ -199,128 +275,248 @@
    {
     "thema": "Allergien",
     "fragen": "4.1",
-    "tafel": "allergien"
+    "tafel": "allergien",
+    "kurz": "Allergie: {}",
+    "texte": {
+     "Nein": "keine Allergien",
+     "Nein, keine Allergie": "keine Allergien"
+    }
    },
    {
     "thema": "Dauermedikation",
     "fragen": "4.2",
-    "tafel": "medfragen.medregel"
+    "tafel": "medfragen.medregel",
+    "texte": {
+     "Ja": "nimmt regelmäßig Medikamente",
+     "Nein": "keine Dauermedikation"
+    }
    },
    {
     "thema": "Medikamente zeigen",
     "fragen": "4.3",
-    "tafel": "medfragen.medzeigen"
+    "tafel": "medfragen.medzeigen",
+    "texte": {
+     "Habe ich hier": "Medikamente oder Plan vorhanden",
+     "Habe ich nicht hier": "Medikamente und Plan nicht dabei"
+    }
    },
    {
     "thema": "Medikamentengruppen",
     "fragen": "4.4",
-    "tafel": "medgruppen"
+    "tafel": "medgruppen",
+    "kurz": "Medikamente für/gegen: {}"
    },
    {
     "thema": "Medikamente heute",
     "fragen": "4.5",
-    "tafel": "medfragen.medheute"
+    "tafel": "medfragen.medheute",
+    "texte": {
+     "Ja, wie immer": "Medikamente heute wie immer genommen",
+     "Nein, vergessen": "Medikamente heute vergessen",
+     "Mehr als normal": "heute mehr Medikamente als normal genommen"
+    }
    },
    {
     "thema": "Potenzmittel",
     "fragen": "4.6",
-    "tafel": "medfragen.potenz"
+    "tafel": "medfragen.potenz",
+    "texte": {
+     "Ja": "Potenzmittel in den letzten 2 Tagen",
+     "Nein": "kein Potenzmittel in den letzten 2 Tagen"
+    }
    },
    {
     "thema": "Vorerkrankungen",
     "fragen": "4.7",
-    "tafel": "krankheiten"
+    "tafel": "krankheiten",
+    "kurz": "Vorerkrankungen: {}",
+    "texte": {
+     "Keine": "keine Vorerkrankungen"
+    }
    },
    {
     "thema": "OP in den letzten 4 Wochen",
     "fragen": "4.8",
-    "tafel": "weiteres.op"
+    "tafel": "weiteres.op",
+    "texte": {
+     "Ja": "OP in den letzten 4 Wochen",
+     "Nein": "keine OP in den letzten 4 Wochen"
+    }
    },
    {
     "thema": "Schwangerschaft",
     "fragen": "4.9",
-    "tafel": "weiteres.schwanger"
+    "tafel": "weiteres.schwanger",
+    "texte": {
+     "Ja": "schwanger",
+     "Vielleicht": "möglicherweise schwanger",
+     "Nein": "nicht schwanger"
+    }
    },
    {
     "thema": "Letzte Mahlzeit",
     "fragen": "4.10",
-    "tafel": "mahlzeit"
+    "tafel": "mahlzeit",
+    "kurz": "zuletzt gegessen oder getrunken {}",
+    "klein": true
    },
    {
     "thema": "Alkohol und Drogen",
     "fragen": "4.11",
-    "tafel": "weiteres.alkohol"
+    "tafel": "weiteres.alkohol",
+    "kurz": "heute {}",
+    "texte": {
+     "Nein": "heute kein Alkohol, keine Drogen"
+    }
    },
    {
     "thema": "Ansteckende Krankheit",
     "fragen": "4.13",
-    "tafel": "weiteres.ansteckend"
+    "tafel": "weiteres.ansteckend",
+    "texte": {
+     "Ja": "ansteckende Krankheit",
+     "Nein": "keine ansteckende Krankheit"
+    }
    }
   ]
  },
  {
-  "name": "Untersuchung und Behandlung",
+  "name": "Maßnahmen",
   "themen": [
    {
     "thema": "Einverständnis Untersuchung",
     "fragen": "1.4",
-    "tafel": "messen.untersuchen"
+    "tafel": "messen.untersuchen",
+    "texte": {
+     "Ja": "mit Untersuchung einverstanden",
+     "Nein": "lehnt Untersuchung ab"
+    }
    },
    {
     "thema": "Blutdruck",
-    "tafel": "messen.blutdruck"
+    "tafel": "messen.blutdruck",
+    "texte": {
+     "Ja": "Blutdruck: einverstanden",
+     "Nein": "Blutdruck: abgelehnt"
+    },
+    "fragen": "7.1"
    },
    {
     "thema": "EKG",
-    "tafel": "messen.ekg"
+    "tafel": "messen.ekg",
+    "texte": {
+     "Ja": "EKG: einverstanden",
+     "Nein": "EKG: abgelehnt"
+    },
+    "fragen": "7.4"
+   },
+   {
+    "thema": "Während des EKGs",
+    "tafel": "messen.ekg_ruhig",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.5"
    },
    {
     "thema": "Blutzucker",
-    "tafel": "messen.blutzucker"
+    "tafel": "messen.blutzucker",
+    "texte": {
+     "Ja": "Blutzucker: einverstanden",
+     "Nein": "Blutzucker: abgelehnt"
+    },
+    "fragen": "7.2"
    },
    {
     "thema": "Sauerstoff",
-    "tafel": "messen.sauerstoff"
+    "tafel": "messen.sauerstoff",
+    "texte": {
+     "Ja": "Sauerstoff: einverstanden",
+     "Nein": "Sauerstoff: abgelehnt"
+    },
+    "fragen": "7.3"
    },
    {
     "thema": "Venöser Zugang",
-    "tafel": "messen.zugang"
+    "tafel": "messen.zugang",
+    "texte": {
+     "Ja": "Venöser Zugang: einverstanden",
+     "Nein": "Venöser Zugang: abgelehnt"
+    },
+    "fragen": "7.6"
    },
    {
     "thema": "Medikament geben",
-    "tafel": "messen.medgeben"
+    "tafel": "messen.medgeben",
+    "texte": {
+     "Ja": "Medikament geben: einverstanden",
+     "Nein": "Medikament geben: abgelehnt"
+    },
+    "fragen": "7.7"
    },
    {
     "thema": "Halskrause",
-    "tafel": "messen.halskrause"
+    "tafel": "messen.halskrause",
+    "texte": {
+     "Ja": "Halskrause: einverstanden",
+     "Nein": "Halskrause: abgelehnt"
+    },
+    "fragen": "7.8"
    },
    {
     "thema": "Tief atmen",
-    "tafel": "mitmachen.tiefatmen"
+    "tafel": "mitmachen.tiefatmen",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.10"
    },
    {
     "thema": "Mund öffnen",
-    "tafel": "mitmachen.mund"
+    "tafel": "mitmachen.mund",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.11"
    },
    {
     "thema": "Lächeln",
-    "tafel": "mitmachen.laecheln"
+    "tafel": "mitmachen.laecheln",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.12"
    },
    {
     "thema": "Arme vorhalten",
-    "tafel": "mitmachen.arme"
+    "tafel": "mitmachen.arme",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.13"
    },
    {
     "thema": "Hände drücken",
-    "tafel": "mitmachen.hand"
+    "tafel": "mitmachen.hand",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.14"
    },
    {
     "thema": "Hinlegen",
-    "tafel": "mitmachen.hinlegen"
+    "tafel": "mitmachen.hinlegen",
+    "texte": {
+     "Verstanden": null
+    },
+    "fragen": "7.9"
    },
    {
     "thema": "Nicht bewegen (Aufforderung)",
-    "tafel": "mitmachen.nichtbewegen"
+    "tafel": "mitmachen.nichtbewegen",
+    "texte": {
+     "Verstanden": null
+    }
    }
   ]
  },
@@ -330,32 +526,110 @@
    {
     "thema": "Karte, Ausweis",
     "fragen": "5.1",
-    "tafel": "transport.karte"
+    "tafel": "transport.karte",
+    "texte": {
+     "Ja": "Karte oder Ausweis dabei",
+     "Nein": "keine Karte, kein Ausweis dabei"
+    }
    },
    {
     "thema": "Transport empfohlen",
     "fragen": "5.2",
-    "tafel": "transport.transport"
+    "tafel": "transport.transport",
+    "texte": {
+     "Ja": "mit Transport einverstanden",
+     "Nein": "lehnt Transport ab",
+     "Ich habe noch Fragen": "hat Fragen zum Transport"
+    }
    },
    {
     "thema": "Transport abgelehnt",
     "fragen": "5.7",
-    "tafel": "transport.ablehnung"
+    "tafel": "transport.ablehnung",
+    "texte": {
+     "Nein, ich komme mit": "kommt doch mit",
+     "Ja, ich bleibe hier": "bleibt trotz Empfehlung hier"
+    }
    },
    {
     "thema": "Zielklinik",
     "fragen": "5.3",
-    "tafel": "klinik"
+    "tafel": "klinik",
+    "kurz": "Ziel: {}"
    },
    {
     "thema": "Angehörige",
     "fragen": "5.4",
-    "tafel": "transport.angehoerige"
+    "tafel": "transport.angehoerige",
+    "texte": {
+     "Ja, die Nummer zeige ich Ihnen": "Angehörige informieren, Nummer vorhanden",
+     "Nein": "niemanden informieren"
+    }
    },
    {
     "thema": "Gehfähigkeit",
     "fragen": "5.6",
-    "tafel": "transport.gehen"
+    "tafel": "transport.gehen",
+    "texte": {
+     "Ja": "kann gehen",
+     "Ja, mit Hilfe": "kann mit Hilfe gehen",
+     "Nein": "kann nicht gehen"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Verständigung",
+  "themen": [
+   {
+    "thema": "Vorstellung",
+    "fragen": "1.1",
+    "tafel": "start.rettungsdienst",
+    "texte": {
+     "Verstanden": null
+    }
+   },
+   {
+    "thema": "App erklären",
+    "fragen": "1.2",
+    "tafel": "start.zeigen",
+    "texte": {
+     "Verstanden": null
+    }
+   },
+   {
+    "thema": "Lesen möglich?",
+    "fragen": "1.3",
+    "tafel": "start.lesen",
+    "texte": {
+     "Ja": "kann den Text lesen",
+     "Nein, bitte vorlesen": "braucht Vorlesen"
+    }
+   },
+   {
+    "thema": "Beruhigen",
+    "fragen": "1.5",
+    "tafel": "start.ruhig",
+    "texte": {
+     "Verstanden": null
+    }
+   },
+   {
+    "thema": "Nicht bewegen",
+    "fragen": "1.6",
+    "tafel": "start.nichtbewegen",
+    "texte": {
+     "Verstanden": null
+    }
+   },
+   {
+    "thema": "Dolmetscher",
+    "fragen": "5.5",
+    "tafel": "start.dolmetscher",
+    "texte": {
+     "Ja": "Dolmetscher am Telefon möglich",
+     "Nein": "kein Dolmetscher am Telefon"
+    }
    }
   ]
  }

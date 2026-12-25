@@ -54,7 +54,7 @@ const extras = (t, p) => `<div class="extras">${['weissnicht', 'verstehnicht'].m
 
 const kachel = (t, p) => {
   const e = eintrag(t, p.id);
-  if (t.typ === 'zeigen') return `<button class="kachel frage" data-karte="${p.id}">${bild(p.id)}<span class="txt">${pt(p.id) ? `<span class="pt" lang="${sprache.id}" dir="${sprache.dir}">${esc(pt(p.id))}</span>` : ''}<span class="de" lang="de" dir="ltr">${esc(p.kurz)}</span></span>${e ? `<b class="marke" lang="de" dir="ltr">${esc(de(e.wert))}</b>` : ''}</button>`;
+  if (t.typ === 'zeigen') return `<button class="kachel frage" data-karte="${p.id}">${bild(p.id)}<span class="txt"><span class="wahl" lang="de" dir="ltr">${esc(p.kurz)}</span></span>${e ? `<b class="marke" lang="de" dir="ltr">${esc(de(e.wert))}</b>` : ''}</button>`;
   return `<button class="kachel" data-wahl="${p.id}" aria-pressed="${!!e}">${bild(p.id)}<span class="txt">${paar(p.id)}</span></button>`;
 };
 function koerper(t) {
@@ -78,18 +78,29 @@ function zeichne(oben) {
   const t = tafeln[nr], k = kapitel.find(x => x.id === t.kapitel), drin = tafeln.filter(x => x.kapitel === k.id);
   const buch = $('#buch');
   buch.dataset.kapitel = k.id;
-  $('#zahl').textContent = Einsatz.anzahl();
   merken();
+  Einsatz.zeigeStand();
   $('#frage').innerHTML = `<h1>${paar('q_' + t.id)}</h1>${hoeren('q_' + t.id)}`;
   const s = $('#seite');
   s.dir = sprache.dir;
   s.innerHTML = (t.typ === 'koerper' ? koerper(t) : t.typ === 'skala' ? skala(t) : `<div class="raster n${t.punkte.length}">${t.punkte.map(p => kachel(t, p)).join('')}</div>`)
     + (t.typ === 'zeigen' || t.ohne_extra ? '' : extras(t));
   if (oben) s.scrollTop = 0;
-  $('#leiste').innerHTML = Einsatz.leiste();
   $('#wo').innerHTML = `<b>${esc(t.kurz)}</b><span>${k.name}, Tafel ${drin.indexOf(t) + 1} von ${drin.length}</span>`;
   $('#zurueck').disabled = nr === 0; $('#weiter').disabled = nr === tafeln.length - 1;
-  $('#register').innerHTML = kapitel.map(x => `<button data-kap="${x.id}" ${x.id === k.id ? 'aria-current="page"' : ''}><span>${esc(x.name)}</span></button>`).join('');
+  zeichneRand(t, k);
+  Einsatz.passeEin(s, { min: 14, max: t.typ === 'zeigen' ? 22 : 34, spalten: t.typ === 'koerper' || t.typ === 'skala' ? [1] : [1, 2, 3], eng: '.kachel, .wahl, .pt, .de' });
+}
+// Rand: alle Kapitel, darunter die Tafeln des offenen Kapitels. Unterkapitel stehen eingerückt beim Oberkapitel.
+function zeichneRand(t, k) {
+  const oben = k.unter || k.id, rand = $('#register');
+  const reiter = x => `<button data-kap="${x.id}" class="${x.unter ? 'unterkapitel' : ''}" ${x === k ? 'aria-current="true"' : ''}>${esc(x.name)}</button>`;
+  const seiten = x => x === k ? `<div class="seiten" data-kap-farbe="${x.id}">${tafeln.filter(y => y.kapitel === x.id).map(y =>
+    `<button data-tafel="${y.id}" class="${antworten[y.id] ? 'da' : ''}" ${y === t ? 'aria-current="page"' : ''}>${esc(y.rand || y.kurz)}</button>`).join('')}</div>` : '';
+  rand.innerHTML = kapitel.filter(x => !x.unter).map(x => reiter(x) + seiten(x)
+    + (x.id === oben ? kapitel.filter(u => u.unter === x.id).map(u => reiter(u) + seiten(u)).join('') : '')).join('');
+  const an = rand.querySelector('[aria-current=page]');
+  rand.scrollTop = an.offsetTop - rand.offsetTop - rand.clientHeight / 2;
 }
 const dialogZu = d => { if (d.open) d.close(); };
 function zeigeKarte() {
@@ -99,6 +110,7 @@ function zeigeKarte() {
     <div class="gross">${bild(p.id)}<p class="${(pt(p.id) || '').length > 150 ? 'lang' : ''}">${paar(p.id)}</p></div>
     <div class="antworten" dir="${sprache.dir}">${p.antworten.map(a => `<button data-antwort="${a}" class="${a}" aria-pressed="${e?.wert === a}">${paar(a)}</button>`).join('')}</div>${extras(t, p.id)}`;
   if (!d.open) d.showModal();
+  Einsatz.passeEin(d.querySelector('.gross'), { min: 20, max: 60, spalten: [1], eng: 'p' });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-wahl]'); if (!b) return;
@@ -107,12 +119,11 @@ document.addEventListener('click', e => {
   else if (d.wahl) { setze(t, d.wahl, true); zeichne(); }
   else if (d.karte) { karte = d.karte; zeigeKarte(); }
   else if (d.antwort) { setze(t, karte, d.antwort); dialogZu($('#karte')); zeichne(); }
+  else if (d.tafel) { nr = tafeln.findIndex(x => x.id === d.tafel); zeichne(true); }
   else if (d.kap) { nr = tafeln.findIndex(x => x.kapitel === d.kap); zeichne(true); }
   else if ('zu' in d) dialogZu(b.closest('dialog'));
   else if (b.id === 'zurueck' || b.id === 'weiter') { nr += b.id === 'weiter' ? 1 : -1; zeichne(true); }
-  else if (b.id === 'zeigverlauf' || 'bericht' in d || b.id === 'leiste') Einsatz.zeigeBericht();
-  else if (b.id === 'neu') Einsatz.fragNeu();
-  else if (b.id === 'wechsel') Einsatz.wechsle(hier(), t.typ === 'zeigen');
+  else if ('bericht' in d) Einsatz.zeigeBericht();
 });
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('path[data-wahl]')) { e.preventDefault(); const id = e.target.dataset.wahl; setze(tafeln[nr], id, true); zeichne(); $(`path[data-wahl="${id}"]`)?.focus(); }
@@ -120,7 +131,7 @@ document.addEventListener('keydown', e => {
 window.speechSynthesis?.getVoices();
 
 // Stelle, an der man gerade ist, damit der Wechsel zur passenden Frage führt
-const hier = () => { const t = tafeln[nr]; return t.typ === 'zeigen' ? `${t.id}.${($('#karte').open && karte) || t.punkte[0].id}` : t.id; };
+const hier = () => { const t = tafeln[nr]; return t.typ === 'zeigen' ? `${t.id}.${t.punkte[0].id}` : t.id; };
 function oeffne(stelle) {
   const [t, p] = stelle.split('.'), i = tafeln.findIndex(x => x.id === t);
   if (i < 0) return;
@@ -129,7 +140,7 @@ function oeffne(stelle) {
 }
 
 (async () => {
-  try { await Einsatz.starte('tafeln', oeffne); }
+  try { await Einsatz.starte('tafeln', { oeffne, hier: () => [hier(), tafeln[nr].typ === 'zeigen'], heim() { $('#seite').scrollTop = 0; } }); }
   catch { document.body.textContent = 'Die Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; return; }
   const stand = Einsatz.stand;
   if (!stand.sprache) return location.replace('../');

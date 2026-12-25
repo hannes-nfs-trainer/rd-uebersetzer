@@ -149,6 +149,7 @@ const DETAILS = [
   { name: 'Bauch von vorne', teile: [['bauch_ro', 'M10 6H64V51H12Z'], ['bauch_lo', 'M66 6H120L118 51H66Z'], ['bauch_ru', 'M12 53H64V98H16Z'], ['bauch_lu', 'M66 53H118L114 98H66Z']] },
 ];
 Object.assign(PIKTO, {
+  ekg_ruhig: sitzt + `<g transform="translate(58 4) scale(.4)">${lunge}</g>`,
   th_druck: PIKTO.drueckend, th_klein: bueste + o('r', 62, 80, 6) + l('r', 'M62 66V70M76 80H72M52 70L55 73', 4),
   th_gross: bueste + `<ellipse cx="50" cy="83" rx="27" ry="13" fill="var(--r)"/>`,
   th_sek: uhr(0, 12), th_u20: uhr(0, 120), th_ue20: uhr(0, 240),

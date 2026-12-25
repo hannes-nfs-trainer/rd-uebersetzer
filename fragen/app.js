@@ -24,30 +24,35 @@ function zeige(...k) {
   speechSynthesis?.cancel();
   main.replaceChildren(...k);
   main.scrollTop = 0;
-  $('#leiste').hidden = false;
-  $('#anzahl').textContent = Einsatz.anzahl();
-  $('#band').innerHTML = Einsatz.leiste();
+  Einsatz.zeigeStand();
 }
 
 function liste() {
   offen = null;
-  const b = daten.bereiche.find(x => x.id === z.bereich);
+  const b = daten.bereiche.find(x => x.id === z.bereich), oben = b.unter || b.id;
+  const teile = daten.bereiche.filter(x => x.id === oben || x.unter === oben);
+  const reiter = (x, name, an) => el('button', { 'data-b': x.id, 'aria-current': an && 'true', klick: () => { z.bereich = x.id; merken(); liste(); } }, name);
+  const knopf = (f, klasse) => {
+    const a = z.antworten[f.id];
+    return el('button', { class: klasse + (a ? ' da' : '') + (a && istWarnung(f, a.wert) ? ' warn' : ''), klick: () => stelle(f) },
+      f.kurz, a ? el('span', {}, alsText(f, a.wert)) : null);
+  };
   zeige(
-    el('h1', {}, 'Frage wählen'),
-    el('div', { class: 'reiter' }, ...daten.bereiche.map(x => el('button', {
-      'aria-current': x === b && 'true', klick: () => { z.bereich = x.id; merken(); liste(); }
-    }, x.name))),
-    el('div', { class: 'raster' }, ...b.fragen.map(f => {
-      const a = z.antworten[f.id];
-      return el('button', { class: a && istWarnung(f, a.wert) && 'warn', klick: () => stelle(f) },
-        f.kurz, a ? el('span', {}, alsText(f, a.wert)) : null);
-    })));
+    el('div', { class: 'reiter' }, ...daten.bereiche.filter(x => !x.unter).map(x => reiter(x, x.name, x.id === oben))),
+    el('section', { class: 'blatt', 'data-b': b.id },
+      teile.length > 1 ? el('div', { class: 'unterreiter' }, ...teile.map(x => reiter(x, x.id === oben ? `${x.name} allgemein` : x.name, x === b))) : null,
+      ...b.fragen.filter(f => !f.unter).map(h => {
+        const unter = b.fragen.filter(f => f.unter === h.id);
+        return el('div', { class: 'gruppe', style: `flex-grow:${1 + Math.ceil(unter.length / 2)}` }, knopf(h, 'hauptfrage'),
+          unter.length ? el('div', { class: 'unterfragen' }, ...unter.map(f => knopf(f, 'unterfrage'))) : null);
+      })));
+  Einsatz.passeEin(main, { min: 15, max: 21, spalten: [2, 3], eng: '.unterfrage, .hauptfrage' });
 }
 
 function stelle(f) {
   offen = f; z.bereich = f.bereich; merken();
   if (f.typ === 'personalwahl') {
-    return zeige(el('h1', {}, f.kurz), el('div', { class: 'stapel' }, ...f.antworten.map(a => el('button', {
+    return zeige(el('h1', {}, f.kurz), el('div', { class: 'stapel fuellt' }, ...f.antworten.map(a => el('button', {
       klick: () => patient(f, a)
     }, de(a)))));
   }
@@ -63,6 +68,8 @@ function patient(f, gewaehlt) {
   const auf = () => {
     main.querySelectorAll('[data-a]').forEach(b => b.setAttribute('aria-pressed', wahl.has(b.dataset.a)));
     main.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('an', wahl.has(b.dataset.r)));
+    main.querySelector('.chips')?.replaceChildren(...f.antworten.filter(a => wahl.has(a)).map(a =>
+      el('button', { 'data-a': a, klick: () => tippe(a) }, t(a), klein(a), el('i', { 'aria-hidden': 'true' }, '×'))));
     const x = main.querySelector('.fertig'); if (x) x.disabled = !wahl.size, x.style.opacity = wahl.size ? 1 : .45;
   };
   const tippe = a => {
@@ -83,23 +90,24 @@ function patient(f, gewaehlt) {
       return el('button', { style: `border-bottom-color:hsl(${130 - 130 * i / (f.bis - f.von)} 65% 42%)`, klick: () => tippe(n) }, String(n));
     })));
   } else if (gewaehlt) {
-    teil.push(el('p', { class: 'frage' }, t(gewaehlt)),
+    teil.push(el('p', { class: 'frage ziel' }, t(gewaehlt)),
       el('div', { class: 'antworten' }, el('button', { klick: () => speichere(f, [gewaehlt]) }, t('verstanden'), klein('verstanden'))));
   } else {
-    if (f.typ === 'koerper') teil.push(koerper(tippe));
-    teil.push(el('div', { class: 'antworten' }, ...f.antworten.map(knopf)));
+    if (f.typ === 'koerper') teil.push(koerper(tippe), el('div', { class: 'chips' }));
+    else teil.push(el('div', { class: 'antworten' }, ...f.antworten.map(knopf)));
   }
   if (mehrere) teil.push(el('button', { class: 'haupt fertig', klick: () => speichere(f, f.antworten.filter(a => wahl.has(a))) }, t('fertig'), klein('fertig')));
   const immer = f.typ === 'info' || gewaehlt ? ['unverstanden'] : daten.immer;
   teil.push(el('div', { class: 'immer' }, ...immer.map(a => el('button', { klick: () => speichere(f, [a]) }, t(a), klein(a)))));
-  zeige(el('section', { lang: s.id, dir: s.dir },
+  zeige(el('section', { class: 'patient', lang: s.id, dir: s.dir },
     el('div', { class: 'kopf' }, el('span', { class: 'leise', lang: 'de', dir: 'ltr' }, f.kurz),
       el('button', { klick: lies, lang: 'de', dir: 'ltr' }, '🔊 Vorlesen')),
     hinweis,
     el('p', { class: 'frage' }, t('frage_' + f.id)),
-    z.sprache === 'de' ? null : el('p', { class: 'leise', lang: 'de', dir: 'ltr' }, de('frage_' + f.id)),
+    z.sprache === 'de' ? null : el('p', { class: 'deutsch', lang: 'de', dir: 'ltr' }, de('frage_' + f.id)),
     ...teil));
   auf();
+  Einsatz.passeEin(main, { min: 16, max: f.typ === 'koerper' ? 26 : 54, spalten: f.typ === 'koerper' ? [1] : [1, 2, 3], eng: '.antworten button, .fertig, .frage' });
   if (z.vorlesen) lies();
 }
 
@@ -129,19 +137,14 @@ function ergebnis(f, wert) {
   const ziel = f.springe?.[wert[0]] || f.weiter;
   const next = ziel ? fragen.find(x => x.id === ziel) : fragen[fragen.indexOf(f) + 1];
   const extra = Object.entries(f.angebot || {}).filter(([a]) => wert.includes(a)).map(([, id]) => fragen.find(x => x.id === id));
-  zeige(el('div', { class: 'ergebnis' + (istWarnung(f, wert) ? ' warn' : ''), role: 'status' },
+  zeige(el('section', { class: 'fertigblatt' }, el('div', { class: 'ergebnis' + (istWarnung(f, wert) ? ' warn' : ''), role: 'status' },
       el('p', {}, f.kurz), el('p', { class: 'gross' }, alsText(f, wert))),
     el('div', { class: 'stapel' },
-      ...extra.map(x => el('button', { class: 'haupt', klick: () => stelle(x) }, `Zum Reiter ${daten.bereiche.find(b => b.id === x.bereich).name}`)),
+      ...extra.map(x => el('button', { class: 'haupt', klick: () => stelle(x) }, `Weiter zu ${daten.bereiche.find(b => b.id === x.bereich).name}`)),
       next ? el('button', { class: 'haupt', klick: () => stelle(next) }, `Weiter: ${next.kurz}`) : null,
       el('button', { klick: () => stelle(f) }, 'Frage noch einmal stellen'),
-      el('button', { klick: liste }, 'Andere Frage wählen')));
+      el('button', { klick: liste }, 'Andere Frage wählen'))));
 }
-
-$('#zurListe').onclick = liste;
-$('#zurUebersicht').onclick = $('#band').onclick = () => Einsatz.zeigeBericht();
-$('#neu').onclick = () => Einsatz.fragNeu();
-$('#wechsel').onclick = () => Einsatz.wechsle((offen || daten.bereiche.find(b => b.id === z.bereich).fragen[0]).id, !offen);
 
 // Links und rechts sind aus Sicht des Patienten gemeint.
 function koerper(tippe) {
@@ -173,14 +176,18 @@ function koerper(tippe) {
     fig.querySelectorAll('[data-r]').forEach(p => p.addEventListener('click', () => tippe(p.dataset.r)));
     return fig;
   };
-  return el('div', {}, el('div', { class: 'koerper' }, figur(true), figur(false)), el('div', { class: 'koerper' },
+  return el('div', { class: 'karten' }, el('div', { class: 'koerper' }, figur(true), figur(false)), el('div', { class: 'koerper detail' },
     detail('Kopf von vorne', [['ohr_r', 'M32 34C12 24 8 44 14 62C18 76 28 80 35 72Z'], ['ohr_l', 'M98 34C118 24 122 44 116 62C112 76 102 80 95 72Z'], ['kopf', 'M65 7C88 7 96 26 95 50C94 76 80 98 65 98S36 76 35 50C34 26 42 7 65 7Z'], ['nase', 'M65 34L82 72Q65 82 48 72Z']]),
     detail('Bauch von vorne', [['bauch_ro', 'M10 6H65V52H12Z'], ['bauch_lo', 'M65 6H120L118 52H65Z'], ['bauch_ru', 'M12 52H65V98H16Z'], ['bauch_lu', 'M65 52H118L114 98H65Z']])));
 }
 
 (async () => {
   try {
-    await Einsatz.starte('fragen', id => stelle(fragen.find(f => f.id === id)));
+    await Einsatz.starte('fragen', {
+      oeffne: id => stelle(fragen.find(f => f.id === id)),
+      hier: () => [(offen || daten.bereiche.find(b => b.id === z.bereich).fragen[0]).id, !offen],
+      heim: () => liste(),
+    });
     if (!Einsatz.stand.sprache) return location.replace('../');
     ({ sprachen } = Einsatz); daten = Einsatz.fragen;
     texte = { de: Einsatz.texteFragen };
