@@ -28,6 +28,23 @@
    "name": "Begrüßung",
    "text": "Vorstellen, erklären, Angst und Panik",
    "symbol": "M4 5h16v11H10l-5 4v-4H4z M8 9h8 M8 12h5",
+   "gruppen": [
+    {
+     "name": "Kennenlernen",
+     "fragen": [
+      "1.1",
+      "1.2",
+      "1.3"
+     ]
+    },
+    {
+     "name": "Untersuchung",
+     "fragen": [
+      "1.4",
+      "1.6"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "1.1",
@@ -35,7 +52,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"
     },
     {
      "id": "1.2",
@@ -44,7 +62,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "1.1"
+     "unter": "1.1",
+     "symbol": "M7 2h10v20H7zM11 18h2"
     },
     {
      "id": "1.3",
@@ -55,7 +74,8 @@
       "vorlesen"
      ],
      "vorlesen_bei": "vorlesen",
-     "unter": "1.1"
+     "unter": "1.1",
+     "symbol": "M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"
     },
     {
      "id": "1.4",
@@ -64,7 +84,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "symbol": "M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 9 1v-3M17 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"
     },
     {
      "id": "1.6",
@@ -72,7 +93,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M6 6l12 12"
     }
    ]
   },
@@ -80,6 +102,28 @@
    "id": "beruhigen",
    "name": "Beruhigen",
    "unter": "start",
+   "einzeln": true,
+   "gruppen": [
+    {
+     "name": "Nach Angst fragen",
+     "fragen": [
+      "1.7",
+      "1.8",
+      "1.9"
+     ]
+    },
+    {
+     "name": "Beruhigen",
+     "fragen": [
+      "1.5",
+      "1.10",
+      "1.11",
+      "1.12",
+      "1.13",
+      "1.14"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "1.5",
@@ -87,7 +131,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9 9.5v.5M15 9.5v.5M8 14q4 4 8 0"
     },
     {
      "id": "1.7",
@@ -102,7 +147,8 @@
       "angst": "1.8",
       "panik": "1.8"
      },
-     "weiter": "1.10"
+     "weiter": "1.10",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9 9.5v.5M15 9.5v.5M8 16q2-2 4 0t4 0"
     },
     {
      "id": "1.8",
@@ -120,7 +166,8 @@
      "folge": {
       "*": "1.9"
      },
-     "unter": "1.7"
+     "unter": "1.7",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.1"
     },
     {
      "id": "1.9",
@@ -130,7 +177,8 @@
       "ja",
       "nein"
      ],
-     "unter": "1.7"
+     "unter": "1.7",
+     "symbol": "M4 5v5h5M4.5 10A8 8 0 1 1 4 14M12 8v5l3 2"
     },
     {
      "id": "1.10",
@@ -138,7 +186,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20z"
     },
     {
      "id": "1.11",
@@ -146,7 +195,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M5 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M14.5 8a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M2 20v-2a6 6 0 0 1 12 0v2M16 13a5 5 0 0 1 6 5v2"
     },
     {
      "id": "1.12",
@@ -154,7 +204,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M12 4v8M12 9c-3 0-3 2-5 5-2 3-3 7 0 6 2-.5 4-1 4-3v-5M12 9c3 0 3 2 5 5 2 3 3 7 0 6-2-.5-4-1-4-3v-5"
     },
     {
      "id": "1.13",
@@ -162,7 +213,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M4 5h16v11H10l-5 4v-4H4zM12 8v.1M12 11v2.5"
     },
     {
      "id": "1.14",
@@ -170,7 +222,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M8 12V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 7c-3 0-4-2-7-7a1.5 1.5 0 0 1 2.5-1.5L8 14"
     }
    ]
   },
@@ -179,6 +232,25 @@
    "name": "Beschwerden",
    "text": "Was ist los, seit wann, Verlauf",
    "symbol": "M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M5 21v-3a7 7 0 0 1 14 0v3 M12 14v4 M10 16h4",
+   "gruppen": [
+    {
+     "name": "Was ist los?",
+     "fragen": [
+      "2.1",
+      "2.2",
+      "2.7"
+     ]
+    },
+    {
+     "name": "Seit wann und wie?",
+     "fragen": [
+      "2.3",
+      "2.4",
+      "2.5",
+      "2.6"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "2.1",
@@ -200,7 +272,8 @@
       "blutung",
       "laehmung",
       "allergie"
-     ]
+     ],
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v6M12 16.5v.1"
     },
     {
      "id": "2.2",
@@ -220,7 +293,8 @@
      "warnung_bei": [
       "atemnot"
      ],
-     "unter": "2.1"
+     "unter": "2.1",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v8M8 12h8"
     },
     {
      "id": "2.3",
@@ -233,7 +307,8 @@
       "h4_24",
       "tage",
       "laenger"
-     ]
+     ],
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2"
     },
     {
      "id": "2.4",
@@ -246,7 +321,8 @@
      "warnung_bei": [
       "ploetzlich"
      ],
-     "unter": "2.3"
+     "unter": "2.3",
+     "symbol": "M13 2 5 14h6l-1 8 9-13h-6z"
     },
     {
      "id": "2.5",
@@ -260,7 +336,8 @@
      "warnung_bei": [
       "schlimmer"
      ],
-     "unter": "2.3"
+     "unter": "2.3",
+     "symbol": "M3 17l6-6 4 4 8-9M15 6h6v6"
     },
     {
      "id": "2.6",
@@ -270,7 +347,8 @@
       "ja",
       "nein"
      ],
-     "unter": "2.3"
+     "unter": "2.3",
+     "symbol": "M4 5v5h5M4.5 10A8 8 0 1 1 4 14M12 8v5l3 2"
     },
     {
      "id": "2.7",
@@ -282,7 +360,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M7.5 9l3 2M10.5 9l-3 2M13.5 9l3 2M16.5 9l-3 2M9 16h6"
     }
    ]
   },
@@ -291,6 +370,26 @@
    "name": "Schmerz",
    "text": "Ort, Stärke, Art, Brustschmerz",
    "symbol": "M13 2 5 14h6l-1 8 9-13h-6z",
+   "gruppen": [
+    {
+     "name": "Beschreiben",
+     "fragen": [
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "3.5"
+     ]
+    },
+    {
+     "name": "Was verändert den Schmerz?",
+     "fragen": [
+      "3.6",
+      "3.7",
+      "3.8"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "3.1",
@@ -306,7 +405,8 @@
      "erledigt": {
       "2.1": "schmerzen",
       "2.2": "schmerzen"
-     }
+     },
+     "symbol": "M13 2 5 14h6l-1 8 9-13h-6z"
     },
     {
      "id": "3.2",
@@ -337,7 +437,8 @@
      "angebot": {
       "brust": "6.1"
      },
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M12 21c-5-6-7-8-7-12a7 7 0 0 1 14 0c0 4-2 6-7 12zM9.5 9a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0"
     },
     {
      "id": "3.3",
@@ -346,7 +447,8 @@
      "von": 0,
      "bis": 10,
      "warnung_ab": 7,
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M4 20v-4M9.5 20v-8M15 20V8M20 20V4"
     },
     {
      "id": "3.4",
@@ -363,7 +465,8 @@
      "warnung_bei": [
       "reissend"
      ],
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M8 4H5v17h14V4h-3M8 3h8v4H8zM8.5 12h7M8.5 16h5"
     },
     {
      "id": "3.5",
@@ -384,7 +487,8 @@
       "kiefer",
       "ruecken"
      ],
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M12 12L4 4M4 9V4h5M12 12l8 8M15 20h5v-5"
     },
     {
      "id": "3.6",
@@ -397,7 +501,8 @@
       "sturzunfall",
       "aufgewacht"
      ],
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M10 8l6 4-6 4z"
     },
     {
      "id": "3.7",
@@ -410,7 +515,8 @@
       "beianstrengung",
       "nichtsdavon"
      ],
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M12 20V5M6 11l6-6 6 6"
     },
     {
      "id": "3.8",
@@ -423,13 +529,45 @@
       "nichts"
      ],
      "weiter": "4.1",
-     "unter": "3.1"
+     "unter": "3.1",
+     "symbol": "M12 4v15M6 13l6 6 6-6"
     }
    ]
   },
   {
    "id": "thorax",
    "name": "Brustschmerz",
+   "unter": "schmerz",
+   "gruppen": [
+    {
+     "name": "Beschreiben",
+     "fragen": [
+      "6.1",
+      "6.2",
+      "6.3",
+      "6.4"
+     ]
+    },
+    {
+     "name": "Dazu gefragt",
+     "fragen": [
+      "6.5",
+      "6.11",
+      "6.12",
+      "6.13"
+     ]
+    },
+    {
+     "name": "Wann schlimmer oder besser?",
+     "fragen": [
+      "6.6",
+      "6.7",
+      "6.8",
+      "6.9",
+      "6.10"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "6.1",
@@ -458,7 +596,8 @@
       "reissend": [
        "gefahr"
       ]
-     }
+     },
+     "symbol": "M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20z"
     },
     {
      "id": "6.2",
@@ -479,7 +618,8 @@
        "andere"
       ]
      },
-     "unter": "6.1"
+     "unter": "6.1",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"
     },
     {
      "id": "6.3",
@@ -501,7 +641,8 @@
        "herz"
       ]
      },
-     "unter": "6.1"
+     "unter": "6.1",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2"
     },
     {
      "id": "6.4",
@@ -539,7 +680,8 @@
        "herz"
       ]
      },
-     "unter": "6.1"
+     "unter": "6.1",
+     "symbol": "M12 12L4 4M4 9V4h5M12 12l8 8M15 20h5v-5"
     },
     {
      "id": "6.5",
@@ -581,7 +723,8 @@
       "fieber": [
        "andere"
       ]
-     }
+     },
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v8M8 12h8"
     },
     {
      "id": "6.11",
@@ -599,7 +742,8 @@
        "gefahr"
       ]
      },
-     "unter": "6.5"
+     "unter": "6.5",
+     "symbol": "M9 3v9c0 4-3 5-3 7 0 1 1 2 3 2h9c1-3-1-4-3-5V3"
     },
     {
      "id": "6.12",
@@ -617,7 +761,8 @@
        "gefahr"
       ]
      },
-     "unter": "6.5"
+     "unter": "6.5",
+     "symbol": "M5 14l9-9a3.5 3.5 0 0 1 5 5l-9 9a3.5 3.5 0 0 1-5-5zM10 9l5 5M12 11.900v.1"
     },
     {
      "id": "6.13",
@@ -635,7 +780,8 @@
        "herz"
       ]
      },
-     "unter": "6.5"
+     "unter": "6.5",
+     "symbol": "M4 5v5h5M4.5 10A8 8 0 1 1 4 14M12 8v5l3 2"
     },
     {
      "id": "6.6",
@@ -652,7 +798,8 @@
       "ja": [
        "herz"
       ]
-     }
+     },
+     "symbol": "M12 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 10l5-3 3 4 4 1M11 12l-2 4-5 1M11 13l4 3v5"
     },
     {
      "id": "6.7",
@@ -671,7 +818,8 @@
        "gefahr"
       ]
      },
-     "unter": "6.6"
+     "unter": "6.6",
+     "symbol": "M12 4v8M12 9c-3 0-3 2-5 5-2 3-3 7 0 6 2-.5 4-1 4-3v-5M12 9c3 0 3 2 5 5 2 3 3 7 0 6-2-.5-4-1-4-3v-5"
     },
     {
      "id": "6.8",
@@ -686,7 +834,8 @@
        "andere"
       ]
      },
-     "unter": "6.6"
+     "unter": "6.6",
+     "symbol": "M12 3v10M8 9l4 4 4-4M4 17h16M4 21h16"
     },
     {
      "id": "6.9",
@@ -701,7 +850,8 @@
        "andere"
       ]
      },
-     "unter": "6.6"
+     "unter": "6.6",
+     "symbol": "M14.5 7a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M14 9c-4 0-7 3-7 7v5M7 16l8-1"
     },
     {
      "id": "6.10",
@@ -716,16 +866,58 @@
        "andere"
       ]
      },
-     "unter": "6.6"
+     "unter": "6.6",
+     "symbol": "M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-3 0-6 1-9z"
     }
-   ],
-   "unter": "schmerz"
+   ]
   },
   {
    "id": "vorgeschichte",
    "name": "Vorgeschichte",
    "text": "Allergien, Medikamente, Kontraindikationen",
    "symbol": "M8 4H5v17h14V4h-3 M8 3h8v4H8z M8.5 12h7 M8.5 16h5",
+   "gruppen": [
+    {
+     "name": "Allergien",
+     "fragen": [
+      "4.1",
+      "4.16"
+     ]
+    },
+    {
+     "name": "Medikamente",
+     "fragen": [
+      "4.2",
+      "4.3",
+      "4.4",
+      "4.5",
+      "4.6"
+     ]
+    },
+    {
+     "name": "Krankheiten",
+     "fragen": [
+      "4.7",
+      "4.8",
+      "4.13"
+     ]
+    },
+    {
+     "name": "Kurz davor",
+     "fragen": [
+      "4.12",
+      "4.10"
+     ]
+    },
+    {
+     "name": "Alkohol und Drogen",
+     "fragen": [
+      "4.11",
+      "4.14",
+      "4.15"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "4.1",
@@ -745,7 +937,8 @@
      "folge": {
       "medikamente": "4.16"
      },
-     "weiter": "4.2"
+     "weiter": "4.2",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v6M12 16.5v.1"
     },
     {
      "id": "4.16",
@@ -843,7 +1036,8 @@
       "med_vel",
       "anderes"
      ],
-     "unter": "4.1"
+     "unter": "4.1",
+     "symbol": "M8 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4zM4 12h8M16 5h5M18.5 2.5v5M15 20l6-6"
     },
     {
      "id": "4.2",
@@ -855,7 +1049,8 @@
      ],
      "springe": {
       "nein": "4.6"
-     }
+     },
+     "symbol": "M8 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4zM4 12h8M16 7a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4"
     },
     {
      "id": "4.3",
@@ -865,7 +1060,8 @@
       "habehier",
       "habenicht"
      ],
-     "unter": "4.2"
+     "unter": "4.2",
+     "symbol": "M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"
     },
     {
      "id": "4.4",
@@ -887,7 +1083,8 @@
       "blutverduenner",
       "insulin"
      ],
-     "unter": "4.2"
+     "unter": "4.2",
+     "symbol": "M8 4H5v17h14V4h-3M8 3h8v4H8zM8.5 12h7M8.5 16h5"
     },
     {
      "id": "4.5",
@@ -901,7 +1098,8 @@
      "warnung_bei": [
       "mehr"
      ],
-     "unter": "4.2"
+     "unter": "4.2",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2"
     },
     {
      "id": "4.6",
@@ -914,7 +1112,8 @@
      "warnung_bei": [
       "ja"
      ],
-     "unter": "4.2"
+     "unter": "4.2",
+     "symbol": "M8 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4zM4 12h8M17 5v14M14 8l3-3 3 3"
     },
     {
      "id": "4.7",
@@ -933,7 +1132,8 @@
       "leber",
       "krebs",
       "anderes"
-     ]
+     ],
+     "symbol": "M8 4H5v17h14V4h-3M8 3h8v4H8zM8.5 12h7M8.5 16h5"
     },
     {
      "id": "4.8",
@@ -946,7 +1146,8 @@
      "warnung_bei": [
       "ja"
      ],
-     "unter": "4.7"
+     "unter": "4.7",
+     "symbol": "M4 20L15 9M13 7l4 4 4-7zM4 20h7"
     },
     {
      "id": "4.13",
@@ -959,7 +1160,8 @@
      "warnung_bei": [
       "ja"
      ],
-     "unter": "4.7"
+     "unter": "4.7",
+     "symbol": "M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M12 3v4M12 17v4M3 12h4M17 12h4M5.5 5.5l3 3M15.5 15.5l3 3M18.5 5.5l-3 3M8.5 15.5l-3 3"
     },
     {
      "id": "4.12",
@@ -973,7 +1175,8 @@
       "verbrennung",
       "schnitt",
       "anderes"
-     ]
+     ],
+     "symbol": "M12 3L2 20h20zM12 9v5M12 17v.1"
     },
     {
      "id": "4.10",
@@ -983,7 +1186,8 @@
       "u2h",
       "h2_6",
       "m6h"
-     ]
+     ],
+     "symbol": "M7 3v7M4 3v4a3 3 0 0 0 6 0V3M7 10v11M17 3c-3 2-3 6-3 9h3zM17 12v9"
     },
     {
      "id": "4.11",
@@ -997,7 +1201,8 @@
      "folge": {
       "drogen": "4.14"
      },
-     "weiter": "8.1"
+     "weiter": "8.1",
+     "symbol": "M6 3h12l-1 7a5 5 0 0 1-10 0zM12 15v6M8 21h8"
     },
     {
      "id": "4.14",
@@ -1026,7 +1231,8 @@
      "folge": {
       "*": "4.15"
      },
-     "unter": "4.11"
+     "unter": "4.11",
+     "symbol": "M4 20l4-4M7 13l4 4 7-7-4-4zM16 4l4 4M10 10l2 2M12.5 7.5l2 2"
     },
     {
      "id": "4.15",
@@ -1037,7 +1243,8 @@
       "h2_6",
       "m6h"
      ],
-     "unter": "4.11"
+     "unter": "4.11",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2"
     }
    ]
   },
@@ -1046,6 +1253,33 @@
    "name": "Kontraindikationen",
    "unter": "vorgeschichte",
    "reihe": true,
+   "gruppen": [
+    {
+     "name": "Organe",
+     "fragen": [
+      "8.1",
+      "8.2",
+      "8.3",
+      "8.4",
+      "8.8"
+     ]
+    },
+    {
+     "name": "Nerven und Muskeln",
+     "fragen": [
+      "8.9",
+      "8.10"
+     ]
+    },
+    {
+     "name": "Weitere",
+     "fragen": [
+      "4.9",
+      "8.6",
+      "8.7"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "8.1",
@@ -1057,7 +1291,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M3 9c4-4 12-5 18-3 0 5-4 7-9 8-3 1-4 4-6 4-3 0-4-5-3-9z"
     },
     {
      "id": "8.2",
@@ -1069,7 +1304,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M9 4C5 4 3 8 3 12s2 8 5 8c4 0 2-4 2-6s3-2 3-5-2-5-4-5zM11 13c4 0 4 3 5 8"
     },
     {
      "id": "8.3",
@@ -1081,7 +1317,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"
     },
     {
      "id": "8.4",
@@ -1093,7 +1330,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"
     },
     {
      "id": "4.9",
@@ -1106,7 +1344,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M9 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M11 8c-3 0-4 3-4 6v7M11 8c1 2 6 3 6 7 0 2-2 3-5 3v3"
     },
     {
      "id": "8.6",
@@ -1118,7 +1357,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M9 3h6M10 3v6L4 19c-.5 1 0 2 1 2h14c1 0 1.5-1 1-2L14 9V3M7 15h10"
     },
     {
      "id": "8.7",
@@ -1130,7 +1370,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M8 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4zM4 12h8M15 6l6 6M21 6l-6 6"
     },
     {
      "id": "8.8",
@@ -1142,7 +1383,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12 19 15 12 20zM12 7v13"
     },
     {
      "id": "8.9",
@@ -1154,7 +1396,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M4 14c2-6 5-9 8-9l2 3-3 3c3-1 7 0 9 4-2 4-10 5-16 3z"
     },
     {
      "id": "8.10",
@@ -1166,7 +1409,8 @@
      ],
      "warnung_bei": [
       "ja"
-     ]
+     ],
+     "symbol": "M12 5a3 3 0 0 0-5 1 3 3 0 0 0-2 5 3 3 0 0 0 1 5 3 3 0 0 0 6 2zM12 5a3 3 0 0 1 5 1 3 3 0 0 1 2 5 3 3 0 0 1-1 5 3 3 0 0 1-6 2z"
     }
    ]
   },
@@ -1175,6 +1419,43 @@
    "name": "Maßnahmen",
    "text": "Blutdruck, EKG, Zugang ankündigen",
    "symbol": "M3 12h4l2.5-6 4 12 2.5-6h5",
+   "einzeln": true,
+   "gruppen": [
+    {
+     "name": "Messen",
+     "fragen": [
+      "7.1",
+      "7.2",
+      "7.4",
+      "7.5"
+     ]
+    },
+    {
+     "name": "Behandeln",
+     "fragen": [
+      "7.3",
+      "7.6",
+      "7.7"
+     ]
+    },
+    {
+     "name": "Lagern",
+     "fragen": [
+      "7.8",
+      "7.9"
+     ]
+    },
+    {
+     "name": "Bitte mitmachen",
+     "fragen": [
+      "7.10",
+      "7.11",
+      "7.12",
+      "7.13",
+      "7.14"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "7.1",
@@ -1183,7 +1464,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "symbol": "M4 18a9 9 0 1 1 16 0M12 15l4-5M4 18h16"
     },
     {
      "id": "7.2",
@@ -1193,7 +1475,8 @@
       "ja",
       "nein"
      ],
-     "unter": "7.1"
+     "unter": "7.1",
+     "symbol": "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"
     },
     {
      "id": "7.3",
@@ -1203,7 +1486,8 @@
       "ja",
       "nein"
      ],
-     "unter": "7.1"
+     "unter": "7.1",
+     "symbol": "M4 9h11a3 3 0 1 0-3-3M4 13h14a3 3 0 1 1-3 3M4 17h7"
     },
     {
      "id": "7.4",
@@ -1212,7 +1496,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "symbol": "M3 12h4l2.5-6 4 12 2.5-6h5"
     },
     {
      "id": "7.5",
@@ -1221,7 +1506,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "7.4"
+     "unter": "7.4",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9.5 9v6M14.5 9v6"
     },
     {
      "id": "7.6",
@@ -1230,7 +1516,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "symbol": "M4 20l4-4M7 13l4 4 7-7-4-4zM16 4l4 4M10 10l2 2M12.5 7.5l2 2"
     },
     {
      "id": "7.7",
@@ -1240,7 +1527,8 @@
       "ja",
       "nein"
      ],
-     "unter": "7.6"
+     "unter": "7.6",
+     "symbol": "M8 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4zM4 12h8M16 12h6M19 9v6"
     },
     {
      "id": "7.8",
@@ -1249,7 +1537,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "symbol": "M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M7 13h10v4H7zM4 21c1-3 3-4 3-4M20 21c-1-3-3-4-3-4"
     },
     {
      "id": "7.9",
@@ -1257,7 +1546,8 @@
      "typ": "info",
      "antworten": [
       "verstanden"
-     ]
+     ],
+     "symbol": "M3 6v13M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M5 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"
     },
     {
      "id": "7.10",
@@ -1266,7 +1556,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "7.9"
+     "unter": "7.9",
+     "symbol": "M12 4v8M12 9c-3 0-3 2-5 5-2 3-3 7 0 6 2-.5 4-1 4-3v-5M12 9c3 0 3 2 5 5 2 3 3 7 0 6-2-.5-4-1-4-3v-5"
     },
     {
      "id": "7.11",
@@ -1275,7 +1566,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "7.9"
+     "unter": "7.9",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9 9.5v.5M15 9.5v.5M10 15.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"
     },
     {
      "id": "7.12",
@@ -1284,7 +1576,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "7.9"
+     "unter": "7.9",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9 9.5v.5M15 9.5v.5M8 14q4 4 8 0"
     },
     {
      "id": "7.13",
@@ -1293,7 +1586,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "7.9"
+     "unter": "7.9",
+     "symbol": "M9.5 5a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M3 11h18M12 11v5M8 21l4-5 4 5"
     },
     {
      "id": "7.14",
@@ -1302,7 +1596,8 @@
      "antworten": [
       "verstanden"
      ],
-     "unter": "7.9"
+     "unter": "7.9",
+     "symbol": "M8 12V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 7c-3 0-4-2-7-7a1.5 1.5 0 0 1 2.5-1.5L8 14"
     }
    ]
   },
@@ -1311,6 +1606,25 @@
    "name": "Transport",
    "text": "Klinik, Gehen, Angehörige",
    "symbol": "M2 6h12v11H2z M14 10h4l4 4v3h-8z M6 17a2 2 0 1 0 .01 0 M18 17a2 2 0 1 0 .01 0",
+   "gruppen": [
+    {
+     "name": "Ziel und Fahrt",
+     "fragen": [
+      "5.2",
+      "5.7",
+      "5.3",
+      "5.6"
+     ]
+    },
+    {
+     "name": "Organisatorisches",
+     "fragen": [
+      "5.1",
+      "5.4",
+      "5.5"
+     ]
+    }
+   ],
    "fragen": [
     {
      "id": "5.1",
@@ -1319,7 +1633,8 @@
      "antworten": [
       "ja",
       "nein"
-     ]
+     ],
+     "symbol": "M3 6h18v13H3zM3 10h18M7 15h4"
     },
     {
      "id": "5.2",
@@ -1335,7 +1650,8 @@
      ],
      "springe": {
       "ja": "5.3"
-     }
+     },
+     "symbol": "M2 6h12v11H2zM14 10h4l4 4v3h-8zM4 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"
     },
     {
      "id": "5.7",
@@ -1348,7 +1664,8 @@
      "warnung_bei": [
       "bleibe"
      ],
-     "unter": "5.2"
+     "unter": "5.2",
+     "symbol": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M8 8l8 8M16 8l-8 8"
     },
     {
      "id": "5.3",
@@ -1362,7 +1679,8 @@
       "zfp",
       "psychambulanz"
      ],
-     "unter": "5.2"
+     "unter": "5.2",
+     "symbol": "M4 21V6h16v15M12 9v6M9 12h6M9 21v-3h6v3M2 21h20"
     },
     {
      "id": "5.6",
@@ -1373,7 +1691,8 @@
       "mithilfe",
       "nein"
      ],
-     "unter": "5.2"
+     "unter": "5.2",
+     "symbol": "M11 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M13 8l-2 6 4 3v4M11 14l-4 7M13 9l4 3M12 9l-4 3"
     },
     {
      "id": "5.4",
@@ -1382,7 +1701,8 @@
      "antworten": [
       "nummer",
       "nein"
-     ]
+     ],
+     "symbol": "M5 3l4 1 1 4-2 2c1 3 3 5 6 6l2-2 4 1 1 4c-1 2-3 2-5 2C9 20 4 15 3 8c0-2 0-4 2-5z"
     },
     {
      "id": "5.5",
@@ -1392,7 +1712,8 @@
       "ja",
       "nein"
      ],
-     "unter": "5.4"
+     "unter": "5.4",
+     "symbol": "M4 5h16v11H10l-5 4v-4H4zM8 13l4-6 4 6M9.5 11h5"
     }
    ]
   }

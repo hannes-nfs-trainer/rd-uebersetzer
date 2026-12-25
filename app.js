@@ -131,7 +131,7 @@ const beantwortet = f => !!z.antworten[f.id];
 const teileVon = id => daten.bereiche.filter(b => b.id === id || b.unter === id);
 function fortschritt(id) {
   const f = teileVon(id).flatMap(b => b.fragen), n = f.filter(beantwortet).length;
-  return n ? `${n} von ${f.length}` : `${f.length} Fragen`;
+  return `${n} von ${f.length}`;
 }
 
 // Übersicht nach der Sprachauswahl, nur für das Personal
@@ -158,10 +158,12 @@ function liste(art = 'neu') {
   offen = null; weg = []; nochmal = null; z.lauf = null; merken(); gehe('liste');
   const b = daten.bereiche.find(x => x.id === z.bereich), oben = b.unter || b.id, teile = teileVon(oben);
   const kopf = daten.bereiche.find(x => x.id === oben);
-  const zeile = f => {
-    const a = z.antworten[f.id];
-    return el('button', { 'data-f': f.id, class: (f.unter ? 'unterfrage' : 'hauptfrage') + (a && istWarnung(f, a.wert) ? ' warn' : ''), klick: () => { z.lauf = null; stelle(f); } },
-      el('span', {}, f.kurz, a ? el('small', {}, alsText(f, a.wert)) : null), symbol(a ? pfeil.haken : pfeil.rechts));
+  // Lange Wörter nur an der Wortfuge trennen
+  const trenne = x => x.replace(/(Medikamenten|Herzklappen|Begleit|Leber|Nieren|Versicherten|Haupt|Dauer|Bewusst|Neuro|Schwanger|Verschlechte)(?=[a-zäöü]{4,})/, '$1\u00ad');
+  const kachel = id => {
+    const f = frage(id), a = z.antworten[id];
+    return el('button', { 'data-f': id, class: 'kachel' + (a ? ' da' : '') + (a && istWarnung(f, a.wert) ? ' warn' : ''), klick: () => { z.lauf = null; stelle(f); } },
+      el('span', { class: 'oben' }, symbol(f.symbol), a ? symbol(pfeil.haken) : null), el('span', {}, trenne(f.kurz), a ? el('small', {}, alsText(f, a.wert)) : null));
   };
   const fest = !!$('.themenkopf') && teile.some(x => x.id === vorher); // Beim Wechsel im Thema bleibt der Kopf ruhig stehen
   zeige(art, el('div', { class: 'themenkopf', 'data-b': oben, 'data-fest': fest },
@@ -169,7 +171,8 @@ function liste(art = 'neu') {
     ...(teile.length > 1 ? [el('div', { class: 'teile', 'data-b': oben, 'data-fest': fest }, ...teile.map(x => el('button', { 'data-teil': x.id, 'aria-current': x === b && 'true',
       klick: () => { z.bereich = x.id; liste(teile.indexOf(x) < teile.indexOf(b) ? 'zurueck' : 'vor'); } }, x.id === oben ? 'Allgemein' : x.name)))] : []),
     el('section', { class: 'blatt', 'data-b': b.id },
-      el('button', { class: 'alle', klick: () => laufe(b.fragen.map(f => f.id), 'liste') }, `Alle ${b.fragen.length} nacheinander fragen`), ...b.fragen.map(zeile)));
+      b.einzeln ? null : el('button', { class: 'alle', klick: () => laufe(b.fragen.map(f => f.id), 'liste') }, `Alle ${b.fragen.length} nacheinander fragen`, symbol(pfeil.los)),
+      ...b.gruppen.map(g => el('section', { class: 'gruppe' }, el('h2', {}, g.name), el('div', { class: 'kacheln' }, ...g.fragen.map(kachel))))));
   vorher = b.id;
 }
 

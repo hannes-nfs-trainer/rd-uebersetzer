@@ -1,7 +1,7 @@
 // Legt alles beim ersten Öffnen ab, danach läuft die App ohne Netz.
 // Bei jeder Änderung an Inhalten oder Code die Versionsnummer erhöhen.
 // Die Tonpakete liegen getrennt im Speicher „rd-ton“ (siehe ton.js), damit sie nicht jedes Mal neu laden.
-const V = 'rd-uebersetzer-10';
+const V = 'rd-uebersetzer-11';
 const SPRACHEN = ['de', 'en', 'fr', 'ar', 'uk', 'ru', 'tr', 'fa', 'ro', 'it', 'es'];
 const DATEIEN = ['./', 'index.html', 'app.js', 'bericht.js', 'ton.js', 'style.css', 'manifest.json',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
