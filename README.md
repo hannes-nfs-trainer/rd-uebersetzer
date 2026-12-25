@@ -15,9 +15,10 @@ Die App läuft nach dem ersten Öffnen offline und sendet keine Antworten. Ein l
 - `app.js`: Ablauf und Darstellung
 - `bericht.js`: Kurzbericht und „Brustschmerz einordnen“
 - `ton.js`: Vorlesen
-- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage, `reihe` stellt die Fragen eines Bereichs direkt nacheinander. `erledigt` überspringt eine Frage, wenn eine andere sie schon beantwortet. `sampler` ist die Reihenfolge für „Der Reihe nach fragen“, `text` und `symbol` gehören zur Fläche des Themas auf der Übersicht.
+- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage, `reihe` stellt die Fragen eines Bereichs direkt nacheinander. `marken` zeigt bekannte Handelsnamen unter einer Antwort. `erledigt` überspringt eine Frage, wenn eine andere sie schon beantwortet. `sampler` ist die Reihenfolge für „Der Reihe nach fragen“, `text` und `symbol` gehören zur Fläche des Themas auf der Übersicht.
 - `data/texte.<sprache>.json`: Texte je Sprache
 - `data/bericht.json`: Reihenfolge und Kurztexte im Bericht. Jede neue Frage braucht hier einen Eintrag. `null` lässt eine Antwort in der Kurzfassung weg.
+- Medikamente bei den Allergien: SAA/BPR 2025 (Stand Juli 2025) und Supplement Baden-Württemberg (Stand 27.03.2026, Metamizol), ohne Sauerstoff. Bei einer neuen Ausgabe abgleichen.
 - `data/hinweise.json`: Gruppen und Warntext der Übersicht „Brustschmerz einordnen“
 - `data/sprachen.json`: Sprachen, ihr Tonpaket und die Handzeichen (`geste`), die beim Vorlesen „mit Antworten“ angesagt werden. Die Ansage selbst steht als `ansage` in den Textdateien. Für Arabisch und Persisch ohne Daumen, weil das Zeichen dort beleidigend wirken kann.
 - `ton/`: je Sprache mehrere kleine Tonpakete, erzeugt mit `werkzeug/ton.py`

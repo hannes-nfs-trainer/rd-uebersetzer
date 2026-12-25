@@ -286,6 +286,11 @@
     "frage": "4.1"
    },
    {
+    "thema": "Medikamentenallergie",
+    "kurz": "Allergie angegeben gegen {}",
+    "frage": "4.16"
+   },
+   {
     "thema": "Dauermedikation",
     "texte": {
      "Ja": "nimmt regelmäßig Medikamente",

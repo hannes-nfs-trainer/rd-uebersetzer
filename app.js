@@ -66,12 +66,13 @@ function passeEin({ min, max, spalten, eng, roll = [min, spalten.at(-1)] }) {
   const setze = (p, sp) => { main.style.setProperty('--p', p + 'px'); main.style.setProperty('--sp', sp); main.dataset.sp = sp; };
   const passt = () => main.scrollHeight <= main.clientHeight + 1 && teile.every(x => x.scrollWidth <= x.clientWidth + 1);
   let gut = null;
-  main.classList.remove('bricht');
+  main.classList.remove('bricht'); main.classList.add('misst');
   for (const sp of spalten) {
     let lo = min, hi = max, treffer = 0;
     while (lo <= hi) { const m = (lo + hi) >> 1; setze(m, sp); if (passt()) { treffer = m; lo = m + 1; } else hi = m - 1; }
     if (treffer && (!gut || treffer > gut[0])) gut = [treffer, sp];
   }
+  main.classList.remove('misst');
   if (gut) return setze(...gut);
   main.classList.add('bricht'); setze(...roll); // reicht der Platz nicht, wird gescrollt
 }
@@ -261,7 +262,7 @@ function patient(f, gewaehlt, art) {
     }
     auf();
   };
-  const knopf = a => el('button', { 'data-a': a, 'aria-pressed': !mehrere && String(gegeben.includes(a)), klick: () => tippe(a) }, t(a), klein(a));
+  const knopf = a => el('button', { 'data-a': a, 'aria-pressed': !mehrere && String(gegeben.includes(a)), klick: () => tippe(a) }, t(a), f.marken?.[a] ? el('span', { class: 'marke', dir: 'ltr' }, f.marken[a]) : null, klein(a));
   const teil = [];
   if (f.typ === 'skala') {
     teil.push(el('div', { class: 'skala', dir: 'ltr' }, ...Array.from({ length: f.bis - f.von + 1 }, (_, i) => {
