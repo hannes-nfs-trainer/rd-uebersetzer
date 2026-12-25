@@ -219,5 +219,21 @@
  "frage_8.8": "Ha un problema alle valvole del cuore o una valvola cardiaca artificiale?",
  "frage_8.9": "Ha una malattia che indebolisce i muscoli, per esempio la miastenia grave o la distrofia muscolare?",
  "frage_8.10": "Ha una malattia del cervello o del midollo spinale, per esempio epilessia, Parkinson, sclerosi multipla o un ictus in passato?",
- "ansage": "Ora leggo le risposte. Se una risposta è giusta per Lei, mostri il pollice in su, per favore. Se non è giusta, mostri il pollice in giù. Se non riesce, faccia sì o no con la testa."
+ "ansage": "Ora leggo le risposte. Se una risposta è giusta per Lei, mostri il pollice in su, per favore. Se non è giusta, mostri il pollice in giù. Se non riesce, faccia sì o no con la testa.",
+ "angst": "Sì, ho paura",
+ "panik": "Sì, sono in preda al panico",
+ "angst_leben": "Paura per la mia vita",
+ "angst_schmerz": "Il dolore",
+ "angst_behandlung": "Le cure o l'ospedale",
+ "angst_nadel": "Gli aghi o le iniezioni",
+ "angst_allein": "La solitudine",
+ "angst_familie": "Preoccupazione per la mia famiglia",
+ "frage_1.7": "In questo momento ha paura o è in preda al panico?",
+ "frage_1.8": "Che cosa Le fa paura?",
+ "frage_1.9": "Ha già avuto un attacco di panico?",
+ "frage_1.10": "Ci prendiamo cura di Lei. Siamo qui per Lei.",
+ "frage_1.11": "Non La lasciamo senza aiuto. Restiamo con Lei.",
+ "frage_1.12": "Respiri insieme a me. Inspiri lentamente dal naso ed espiri lentamente dalla bocca.",
+ "frage_1.13": "Le spieghiamo che cosa facciamo. Può farci domande in qualsiasi momento.",
+ "frage_1.14": "Se si sente peggio, alzi subito la mano, per favore."
 }

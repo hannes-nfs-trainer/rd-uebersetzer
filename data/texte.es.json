@@ -219,5 +219,21 @@
  "frage_8.8": "¿Tiene un problema en las válvulas del corazón o una válvula artificial?",
  "frage_8.9": "¿Tiene una enfermedad que debilita los músculos, por ejemplo miastenia gravis o distrofia muscular?",
  "frage_8.10": "¿Tiene una enfermedad del cerebro o de la médula espinal, por ejemplo epilepsia, párkinson, esclerosis múltiple o un derrame cerebral (ictus) en el pasado?",
- "ansage": "Ahora leeré las respuestas. Si una respuesta es correcta para usted, ponga el pulgar hacia arriba, por favor. Si no lo es, ponga el pulgar hacia abajo. Si no puede, diga sí o no con la cabeza."
+ "ansage": "Ahora leeré las respuestas. Si una respuesta es correcta para usted, ponga el pulgar hacia arriba, por favor. Si no lo es, ponga el pulgar hacia abajo. Si no puede, diga sí o no con la cabeza.",
+ "angst": "Sí, tengo miedo",
+ "panik": "Sí, tengo pánico",
+ "angst_leben": "Miedo por mi vida",
+ "angst_schmerz": "El dolor",
+ "angst_behandlung": "El tratamiento o el hospital",
+ "angst_nadel": "Las agujas o las inyecciones",
+ "angst_allein": "La soledad",
+ "angst_familie": "Preocupación por mi familia",
+ "frage_1.7": "¿Tiene miedo o pánico en este momento?",
+ "frage_1.8": "¿Qué le da miedo?",
+ "frage_1.9": "¿Ha tenido alguna vez un ataque de pánico?",
+ "frage_1.10": "Estamos cuidando de usted. Estamos aquí para ayudarle.",
+ "frage_1.11": "No le dejamos sin ayuda. Nos quedamos con usted.",
+ "frage_1.12": "Respire conmigo. Tome aire despacio por la nariz y suéltelo despacio por la boca.",
+ "frage_1.13": "Le explicamos lo que hacemos. Puede hacernos preguntas en cualquier momento.",
+ "frage_1.14": "Si se siente peor, levante la mano enseguida, por favor."
 }

@@ -219,5 +219,21 @@
  "frage_8.8": "Avez-vous une maladie des valves du cœur ou une valve cardiaque artificielle ?",
  "frage_8.9": "Avez-vous une maladie qui affaiblit les muscles, par exemple une myasthénie ou une myopathie ?",
  "frage_8.10": "Avez-vous une maladie du cerveau ou de la moelle épinière, par exemple une épilepsie, la maladie de Parkinson, une sclérose en plaques ou un ancien AVC ?",
- "ansage": "Je vais maintenant lire les réponses. Si une réponse est juste pour vous, levez le pouce, s'il vous plaît. Si elle n'est pas juste, baissez le pouce. Si ce n'est pas possible, faites oui ou non de la tête."
+ "ansage": "Je vais maintenant lire les réponses. Si une réponse est juste pour vous, levez le pouce, s'il vous plaît. Si elle n'est pas juste, baissez le pouce. Si ce n'est pas possible, faites oui ou non de la tête.",
+ "angst": "Oui, j'ai peur",
+ "panik": "Oui, je panique",
+ "angst_leben": "Peur pour ma vie",
+ "angst_schmerz": "La douleur",
+ "angst_behandlung": "Les soins ou l'hôpital",
+ "angst_nadel": "Les aiguilles ou les piqûres",
+ "angst_allein": "La solitude",
+ "angst_familie": "L'inquiétude pour ma famille",
+ "frage_1.7": "Avez-vous peur ou êtes-vous en panique en ce moment ?",
+ "frage_1.8": "Qu'est-ce qui vous fait peur ?",
+ "frage_1.9": "Avez-vous déjà eu une crise de panique ?",
+ "frage_1.10": "Nous nous occupons de vous. Nous sommes là pour vous.",
+ "frage_1.11": "Nous restons à vos côtés. Nous ne vous laisserons pas sans aide.",
+ "frage_1.12": "Respirez avec moi. Inspirez lentement par le nez et expirez lentement par la bouche.",
+ "frage_1.13": "Nous vous expliquons ce que nous faisons. Vous pouvez nous poser des questions à tout moment.",
+ "frage_1.14": "Si vous vous sentez plus mal, levez tout de suite la main, s'il vous plaît."
 }

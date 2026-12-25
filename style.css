@@ -1,7 +1,7 @@
 /* Ruhige, neutrale Flächen. Farbe nur als schmale Kante je Bereich, Rot nur für Warnhinweise.
    Groß ist nur, was der Patient liest. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101417);--flaeche:light-dark(#fff,#1a2025);--text:light-dark(#0f1c26,#f1f5f8);--leise:light-dark(#475763,#b0bec8);--rand:light-dark(#c5ccd1,#454f57);--blau:light-dark(#2f5f86,#9dbdd6);--aufblau:light-dark(#fff,#10202c);--rot:light-dark(#a83832,#eba49d);--rotbg:light-dark(#fbf0ef,#2f1e1d);--wahl:light-dark(#e3ebf1,#2a3943)}
-[data-b=start]{--k:light-dark(#6f6030,#bfb185);--hell:#f6f0de}
+[data-b=start],[data-b=beruhigen]{--k:light-dark(#6f6030,#bfb185);--hell:#f6f0de}
 [data-b=beschwerde]{--k:light-dark(#86563a,#cda58c);--hell:#f8ebe2}
 [data-b=schmerz],[data-b=thorax]{--k:light-dark(#864b57,#cb9ea6);--hell:#f8e8eb}
 [data-b=vorgeschichte],[data-b=kontra]{--k:light-dark(#3a6081,#9ab8cf);--hell:#e4eef6}

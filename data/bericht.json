@@ -66,6 +66,39 @@
   ]
  },
  {
+  "name": "Angst und Panik",
+  "themen": [
+   {
+    "thema": "Angst oder Panik",
+    "texte": {
+     "Nein": "keine Angst oder Panik",
+     "Ja, ich habe Angst": "hat Angst",
+     "Ja, ich habe Panik": "hat Panik"
+    },
+    "frage": "1.7"
+   },
+   {
+    "thema": "Grund der Angst",
+    "kurz": "Grund: {}",
+    "frage": "1.8",
+    "namen": {
+     "Angst um mein Leben": "Angst ums eigene Leben",
+     "Die Behandlung oder das Krankenhaus": "Behandlung oder Krankenhaus",
+     "Allein zu sein": "Alleinsein",
+     "Sorge um meine Familie": "Sorge um die Familie"
+    }
+   },
+   {
+    "thema": "Frühere Panikattacke",
+    "texte": {
+     "Ja": "hatte schon eine Panikattacke",
+     "Nein": "hatte noch keine Panikattacke"
+    },
+    "frage": "1.9"
+   }
+  ]
+ },
+ {
   "name": "Schmerz",
   "themen": [
    {
@@ -597,6 +630,41 @@
      "Verstanden": null
     },
     "frage": "1.5"
+   },
+   {
+    "thema": "Wir kümmern uns",
+    "texte": {
+     "Verstanden": null
+    },
+    "frage": "1.10"
+   },
+   {
+    "thema": "Nicht allein",
+    "texte": {
+     "Verstanden": null
+    },
+    "frage": "1.11"
+   },
+   {
+    "thema": "Gemeinsam atmen",
+    "texte": {
+     "Verstanden": null
+    },
+    "frage": "1.12"
+   },
+   {
+    "thema": "Wir erklären alles",
+    "texte": {
+     "Verstanden": null
+    },
+    "frage": "1.13"
+   },
+   {
+    "thema": "Bei Verschlechterung Hand heben",
+    "texte": {
+     "Verstanden": null
+    },
+    "frage": "1.14"
    },
    {
     "thema": "Nicht bewegen",

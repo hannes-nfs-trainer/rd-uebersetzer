@@ -219,5 +219,21 @@
  "frage_8.8": "Haben Sie einen Herzklappenfehler oder eine künstliche Herzklappe?",
  "frage_8.9": "Haben Sie eine Krankheit, die Ihre Muskeln schwach macht, zum Beispiel Myasthenia gravis oder Muskelschwund?",
  "frage_8.10": "Haben Sie eine Krankheit des Gehirns oder des Rückenmarks, zum Beispiel Epilepsie, Parkinson, Multiple Sklerose oder einen früheren Schlaganfall?",
- "ansage": "Ich lese jetzt die Antworten vor. Wenn eine Antwort zutrifft, zeigen Sie bitte den Daumen nach oben. Wenn sie nicht zutrifft, zeigen Sie den Daumen nach unten. Wenn das nicht geht, nicken Sie oder schütteln Sie den Kopf."
+ "ansage": "Ich lese jetzt die Antworten vor. Wenn eine Antwort zutrifft, zeigen Sie bitte den Daumen nach oben. Wenn sie nicht zutrifft, zeigen Sie den Daumen nach unten. Wenn das nicht geht, nicken Sie oder schütteln Sie den Kopf.",
+ "angst": "Ja, ich habe Angst",
+ "panik": "Ja, ich habe Panik",
+ "angst_leben": "Angst um mein Leben",
+ "angst_schmerz": "Schmerzen",
+ "angst_behandlung": "Die Behandlung oder das Krankenhaus",
+ "angst_nadel": "Nadeln oder Spritzen",
+ "angst_allein": "Allein zu sein",
+ "angst_familie": "Sorge um meine Familie",
+ "frage_1.7": "Haben Sie gerade Angst oder Panik?",
+ "frage_1.8": "Was macht Ihnen Angst?",
+ "frage_1.9": "Hatten Sie schon einmal eine Panikattacke?",
+ "frage_1.10": "Wir kümmern uns um Sie. Wir sind für Sie da.",
+ "frage_1.11": "Sie sind nicht allein. Wir bleiben bei Ihnen.",
+ "frage_1.12": "Atmen Sie mit mir zusammen. Langsam durch die Nase ein und langsam durch den Mund aus.",
+ "frage_1.13": "Wir erklären Ihnen, was wir tun. Sie können uns jederzeit Fragen stellen.",
+ "frage_1.14": "Wenn es Ihnen schlechter geht, heben Sie bitte sofort die Hand."
 }

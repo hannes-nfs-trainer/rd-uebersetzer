@@ -20,7 +20,7 @@ Die App läuft nach dem ersten Öffnen offline und sendet keine Antworten. Ein l
 - `data/bericht.json`: Reihenfolge und Kurztexte im Bericht. Jede neue Frage braucht hier einen Eintrag. `null` lässt eine Antwort in der Kurzfassung weg.
 - `data/hinweise.json`: Gruppen und Warntext der Übersicht „Brustschmerz einordnen“
 - `data/sprachen.json`: Sprachen, ihr Tonpaket und die Handzeichen (`geste`), die beim Vorlesen „mit Antworten“ angesagt werden. Die Ansage selbst steht als `ansage` in den Textdateien. Für Arabisch und Persisch ohne Daumen, weil das Zeichen dort beleidigend wirken kann.
-- `ton/`: je Sprache zwölf kleine Tonpakete, erzeugt mit `werkzeug/ton.py`
+- `ton/`: je Sprache mehrere kleine Tonpakete, erzeugt mit `werkzeug/ton.py`
 
 ## Inhalte ändern
 

@@ -219,5 +219,21 @@
  "frage_8.8": "Do you have a heart valve problem or an artificial heart valve?",
  "frage_8.9": "Do you have a disease that makes your muscles weak, such as myasthenia gravis or muscular dystrophy?",
  "frage_8.10": "Do you have a disease of the brain or spinal cord, such as epilepsy, Parkinson's disease, multiple sclerosis or a stroke in the past?",
- "ansage": "I will now read the answers. If an answer is right for you, please show a thumbs up. If it is not, show a thumbs down. If you cannot do that, nod or shake your head."
+ "ansage": "I will now read the answers. If an answer is right for you, please show a thumbs up. If it is not, show a thumbs down. If you cannot do that, nod or shake your head.",
+ "angst": "Yes, I am afraid",
+ "panik": "Yes, I am panicking",
+ "angst_leben": "Fear for my life",
+ "angst_schmerz": "Pain",
+ "angst_behandlung": "The treatment or the hospital",
+ "angst_nadel": "Needles or injections",
+ "angst_allein": "Being alone",
+ "angst_familie": "Worry about my family",
+ "frage_1.7": "Are you feeling afraid or panicky right now?",
+ "frage_1.8": "What is making you afraid?",
+ "frage_1.9": "Have you ever had a panic attack before?",
+ "frage_1.10": "We are taking care of you. We are here for you.",
+ "frage_1.11": "You are not alone. We will stay with you.",
+ "frage_1.12": "Breathe together with me. Slowly in through your nose, and slowly out through your mouth.",
+ "frage_1.13": "We will explain what we are doing. You can ask us questions at any time.",
+ "frage_1.14": "If you feel worse, please raise your hand right away."
 }

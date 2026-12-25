@@ -17,7 +17,8 @@
    "ton/en-08-8d2c3d00.bin",
    "ton/en-09-f23e9d03.bin",
    "ton/en-10-1cd0f39e.bin",
-   "ton/en-11-171c3cd4.bin"
+   "ton/en-11-171c3cd4.bin",
+   "ton/en-12-b2609772.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -39,7 +40,8 @@
    "ton/fr-08-afc528b9.bin",
    "ton/fr-09-c78a72af.bin",
    "ton/fr-10-09c8ddf9.bin",
-   "ton/fr-11-030c365a.bin"
+   "ton/fr-11-030c365a.bin",
+   "ton/fr-12-d47fd2a3.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -61,7 +63,8 @@
    "ton/ar-08-782f113a.bin",
    "ton/ar-09-156cc64f.bin",
    "ton/ar-10-f67dae13.bin",
-   "ton/ar-11-d6a779f4.bin"
+   "ton/ar-11-d6a779f4.bin",
+   "ton/ar-12-e56f8ee6.bin"
   ],
   "geste": "Hand heben: trifft zu. Hand unten: trifft nicht zu. Oder „ja“ und „nein“ sagen."
  },
@@ -83,7 +86,8 @@
    "ton/uk-08-31977538.bin",
    "ton/uk-09-a448793d.bin",
    "ton/uk-10-2cc516c9.bin",
-   "ton/uk-11-ab5178df.bin"
+   "ton/uk-11-ab5178df.bin",
+   "ton/uk-12-a9795cbd.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -105,7 +109,8 @@
    "ton/ru-08-f8ee96ce.bin",
    "ton/ru-09-65c102e8.bin",
    "ton/ru-10-c78af62e.bin",
-   "ton/ru-11-1c81d6f6.bin"
+   "ton/ru-11-1c81d6f6.bin",
+   "ton/ru-12-038d1b36.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -127,7 +132,8 @@
    "ton/tr-08-08a95533.bin",
    "ton/tr-09-1e095551.bin",
    "ton/tr-10-e07ab881.bin",
-   "ton/tr-11-ba21b00a.bin"
+   "ton/tr-11-ba21b00a.bin",
+   "ton/tr-12-e2a60967.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder „evet“ (ja) und „hayır“ (nein) sagen."
  },
@@ -149,7 +155,8 @@
    "ton/fa-08-1f56089b.bin",
    "ton/fa-09-e2ed31ae.bin",
    "ton/fa-10-0ef00781.bin",
-   "ton/fa-11-06f651fc.bin"
+   "ton/fa-11-06f651fc.bin",
+   "ton/fa-12-8cd65f70.bin"
   ],
   "geste": "Hand heben: trifft zu. Hand unten: trifft nicht zu. Oder „ja“ und „nein“ sagen."
  },
@@ -171,7 +178,8 @@
    "ton/ro-08-4b4fff85.bin",
    "ton/ro-09-32cf1212.bin",
    "ton/ro-10-e21c55fc.bin",
-   "ton/ro-11-f76cdb50.bin"
+   "ton/ro-11-f76cdb50.bin",
+   "ton/ro-12-ead03c5c.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -193,7 +201,8 @@
    "ton/it-08-844940c9.bin",
    "ton/it-09-49a4b557.bin",
    "ton/it-10-86af648b.bin",
-   "ton/it-11-97ac10a6.bin"
+   "ton/it-11-97ac10a6.bin",
+   "ton/it-12-215918a4.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -215,7 +224,8 @@
    "ton/es-08-8e61bd4f.bin",
    "ton/es-09-5042bbe0.bin",
    "ton/es-10-7fb763f7.bin",
-   "ton/es-11-0f83e540.bin"
+   "ton/es-11-0f83e540.bin",
+   "ton/es-12-aa4b85ab.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
@@ -237,7 +247,8 @@
    "ton/de-08-edc253af.bin",
    "ton/de-09-c8ebd414.bin",
    "ton/de-10-89415bd6.bin",
-   "ton/de-11-0dffcd6f.bin"
+   "ton/de-11-0dffcd6f.bin",
+   "ton/de-12-44193f6a.bin"
   ],
   "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  }

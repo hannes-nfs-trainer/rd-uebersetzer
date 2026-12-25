@@ -26,7 +26,7 @@
   {
    "id": "start",
    "name": "Begrüßung",
-   "text": "Vorstellen, erklären, beruhigen",
+   "text": "Vorstellen, erklären, Angst und Panik",
    "symbol": "M4 5h16v11H10l-5 4v-4H4z M8 9h8 M8 12h5",
    "fragen": [
     {
@@ -67,6 +67,21 @@
      ]
     },
     {
+     "id": "1.6",
+     "kurz": "Nicht bewegen",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beruhigen",
+   "name": "Beruhigen",
+   "unter": "start",
+   "fragen": [
+    {
      "id": "1.5",
      "kurz": "Beruhigen",
      "typ": "info",
@@ -75,13 +90,87 @@
      ]
     },
     {
-     "id": "1.6",
-     "kurz": "Nicht bewegen",
+     "id": "1.7",
+     "kurz": "Angst oder Panik",
+     "typ": "eine",
+     "antworten": [
+      "nein",
+      "angst",
+      "panik"
+     ],
+     "folge": {
+      "angst": "1.8",
+      "panik": "1.8"
+     },
+     "weiter": "1.10"
+    },
+    {
+     "id": "1.8",
+     "kurz": "Grund der Angst",
+     "typ": "mehrere",
+     "antworten": [
+      "angst_leben",
+      "angst_schmerz",
+      "angst_behandlung",
+      "angst_nadel",
+      "angst_allein",
+      "angst_familie",
+      "anderes"
+     ],
+     "folge": {
+      "*": "1.9"
+     },
+     "unter": "1.7"
+    },
+    {
+     "id": "1.9",
+     "kurz": "Frühere Panikattacke",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "unter": "1.7"
+    },
+    {
+     "id": "1.10",
+     "kurz": "Wir kümmern uns",
      "typ": "info",
      "antworten": [
       "verstanden"
-     ],
-     "unter": "1.5"
+     ]
+    },
+    {
+     "id": "1.11",
+     "kurz": "Nicht allein",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ]
+    },
+    {
+     "id": "1.12",
+     "kurz": "Gemeinsam atmen",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ]
+    },
+    {
+     "id": "1.13",
+     "kurz": "Wir erklären alles",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ]
+    },
+    {
+     "id": "1.14",
+     "kurz": "Bei Verschlechterung Hand heben",
+     "typ": "info",
+     "antworten": [
+      "verstanden"
+     ]
     }
    ]
   },

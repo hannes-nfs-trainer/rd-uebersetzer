@@ -219,5 +219,21 @@
  "frage_8.8": "Kalp kapağı hastalığınız veya yapay kalp kapağınız var mı?",
  "frage_8.9": "Kaslarınızı zayıflatan bir hastalığınız var mı, örneğin myastenia gravis veya kas erimesi?",
  "frage_8.10": "Beyin veya omurilik hastalığınız var mı, örneğin epilepsi (sara), Parkinson, multipl skleroz (MS) veya geçirilmiş inme (felç)?",
- "ansage": "Şimdi cevapları okuyorum. Cevap sizin için doğruysa lütfen başparmağınızı yukarı kaldırın. Doğru değilse başparmağınızı aşağı çevirin. Bunu yapamıyorsanız evet veya hayır deyin."
+ "ansage": "Şimdi cevapları okuyorum. Cevap sizin için doğruysa lütfen başparmağınızı yukarı kaldırın. Doğru değilse başparmağınızı aşağı çevirin. Bunu yapamıyorsanız evet veya hayır deyin.",
+ "angst": "Evet, korkuyorum",
+ "panik": "Evet, panik içindeyim",
+ "angst_leben": "Hayatım için korkuyorum",
+ "angst_schmerz": "Ağrı",
+ "angst_behandlung": "Tedavi veya hastane",
+ "angst_nadel": "İğneler",
+ "angst_allein": "Yalnız kalmak",
+ "angst_familie": "Ailem için endişeleniyorum",
+ "frage_1.7": "Şu anda korku veya panik hissediyor musunuz?",
+ "frage_1.8": "Sizi korkutan nedir?",
+ "frage_1.9": "Daha önce hiç panik atak geçirdiniz mi?",
+ "frage_1.10": "Sizinle ilgileniyoruz. Sizin için buradayız.",
+ "frage_1.11": "Yalnız değilsiniz. Yanınızda kalacağız.",
+ "frage_1.12": "Benimle birlikte nefes alın. Burnunuzdan yavaşça nefes alın ve ağzınızdan yavaşça verin.",
+ "frage_1.13": "Ne yaptığımızı size açıklayacağız. Bize istediğiniz zaman soru sorabilirsiniz.",
+ "frage_1.14": "Kendinizi daha kötü hissederseniz lütfen hemen elinizi kaldırın."
 }

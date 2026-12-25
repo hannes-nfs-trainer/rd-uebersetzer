@@ -219,5 +219,21 @@
  "frage_8.8": "Aveți o problemă la valvele inimii sau o valvă artificială la inimă?",
  "frage_8.9": "Aveți o boală care vă slăbește mușchii, de exemplu miastenia gravis sau distrofie musculară?",
  "frage_8.10": "Aveți o boală a creierului sau a măduvei spinării, de exemplu epilepsie, boala Parkinson, scleroză multiplă sau un accident vascular cerebral în trecut?",
- "ansage": "Acum citesc răspunsurile. Dacă un răspuns este potrivit pentru dumneavoastră, vă rog să arătați degetul mare în sus. Dacă nu este potrivit, arătați degetul mare în jos. Dacă nu puteți, dați din cap pentru da sau clătinați din cap pentru nu."
+ "ansage": "Acum citesc răspunsurile. Dacă un răspuns este potrivit pentru dumneavoastră, vă rog să arătați degetul mare în sus. Dacă nu este potrivit, arătați degetul mare în jos. Dacă nu puteți, dați din cap pentru da sau clătinați din cap pentru nu.",
+ "angst": "Da, mi-e frică",
+ "panik": "Da, sunt în panică",
+ "angst_leben": "Teamă pentru viața mea",
+ "angst_schmerz": "Durerea",
+ "angst_behandlung": "Tratamentul sau spitalul",
+ "angst_nadel": "Acele sau injecțiile",
+ "angst_allein": "Singurătatea",
+ "angst_familie": "Îngrijorare pentru familia mea",
+ "frage_1.7": "Vă este frică sau sunteți în panică acum?",
+ "frage_1.8": "Ce vă sperie?",
+ "frage_1.9": "Ați mai avut vreodată un atac de panică?",
+ "frage_1.10": "Avem grijă de dumneavoastră. Suntem aici pentru dumneavoastră.",
+ "frage_1.11": "Nu vă lăsăm fără ajutor. Rămânem lângă dumneavoastră.",
+ "frage_1.12": "Respirați împreună cu mine. Inspirați încet pe nas și expirați încet pe gură.",
+ "frage_1.13": "Vă explicăm ce facem. Ne puteți pune întrebări oricând.",
+ "frage_1.14": "Dacă vă simțiți mai rău, vă rog să ridicați imediat mâna."
 }
