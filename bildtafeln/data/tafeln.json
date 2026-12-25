@@ -1,0 +1,918 @@
+{
+ "kapitel": [
+  {
+   "id": "start",
+   "name": "Start"
+  },
+  {
+   "id": "symptome",
+   "name": "Symptome"
+  },
+  {
+   "id": "schmerz",
+   "name": "Schmerz"
+  },
+  {
+   "id": "anamnese",
+   "name": "Anamnese"
+  },
+  {
+   "id": "massnahmen",
+   "name": "Maßnahmen"
+  },
+  {
+   "id": "transport",
+   "name": "Transport"
+  }
+ ],
+ "tafeln": [
+  {
+   "id": "start",
+   "kapitel": "start",
+   "kurz": "Begrüßung",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "rettungsdienst",
+     "kurz": "Vorstellung",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "zeigen",
+     "kurz": "App erklären",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "ruhig",
+     "kurz": "Beruhigen",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "nichtbewegen",
+     "kurz": "Nicht bewegen",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "lesen",
+     "kurz": "Lesen möglich?",
+     "antworten": [
+      "a_ja",
+      "a_vorlesen"
+     ]
+    },
+    {
+     "id": "dolmetscher",
+     "kurz": "Dolmetscher",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haupt",
+   "kapitel": "symptome",
+   "kurz": "Hauptbeschwerde",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "schmerzen"
+    },
+    {
+     "id": "atemnot",
+     "warnung": true
+    },
+    {
+     "id": "schwindel"
+    },
+    {
+     "id": "uebelkeit"
+    },
+    {
+     "id": "blutung",
+     "warnung": true
+    },
+    {
+     "id": "sturz"
+    },
+    {
+     "id": "laehmung",
+     "warnung": true
+    },
+    {
+     "id": "allergie",
+     "warnung": true
+    },
+    {
+     "id": "anderes"
+    }
+   ]
+  },
+  {
+   "id": "weitere",
+   "kapitel": "symptome",
+   "kurz": "Weitere Beschwerden",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "schmerzen"
+    },
+    {
+     "id": "atemnot",
+     "warnung": true
+    },
+    {
+     "id": "schwindel"
+    },
+    {
+     "id": "uebelkeit"
+    },
+    {
+     "id": "fieber"
+    },
+    {
+     "id": "herzrasen"
+    },
+    {
+     "id": "schweiss"
+    },
+    {
+     "id": "keine",
+     "schliesst_aus": true
+    }
+   ]
+  },
+  {
+   "id": "beginn",
+   "kapitel": "symptome",
+   "kurz": "Beginn",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "minuten"
+    },
+    {
+     "id": "u1h"
+    },
+    {
+     "id": "h1_4"
+    },
+    {
+     "id": "h4_24"
+    },
+    {
+     "id": "tage"
+    },
+    {
+     "id": "lange"
+    }
+   ]
+  },
+  {
+   "id": "beginnart",
+   "kapitel": "symptome",
+   "kurz": "Plötzlich oder langsam",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "ploetzlich",
+     "warnung": true
+    },
+    {
+     "id": "langsam"
+    }
+   ]
+  },
+  {
+   "id": "verlauf",
+   "kapitel": "symptome",
+   "kurz": "Verlauf",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "schlimmer",
+     "warnung": true
+    },
+    {
+     "id": "gleich"
+    },
+    {
+     "id": "besser"
+    }
+   ]
+  },
+  {
+   "id": "ereignis",
+   "kapitel": "symptome",
+   "kurz": "Ereignis",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "ohneunfall"
+    },
+    {
+     "id": "sturz2"
+    },
+    {
+     "id": "verkehr"
+    },
+    {
+     "id": "gewalt"
+    },
+    {
+     "id": "verbrennung"
+    },
+    {
+     "id": "schnitt"
+    },
+    {
+     "id": "anderes"
+    }
+   ]
+  },
+  {
+   "id": "kurz",
+   "kapitel": "symptome",
+   "kurz": "Bewusstlosigkeit, früher gehabt",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "ohnmacht",
+     "kurz": "Bewusstlosigkeit",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "schonmal",
+     "kurz": "Schon einmal gehabt",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ort",
+   "kapitel": "schmerz",
+   "kurz": "Ort",
+   "typ": "koerper",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "kopf"
+    },
+    {
+     "id": "hals"
+    },
+    {
+     "id": "nacken",
+     "warnung": true
+    },
+    {
+     "id": "brust",
+     "warnung": true
+    },
+    {
+     "id": "bauch"
+    },
+    {
+     "id": "becken"
+    },
+    {
+     "id": "ruecken"
+    },
+    {
+     "id": "arm_r"
+    },
+    {
+     "id": "arm_l"
+    },
+    {
+     "id": "bein_r"
+    },
+    {
+     "id": "bein_l"
+    }
+   ]
+  },
+  {
+   "id": "staerke",
+   "kapitel": "schmerz",
+   "kurz": "Stärke",
+   "typ": "skala",
+   "von": 0,
+   "bis": 10,
+   "warnung_ab": 7
+  },
+  {
+   "id": "art",
+   "kapitel": "schmerz",
+   "kurz": "Qualität",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "stechend"
+    },
+    {
+     "id": "drueckend"
+    },
+    {
+     "id": "brennend"
+    },
+    {
+     "id": "dumpf"
+    },
+    {
+     "id": "krampf"
+    },
+    {
+     "id": "reissend",
+     "warnung": true
+    }
+   ]
+  },
+  {
+   "id": "ausstrahlung",
+   "kapitel": "schmerz",
+   "kurz": "Ausstrahlung",
+   "typ": "koerper",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "kopf"
+    },
+    {
+     "id": "hals",
+     "warnung": true
+    },
+    {
+     "id": "nacken",
+     "warnung": true
+    },
+    {
+     "id": "brust"
+    },
+    {
+     "id": "bauch"
+    },
+    {
+     "id": "becken"
+    },
+    {
+     "id": "ruecken",
+     "warnung": true
+    },
+    {
+     "id": "arm_r",
+     "warnung": true
+    },
+    {
+     "id": "arm_l",
+     "warnung": true
+    },
+    {
+     "id": "bein_r"
+    },
+    {
+     "id": "bein_l"
+    },
+    {
+     "id": "nein_keine_stelle",
+     "schliesst_aus": true
+    }
+   ]
+  },
+  {
+   "id": "ausloeser",
+   "kapitel": "schmerz",
+   "kurz": "Auslöser",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "ruhe_tat"
+    },
+    {
+     "id": "anstrengung"
+    },
+    {
+     "id": "gegessen"
+    },
+    {
+     "id": "sturz"
+    },
+    {
+     "id": "aufgewacht"
+    }
+   ]
+  },
+  {
+   "id": "verstaerkung",
+   "kapitel": "schmerz",
+   "kurz": "Verstärkung",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "bewegen"
+    },
+    {
+     "id": "einatmen"
+    },
+    {
+     "id": "druck"
+    },
+    {
+     "id": "beianstrengung"
+    },
+    {
+     "id": "nichtsdavon",
+     "schliesst_aus": true
+    }
+   ]
+  },
+  {
+   "id": "linderung",
+   "kapitel": "schmerz",
+   "kurz": "Linderung",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "ruhe"
+    },
+    {
+     "id": "haltung"
+    },
+    {
+     "id": "medikamente"
+    },
+    {
+     "id": "nichts",
+     "schliesst_aus": true
+    }
+   ]
+  },
+  {
+   "id": "allergien",
+   "kapitel": "anamnese",
+   "kurz": "Allergien",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "keineallergie",
+     "schliesst_aus": true
+    },
+    {
+     "id": "antibiotika",
+     "warnung": true
+    },
+    {
+     "id": "schmerzmittel",
+     "warnung": true
+    },
+    {
+     "id": "latex"
+    },
+    {
+     "id": "lebensmittel"
+    },
+    {
+     "id": "insekten"
+    },
+    {
+     "id": "anderes"
+    }
+   ]
+  },
+  {
+   "id": "medfragen",
+   "kapitel": "anamnese",
+   "kurz": "Medikamente",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "medregel",
+     "kurz": "Dauermedikation",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "medzeigen",
+     "kurz": "Medikamente zeigen",
+     "antworten": [
+      "a_hier",
+      "a_nichthier"
+     ]
+    },
+    {
+     "id": "medheute",
+     "kurz": "Heute eingenommen",
+     "antworten": [
+      "a_wieimmer",
+      "a_vergessen",
+      "a_mehr"
+     ],
+     "warnung_bei": [
+      "a_mehr"
+     ]
+    },
+    {
+     "id": "potenz",
+     "kurz": "Potenzmittel",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "warnung_bei": [
+      "a_ja"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medgruppen",
+   "kapitel": "anamnese",
+   "kurz": "Medikamentengruppen",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "blutverduenner",
+     "warnung": true
+    },
+    {
+     "id": "bluthochdruck"
+    },
+    {
+     "id": "herz"
+    },
+    {
+     "id": "diabtab"
+    },
+    {
+     "id": "insulin",
+     "warnung": true
+    },
+    {
+     "id": "lunge"
+    },
+    {
+     "id": "epilepsie"
+    },
+    {
+     "id": "gegenschmerz"
+    },
+    {
+     "id": "psyche"
+    },
+    {
+     "id": "anderes"
+    }
+   ]
+  },
+  {
+   "id": "krankheiten",
+   "kapitel": "anamnese",
+   "kurz": "Vorerkrankungen",
+   "typ": "wahl",
+   "mehrere": true,
+   "punkte": [
+    {
+     "id": "keinekrankheit",
+     "schliesst_aus": true
+    },
+    {
+     "id": "herzkrank"
+    },
+    {
+     "id": "infarkt"
+    },
+    {
+     "id": "schlaganfall"
+    },
+    {
+     "id": "bluthochdruck"
+    },
+    {
+     "id": "diabetes"
+    },
+    {
+     "id": "asthma"
+    },
+    {
+     "id": "epilepsie"
+    },
+    {
+     "id": "niere"
+    },
+    {
+     "id": "krebs"
+    },
+    {
+     "id": "anderes"
+    }
+   ]
+  },
+  {
+   "id": "weiteres",
+   "kapitel": "anamnese",
+   "kurz": "OP, Schwangerschaft, Alkohol, Infektion",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "op",
+     "kurz": "OP in den letzten 4 Wochen",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "schwanger",
+     "kurz": "Schwangerschaft",
+     "antworten": [
+      "a_ja",
+      "a_vielleicht",
+      "a_nein"
+     ],
+     "warnung_bei": [
+      "a_ja"
+     ]
+    },
+    {
+     "id": "alkohol",
+     "kurz": "Alkohol und Drogen",
+     "antworten": [
+      "a_nein",
+      "a_alkohol",
+      "a_drogen",
+      "a_beides"
+     ]
+    },
+    {
+     "id": "ansteckend",
+     "kurz": "Ansteckende Krankheit",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ],
+     "warnung_bei": [
+      "a_ja"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mahlzeit",
+   "kapitel": "anamnese",
+   "kurz": "Letzte Mahlzeit",
+   "typ": "wahl",
+   "punkte": [
+    {
+     "id": "u2h"
+    },
+    {
+     "id": "h2_6"
+    },
+    {
+     "id": "m6h"
+    }
+   ]
+  },
+  {
+   "id": "messen",
+   "kapitel": "massnahmen",
+   "kurz": "Untersuchung und Behandlung",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "untersuchen",
+     "kurz": "Untersuchung",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "blutdruck",
+     "kurz": "Blutdruck",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "ekg",
+     "kurz": "EKG",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "blutzucker",
+     "kurz": "Blutzucker",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "sauerstoff",
+     "kurz": "Sauerstoff",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "zugang",
+     "kurz": "Venöser Zugang",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "medgeben",
+     "kurz": "Medikament geben",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "halskrause",
+     "kurz": "Halskrause",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mitmachen",
+   "kapitel": "massnahmen",
+   "kurz": "Aufforderungen",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "tiefatmen",
+     "kurz": "Tief atmen",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "mund",
+     "kurz": "Mund öffnen",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "laecheln",
+     "kurz": "Lächeln",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "arme",
+     "kurz": "Arme vorhalten",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "hand",
+     "kurz": "Hände drücken",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "hinlegen",
+     "kurz": "Hinlegen",
+     "antworten": [
+      "a_verstanden"
+     ]
+    },
+    {
+     "id": "nichtbewegen",
+     "kurz": "Nicht bewegen",
+     "antworten": [
+      "a_verstanden"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "kapitel": "transport",
+   "kurz": "Transport und Organisation",
+   "typ": "zeigen",
+   "punkte": [
+    {
+     "id": "transport",
+     "kurz": "Transport empfehlen",
+     "antworten": [
+      "a_ja",
+      "a_nein",
+      "a_fragen"
+     ],
+     "warnung_bei": [
+      "a_nein"
+     ]
+    },
+    {
+     "id": "karte",
+     "kurz": "Karte, Ausweis",
+     "antworten": [
+      "a_ja",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "gehen",
+     "kurz": "Gehfähigkeit",
+     "antworten": [
+      "a_ja",
+      "a_mithilfe",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "angehoerige",
+     "kurz": "Angehörige",
+     "antworten": [
+      "a_nummer",
+      "a_nein"
+     ]
+    },
+    {
+     "id": "ablehnung",
+     "kurz": "Transport abgelehnt",
+     "antworten": [
+      "a_mit",
+      "a_bleibe"
+     ],
+     "warnung_bei": [
+      "a_bleibe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klinik",
+   "kapitel": "transport",
+   "kurz": "Zielklinik (Personal wählt)",
+   "typ": "wahl",
+   "ohne_extra": true,
+   "punkte": [
+    {
+     "id": "uniklinik"
+    },
+    {
+     "id": "josef"
+    },
+    {
+     "id": "diakonie"
+    },
+    {
+     "id": "loretto"
+    },
+    {
+     "id": "zfp"
+    },
+    {
+     "id": "psychamb"
+    }
+   ]
+  }
+ ]
+}

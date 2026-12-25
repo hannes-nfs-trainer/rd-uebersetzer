@@ -1,0 +1,26 @@
+[
+ {
+  "id": "en",
+  "name": "English",
+  "deutsch": "Englisch",
+  "dir": "ltr",
+  "stimme": "en-GB",
+  "zeichen": "🇬🇧"
+ },
+ {
+  "id": "ar",
+  "name": "العربية",
+  "deutsch": "Arabisch",
+  "dir": "rtl",
+  "stimme": "ar-SA",
+  "zeichen": "ع"
+ },
+ {
+  "id": "de",
+  "name": "Deutsch",
+  "deutsch": "Deutsch",
+  "dir": "ltr",
+  "stimme": "de-DE",
+  "zeichen": "🇩🇪"
+ }
+]

@@ -1,0 +1,29 @@
+.ez,.ez-band{--ez-bg:light-dark(#eef2f5,#0c1318);--ez-f:light-dark(#fff,#18232b);--ez-t:light-dark(#0f1c26,#f1f5f8);--ez-l:light-dark(#475763,#b0bec8);--ez-r:light-dark(#aebac3,#4a5a66);--ez-b:light-dark(#0b4f8a,#7dbdf0);--ez-rot:light-dark(#b3201a,#ff9d94);--ez-rotbg:light-dark(#fdeae8,#3d1714)}
+.ez-band{display:flex!important;gap:6px;overflow:hidden;white-space:nowrap;flex:1;font-size:15px;color:var(--ez-l);min-width:0}
+.ez-band i{flex:none;font-style:normal;color:var(--ez-t);padding:4px 10px;border-radius:8px;border:1px solid var(--ez-r);background:var(--ez-f)}
+.ez-band i.ez-warn{background:var(--ez-rotbg);border-color:var(--ez-rot)}
+dialog.ez{border:0;padding:0;color:var(--ez-t);background:var(--ez-bg);font:18px/1.35 -apple-system,system-ui,sans-serif}
+dialog.ez::backdrop{background:#000b}
+.ez button{font:inherit;color:inherit;min-height:56px;padding:10px 16px;border:2px solid var(--ez-r);border-radius:12px;background:var(--ez-f);cursor:pointer;text-align:center}
+.ez button.ez-haupt{background:var(--ez-b);border-color:var(--ez-b);color:var(--ez-f);font-weight:700}
+.ez button.ez-gefahr{background:var(--ez-rot);border-color:var(--ez-rot);color:var(--ez-f);font-weight:700}
+dialog.ez-bericht{width:100%;height:100%;max-width:none;max-height:none}
+dialog.ez-bericht[open]{display:flex;flex-direction:column}
+.ez .ez-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--ez-f);border-bottom:2px solid var(--ez-r)}
+.ez h1{font-size:26px;margin:0}.ez h2{font-size:20px;margin:22px 0 8px}
+.ez .ez-inhalt{flex:1;overflow-y:auto;width:100%;max-width:860px;margin:0 auto;padding:0 14px calc(20px + env(safe-area-inset-bottom))}
+.ez .ez-inhalt>button{width:100%}
+.ez ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ez li{background:var(--ez-f);border:2px solid var(--ez-r);border-radius:12px;padding:10px 12px}
+.ez li.ez-warn{background:var(--ez-rotbg);border-color:var(--ez-rot)}
+.ez h3{font-size:16px;font-weight:500;color:var(--ez-l);margin:0}
+.ez em{font-style:normal;font-weight:700;color:var(--ez-rot)}
+.ez li button{display:block;width:100%;min-height:52px;text-align:left;border:0;border-radius:0;background:none;padding:4px 0}
+.ez li button+button{border-top:1px solid var(--ez-r)}
+.ez strong{display:block;font-size:20px;line-height:1.3}.ez .ez-rot strong{color:var(--ez-rot)}
+.ez small{font-size:15px;color:var(--ez-l)}.ez small u{margin-left:10px;color:var(--ez-b)}
+.ez s{display:block;font-size:15px;color:var(--ez-l)}
+.ez .ez-hinweis{font-size:15px;color:var(--ez-l);margin:20px 0 12px}
+dialog.ez-klein{margin:auto;width:min(420px,92vw);border-radius:16px;padding:20px}
+.ez-klein h2{margin:0 0 6px;font-size:24px}.ez-klein p{margin:0}
+.ez-klein button{width:100%;margin-top:12px}

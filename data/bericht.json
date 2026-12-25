@@ -1,0 +1,292 @@
+[
+ {
+  "name": "Begrüßung",
+  "themen": [
+   {
+    "thema": "Vorstellung",
+    "fragen": "1.1",
+    "tafel": "start.rettungsdienst"
+   },
+   {
+    "thema": "App erklären",
+    "fragen": "1.2",
+    "tafel": "start.zeigen"
+   },
+   {
+    "thema": "Lesen möglich?",
+    "fragen": "1.3",
+    "tafel": "start.lesen"
+   },
+   {
+    "thema": "Beruhigen",
+    "fragen": "1.5",
+    "tafel": "start.ruhig"
+   },
+   {
+    "thema": "Nicht bewegen",
+    "fragen": "1.6",
+    "tafel": "start.nichtbewegen"
+   },
+   {
+    "thema": "Dolmetscher",
+    "fragen": "5.5",
+    "tafel": "start.dolmetscher"
+   }
+  ]
+ },
+ {
+  "name": "Beschwerden",
+  "themen": [
+   {
+    "thema": "Hauptbeschwerde",
+    "fragen": "2.1",
+    "tafel": "haupt"
+   },
+   {
+    "thema": "Weitere Beschwerden",
+    "fragen": "2.2",
+    "tafel": "weitere"
+   },
+   {
+    "thema": "Beginn",
+    "fragen": "2.3",
+    "tafel": "beginn"
+   },
+   {
+    "thema": "Plötzlich oder langsam",
+    "fragen": "2.4",
+    "tafel": "beginnart"
+   },
+   {
+    "thema": "Verlauf",
+    "fragen": "2.5",
+    "tafel": "verlauf"
+   },
+   {
+    "thema": "Schon einmal gehabt",
+    "fragen": "2.6",
+    "tafel": "kurz.schonmal"
+   },
+   {
+    "thema": "Bewusstlosigkeit",
+    "fragen": "2.7",
+    "tafel": "kurz.ohnmacht"
+   },
+   {
+    "thema": "Ereignis",
+    "fragen": "4.12",
+    "tafel": "ereignis"
+   }
+  ]
+ },
+ {
+  "name": "Schmerz",
+  "themen": [
+   {
+    "thema": "Schmerz vorhanden",
+    "fragen": "3.1"
+   },
+   {
+    "thema": "Schmerzort",
+    "fragen": "3.2",
+    "tafel": "ort"
+   },
+   {
+    "thema": "Schmerzstärke",
+    "fragen": "3.3",
+    "tafel": "staerke"
+   },
+   {
+    "thema": "Schmerzqualität",
+    "fragen": "3.4",
+    "tafel": "art"
+   },
+   {
+    "thema": "Ausstrahlung",
+    "fragen": "3.5",
+    "tafel": "ausstrahlung"
+   },
+   {
+    "thema": "Auslöser",
+    "fragen": "3.6",
+    "tafel": "ausloeser"
+   },
+   {
+    "thema": "Verstärkung",
+    "fragen": "3.7",
+    "tafel": "verstaerkung"
+   },
+   {
+    "thema": "Linderung",
+    "fragen": "3.8",
+    "tafel": "linderung"
+   }
+  ]
+ },
+ {
+  "name": "Vorgeschichte",
+  "themen": [
+   {
+    "thema": "Allergien",
+    "fragen": "4.1",
+    "tafel": "allergien"
+   },
+   {
+    "thema": "Dauermedikation",
+    "fragen": "4.2",
+    "tafel": "medfragen.medregel"
+   },
+   {
+    "thema": "Medikamente zeigen",
+    "fragen": "4.3",
+    "tafel": "medfragen.medzeigen"
+   },
+   {
+    "thema": "Medikamentengruppen",
+    "fragen": "4.4",
+    "tafel": "medgruppen"
+   },
+   {
+    "thema": "Medikamente heute",
+    "fragen": "4.5",
+    "tafel": "medfragen.medheute"
+   },
+   {
+    "thema": "Potenzmittel",
+    "fragen": "4.6",
+    "tafel": "medfragen.potenz"
+   },
+   {
+    "thema": "Vorerkrankungen",
+    "fragen": "4.7",
+    "tafel": "krankheiten"
+   },
+   {
+    "thema": "OP in den letzten 4 Wochen",
+    "fragen": "4.8",
+    "tafel": "weiteres.op"
+   },
+   {
+    "thema": "Schwangerschaft",
+    "fragen": "4.9",
+    "tafel": "weiteres.schwanger"
+   },
+   {
+    "thema": "Letzte Mahlzeit",
+    "fragen": "4.10",
+    "tafel": "mahlzeit"
+   },
+   {
+    "thema": "Alkohol und Drogen",
+    "fragen": "4.11",
+    "tafel": "weiteres.alkohol"
+   },
+   {
+    "thema": "Ansteckende Krankheit",
+    "fragen": "4.13",
+    "tafel": "weiteres.ansteckend"
+   }
+  ]
+ },
+ {
+  "name": "Untersuchung und Behandlung",
+  "themen": [
+   {
+    "thema": "Einverständnis Untersuchung",
+    "fragen": "1.4",
+    "tafel": "messen.untersuchen"
+   },
+   {
+    "thema": "Blutdruck",
+    "tafel": "messen.blutdruck"
+   },
+   {
+    "thema": "EKG",
+    "tafel": "messen.ekg"
+   },
+   {
+    "thema": "Blutzucker",
+    "tafel": "messen.blutzucker"
+   },
+   {
+    "thema": "Sauerstoff",
+    "tafel": "messen.sauerstoff"
+   },
+   {
+    "thema": "Venöser Zugang",
+    "tafel": "messen.zugang"
+   },
+   {
+    "thema": "Medikament geben",
+    "tafel": "messen.medgeben"
+   },
+   {
+    "thema": "Halskrause",
+    "tafel": "messen.halskrause"
+   },
+   {
+    "thema": "Tief atmen",
+    "tafel": "mitmachen.tiefatmen"
+   },
+   {
+    "thema": "Mund öffnen",
+    "tafel": "mitmachen.mund"
+   },
+   {
+    "thema": "Lächeln",
+    "tafel": "mitmachen.laecheln"
+   },
+   {
+    "thema": "Arme vorhalten",
+    "tafel": "mitmachen.arme"
+   },
+   {
+    "thema": "Hände drücken",
+    "tafel": "mitmachen.hand"
+   },
+   {
+    "thema": "Hinlegen",
+    "tafel": "mitmachen.hinlegen"
+   },
+   {
+    "thema": "Nicht bewegen (Aufforderung)",
+    "tafel": "mitmachen.nichtbewegen"
+   }
+  ]
+ },
+ {
+  "name": "Transport",
+  "themen": [
+   {
+    "thema": "Karte, Ausweis",
+    "fragen": "5.1",
+    "tafel": "transport.karte"
+   },
+   {
+    "thema": "Transport empfohlen",
+    "fragen": "5.2",
+    "tafel": "transport.transport"
+   },
+   {
+    "thema": "Transport abgelehnt",
+    "fragen": "5.7",
+    "tafel": "transport.ablehnung"
+   },
+   {
+    "thema": "Zielklinik",
+    "fragen": "5.3",
+    "tafel": "klinik"
+   },
+   {
+    "thema": "Angehörige",
+    "fragen": "5.4",
+    "tafel": "transport.angehoerige"
+   },
+   {
+    "thema": "Gehfähigkeit",
+    "fragen": "5.6",
+    "tafel": "transport.gehen"
+   }
+  ]
+ }
+]
