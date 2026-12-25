@@ -33,6 +33,16 @@ const Bericht = (() => {
     if (t.teile.length === t.warn.length) return `<b class="rot">${esc(t.kurz)}</b>`;
     return t.warn.map(x => esc(wortform(t.def, x))).reduce((h, w) => h.replace(w, `<b class="rot">${w}</b>`), esc(t.kurz));
   }
+  // Ja/Nein-Reihe gebündelt. Unklares und nicht Gefragtes steht immer da, damit es nicht als „Nein“ gelesen wird.
+  function sammlung(b, alle) {
+    const wert = t => alle.find(x => x.id === t.frage)?.teile[0];
+    const zeile = (name, liste, text = t => t.thema) => liste.length ? `<span>${name}: ${esc(liste.map(text).join(', '))}</span>` : '';
+    const nach = w => b.themen.filter(t => wert(t) === w), ja = nach(texte.ja), nein = nach(texte.nein), offen = b.themen.filter(t => !wert(t));
+    const unklar = b.themen.filter(t => ![...ja, ...nein, ...offen].includes(t));
+    return (ja.length ? `<b class="rot">Ja: ${esc(ja.map(t => t.thema).join(', '))}</b>` : '')
+      + (unklar.length ? `<b>${zeile('Unklar', unklar, t => `${t.thema} (${wortform({ klein: true }, wert(t))})`)}</b>` : '')
+      + zeile('Nein', nein) + zeile('Nicht gefragt', offen) + '<small>Angaben des Patienten, keine Freigabe für Medikamente.</small>';
+  }
   function kurzbericht(alle) {
     const haupt = alle.find(t => t.thema === 'Hauptbeschwerde');
     const nurSchmerz = !haupt || haupt.teile.join() === texte.schmerzen;
@@ -40,6 +50,7 @@ const Bericht = (() => {
     const ort = t => nurSchmerz && wohin && t.def.zumSchmerz ? wohin : t.bereich;
     return aufbau.map(b => {
       const hier = alle.filter(t => ort(t) === b.name);
+      if (b.sammeln) return hier.length ? `<dt>${esc(b.name)}</dt><dd class="sammlung">${sammlung(b, alle)}</dd>` : '';
       const x = hier.filter(t => t.kurz && (!t.def.nurAllein || t.warn.length || hier.length === 1 || !t.teile.includes('Ja'))).map(baustein);
       return x.length ? `<dt>${esc(b.name)}</dt><dd>${x.join('; ')}</dd>` : '';
     }).join('');

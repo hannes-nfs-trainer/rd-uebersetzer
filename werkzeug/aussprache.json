@@ -2,17 +2,20 @@
  "fr": {
   "Hôpital St. Josefskrankenhaus": "Hôpital Sankt Josefs Krankenhaus.",
   "Hôpital Diakoniekrankenhaus": "Hôpital Diakonie Krankenhaus.",
-  "Hôpital Lorettokrankenhaus": "Hôpital Loretto Krankenhaus."
+  "Hôpital Lorettokrankenhaus": "Hôpital Loretto Krankenhaus.",
+  "Prenez-vous des IMAO ou en avez-vous pris au cours des 2 dernières semaines ? Ce sont certains médicaments contre la dépression ou la maladie de Parkinson, par exemple la tranylcypromine, le moclobémide, la sélégiline ou la rasagiline.": "Prenez-vous des I M A O ou en avez-vous pris au cours des 2 dernières semaines ? Ce sont certains médicaments contre la dépression ou la maladie de Parkinson, par exemple la tranylcypromine, le moclobémide, la sélégiline ou la rasagiline."
  },
  "es": {
   "Hospital St. Josefskrankenhaus": "Hospital Sankt Josefs Krankenhaus.",
   "Hospital Diakoniekrankenhaus": "Hospital Diakonie Krankenhaus.",
-  "Hospital Lorettokrankenhaus": "Hospital Loretto Krankenhaus."
+  "Hospital Lorettokrankenhaus": "Hospital Loretto Krankenhaus.",
+  "¿Toma inhibidores de la MAO (IMAO) o los ha tomado en las últimas 2 semanas? Son ciertos medicamentos para la depresión o el párkinson, por ejemplo tranilcipromina, moclobemida, selegilina o rasagilina.": "¿Toma inhibidores de la mao o los ha tomado en las últimas 2 semanas? Son ciertos medicamentos para la depresión o el párkinson, por ejemplo tranilcipromina, moclobemida, selegilina o rasagilina."
  },
  "it": {
   "Ospedale St. Josefskrankenhaus": "Ospedale Sankt Josefs Krankenhaus.",
   "Ospedale Diakoniekrankenhaus": "Ospedale Diakonie Krankenhaus.",
-  "Ospedale Lorettokrankenhaus": "Ospedale Loretto Krankenhaus."
+  "Ospedale Lorettokrankenhaus": "Ospedale Loretto Krankenhaus.",
+  "Prende farmaci IMAO o li ha presi nelle ultime 2 settimane? Sono alcuni farmaci contro la depressione o il Parkinson, per esempio tranilcipromina, moclobemide, selegilina o rasagilina.": "Prende farmaci i mao o li ha presi nelle ultime 2 settimane? Sono alcuni farmaci contro la depressione o il Parkinson, per esempio tranilcipromina, moclobemide, selegilina o rasagilina."
  },
  "ro": {
   "Spitalul St. Josefskrankenhaus": "Spitalul Sankt Josefs Krankenhaus.",
@@ -22,12 +25,14 @@
  "tr": {
   "St. Josefskrankenhaus Hastanesi": "Sankt Josefs Krankenhaus Hastanesi.",
   "Diakoniekrankenhaus Hastanesi": "Diakonie Krankenhaus Hastanesi.",
-  "Lorettokrankenhaus Hastanesi": "Loretto Krankenhaus Hastanesi."
+  "Lorettokrankenhaus Hastanesi": "Loretto Krankenhaus Hastanesi.",
+  "MAO inhibitörü kullanıyor musunuz veya son 2 hafta içinde kullandınız mı? Bunlar depresyon veya Parkinson için kullanılan bazı ilaçlardır, örneğin tranilsipromin, moklobemid, selejilin veya rasajilin.": "mao inhibitörü kullanıyor musunuz veya son 2 hafta içinde kullandınız mı? Bunlar depresyon veya Parkinson için kullanılan bazı ilaçlardır, örneğin tranilsipromin, moklobemid, selejilin veya rasajilin."
  },
  "en": {
   "St. Josefskrankenhaus hospital": "Sankt Josefs Krankenhaus hospital.",
   "Diakoniekrankenhaus hospital": "Diakonie Krankenhaus hospital.",
-  "Lorettokrankenhaus hospital": "Loretto Krankenhaus hospital."
+  "Lorettokrankenhaus hospital": "Loretto Krankenhaus hospital.",
+  "Do you take MAO inhibitors, or have you taken them in the last 2 weeks? These are certain medicines for depression or Parkinson's disease, such as tranylcypromine, moclobemide, selegiline or rasagiline.": "Do you take M A O inhibitors, or have you taken them in the last 2 weeks? These are certain medicines for depression or Parkinson's disease, such as tranylcypromine, moclobemide, selegiline or rasagiline."
  },
  "ru": {
   "Университетская клиника Фрайбурга (Uniklinik)": "Университетская клиника Фрайбурга, Униклиник.",
@@ -48,10 +53,15 @@
   "بیمارستان Lorettokrankenhaus": "بیمارستان لورتو.",
   "آسم یا بیماری مزمن ریه (COPD)": "آسم یا بیماری مزمن ریه.",
   "اکستازی (MDMA)": "اکستازی.",
-  "اکستازی مایع (GHB، GBL)": "اکستازی مایع."
+  "اکستازی مایع (GHB، GBL)": "اکستازی مایع.",
+  "آیا داروهای مهارکنندهٔ MAO مصرف می‌کنید یا در ۲ هفتهٔ گذشته مصرف کرده‌اید؟ این‌ها داروهای خاصی برای افسردگی یا پارکینسون هستند، مثلاً ترانیل‌سیپرومین، موکلوبماید، سلژیلین یا راساژیلین.": "آیا داروهای مهارکنندهٔ مائو مصرف می‌کنید یا در ۲ هفتهٔ گذشته مصرف کرده‌اید؟ این‌ها داروهای خاصی برای افسردگی یا پارکینسون هستند، مثلاً ترانیل‌سیپرومین، موکلوبماید، سلژیلین یا راساژیلین."
  },
  "ar": {
   "إكستاسي (MDMA)": "إكستاسي.",
-  "إكستاسي سائل (GHB، GBL)": "إكستاسي سائل."
+  "إكستاسي سائل (GHB، GBL)": "إكستاسي سائل.",
+  "هل تتناول أدوية من مثبطات أكسيداز أحادي الأمين (MAO) أو تناولتها خلال آخر أسبوعين؟ هي أدوية معينة للاكتئاب أو لمرض باركنسون، مثل ترانيلسيبرومين أو موكلوبيميد أو سيليجيلين أو راساجيلين.": "هل تتناول أدوية من مثبطات أكسيداز أحادي الأمين أو تناولتها خلال آخر أسبوعين؟ هي أدوية معينة للاكتئاب أو لمرض باركنسون، مثل ترانيلسيبرومين أو موكلوبيميد أو سيليجيلين أو راساجيلين."
+ },
+ "de": {
+  "Nehmen Sie MAO-Hemmer oder haben Sie sie in den letzten 2 Wochen genommen? Das sind bestimmte Medikamente gegen Depression oder Parkinson, zum Beispiel Tranylcypromin, Moclobemid, Selegilin oder Rasagilin.": "Nehmen Sie M A O-Hemmer oder haben Sie sie in den letzten 2 Wochen genommen? Das sind bestimmte Medikamente gegen Depression oder Parkinson, zum Beispiel Tranylcypromin, Moclobemid, Selegilin oder Rasagilin."
  }
 }

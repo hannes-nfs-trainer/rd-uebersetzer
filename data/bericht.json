@@ -307,15 +307,6 @@
     "frage": "4.8"
    },
    {
-    "thema": "Schwangerschaft",
-    "texte": {
-     "Ja": "schwanger",
-     "Vielleicht": "möglicherweise schwanger",
-     "Nein": "nicht schwanger"
-    },
-    "frage": "4.9"
-   },
-   {
     "thema": "Letzte Mahlzeit",
     "kurz": "zuletzt gegessen oder getrunken {}",
     "klein": true,
@@ -356,6 +347,52 @@
      "Nein": "keine ansteckende Krankheit"
     },
     "frage": "4.13"
+   }
+  ]
+ },
+ {
+  "name": "Kontraindikationen",
+  "sammeln": true,
+  "themen": [
+   {
+    "thema": "Leberinsuffizienz",
+    "frage": "8.1"
+   },
+   {
+    "thema": "Niereninsuffizienz",
+    "frage": "8.2"
+   },
+   {
+    "thema": "Glaukom",
+    "frage": "8.3"
+   },
+   {
+    "thema": "Prostata",
+    "frage": "8.4"
+   },
+   {
+    "thema": "Schwangerschaft",
+    "frage": "4.9"
+   },
+   {
+    "thema": "Porphyrie",
+    "frage": "8.6"
+   },
+   {
+    "thema": "MAO-Hemmer",
+    "frage": "8.7"
+   },
+   {
+    "thema": "Herzklappenfehler",
+    "frage": "8.8"
+   },
+   {
+    "thema": "Neuromuskuläre Erkrankung",
+    "frage": "8.9"
+   },
+   {
+    "thema": "ZNS-Erkrankung",
+    "frage": "8.10"
    }
   ]
  },

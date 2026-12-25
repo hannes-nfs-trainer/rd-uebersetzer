@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101417" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="RD Übersetzer">
 <title>Rettungsdienst-Übersetzer</title>
@@ -16,7 +16,11 @@
 <body>
 <main id="inhalt" tabindex="-1"></main>
 <div id="fuss" lang="de" hidden>
-  <button id="band" aria-label="Bericht öffnen"></button>
+  <div id="blaettern">
+    <button id="zurueck" hidden>‹ Zurück</button>
+    <button id="band" aria-label="Bericht öffnen"></button>
+    <button id="vor" hidden>Vor ›</button>
+  </div>
   <nav aria-label="Personal">
     <button id="alle">Alle Fragen</button>
     <button id="bericht">Bericht <b id="zahl">0</b></button>

@@ -735,20 +735,6 @@
      "unter": "4.7"
     },
     {
-     "id": "4.9",
-     "kurz": "Schwangerschaft",
-     "typ": "eine",
-     "antworten": [
-      "ja",
-      "vielleicht",
-      "nein"
-     ],
-     "warnung_bei": [
-      "ja"
-     ],
-     "unter": "4.7"
-    },
-    {
      "id": "4.13",
      "kurz": "Ansteckende Krankheit",
      "typ": "eine",
@@ -797,7 +783,7 @@
      "folge": {
       "drogen": "4.14"
      },
-     "weiter": "7.1"
+     "weiter": "8.1"
     },
     {
      "id": "4.14",
@@ -838,6 +824,135 @@
       "m6h"
      ],
      "unter": "4.11"
+    }
+   ]
+  },
+  {
+   "id": "kontra",
+   "name": "Kontraindikationen",
+   "unter": "vorgeschichte",
+   "reihe": true,
+   "fragen": [
+    {
+     "id": "8.1",
+     "kurz": "Leberinsuffizienz",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.2",
+     "kurz": "Niereninsuffizienz",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.3",
+     "kurz": "Glaukom",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.4",
+     "kurz": "Prostata",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "4.9",
+     "kurz": "Schwangerschaft",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "vielleicht",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.6",
+     "kurz": "Porphyrie",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.7",
+     "kurz": "MAO-Hemmer",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.8",
+     "kurz": "Herzklappenfehler",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.9",
+     "kurz": "Neuromuskuläre Erkrankung",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
+    },
+    {
+     "id": "8.10",
+     "kurz": "ZNS-Erkrankung",
+     "typ": "eine",
+     "antworten": [
+      "ja",
+      "nein"
+     ],
+     "warnung_bei": [
+      "ja"
+     ]
     }
    ]
   },

@@ -1,14 +1,15 @@
 /* Ruhige, neutrale Flächen. Farbe nur als schmale Kante je Bereich, Rot nur für Warnhinweise.
    Groß ist nur, was der Patient liest. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f6,#101417);--flaeche:light-dark(#fff,#1a2025);--text:light-dark(#0f1c26,#f1f5f8);--leise:light-dark(#475763,#b0bec8);--rand:light-dark(#c5ccd1,#454f57);--blau:light-dark(#2f5f86,#9dbdd6);--aufblau:light-dark(#fff,#10202c);--rot:light-dark(#a83832,#eba49d);--rotbg:light-dark(#fbf0ef,#2f1e1d);--wahl:light-dark(#e3ebf1,#2a3943)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101417);--flaeche:light-dark(#fff,#1a2025);--text:light-dark(#0f1c26,#f1f5f8);--leise:light-dark(#475763,#b0bec8);--rand:light-dark(#c5ccd1,#454f57);--blau:light-dark(#2f5f86,#9dbdd6);--aufblau:light-dark(#fff,#10202c);--rot:light-dark(#a83832,#eba49d);--rotbg:light-dark(#fbf0ef,#2f1e1d);--wahl:light-dark(#e3ebf1,#2a3943)}
 [data-b=start]{--k:light-dark(#8c7c47,#bfb185)}
 [data-b=beschwerde]{--k:light-dark(#9c6f52,#cda58c)}
 [data-b=schmerz]{--k:light-dark(#98626c,#cb9ea6)}
 [data-b=thorax]{--k:light-dark(#737d4d,#b2bb8f)}
-[data-b=vorgeschichte]{--k:light-dark(#527796,#9ab8cf)}
+[data-b=vorgeschichte],[data-b=kontra]{--k:light-dark(#527796,#9ab8cf)}
 [data-b=massnahmen]{--k:light-dark(#4d7f73,#97c0b6)}
 [data-b=transport]{--k:light-dark(#766b93,#b5abcd)}
 *{box-sizing:border-box}
+html{background:var(--bg)}
 html,body{margin:0;height:100%;overscroll-behavior:none}
 body{background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,Roboto,"Noto Sans","Noto Sans Arabic",sans-serif;display:flex;flex-direction:column;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none!important}
@@ -101,7 +102,10 @@ main{flex:1;min-height:0;overflow:hidden auto;outline:0;display:flex;flex-direct
 
 /* Untere Leiste */
 #fuss{flex:none;background:var(--flaeche);border-top:1px solid var(--rand);padding:0 calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
-#band{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;padding:3px 0;border:0;background:none;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--leise);scale:none}
+#blaettern{display:flex;align-items:center;gap:8px;padding:6px 0}
+#zurueck,#vor{flex:none;min-width:92px;min-height:46px;padding:4px 10px;text-align:center;font-size:15px;font-weight:600}
+#zurueck:disabled,#vor:disabled{opacity:.35}
+#band{display:flex;align-items:center;gap:6px;flex:1;min-width:0;min-height:32px;padding:3px 0;border:0;background:none;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--leise);scale:none}
 #band i{flex:none;font-style:normal;color:var(--text);padding:3px 8px;border-radius:8px;border:1px solid var(--rand)}
 #band i.warn{background:var(--rotbg);border-color:var(--rot)}
 #fuss nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -126,6 +130,7 @@ dl{margin:0}dd{margin:1px 0 0}
 dt{font-weight:600;font-size:14px;color:var(--leise)}
 dl.kurz{padding-block:2px}
 .kurz dt{padding-top:9px}.kurz dd{padding-bottom:9px;border-bottom:1px solid var(--rand)}.kurz dd:last-child{border:0}
+dd.sammlung{display:grid;gap:2px}
 section.karte h2{color:inherit;font-size:16px;font-weight:700;margin:0 0 2px}
 section.karte dt{margin-top:7px}
 .karte i{color:var(--leise)}
@@ -140,6 +145,6 @@ dialog.klein{margin:auto;width:min(420px,92vw);border-radius:14px;padding:18px}
 .klein h2{margin:0 0 4px;font-size:18px;color:inherit}.klein p{margin:0}
 .klein button{width:100%;margin-top:10px}
 
-@media(max-height:500px){.patient{gap:4px}.skala{grid-template-columns:repeat(6,1fr)}.karten{flex-direction:row;flex-basis:190px}.koerper.detail{flex:1.9 1 0}.reiter{grid-template-columns:repeat(6,1fr)}#band{display:none}}
+@media(max-height:500px){.patient{gap:4px}.skala{grid-template-columns:repeat(6,1fr)}.karten{flex-direction:row;flex-basis:190px}.koerper.detail{flex:1.9 1 0}.reiter{grid-template-columns:repeat(6,1fr)}#fuss{display:flex;gap:10px;align-items:center;padding-top:6px}#blaettern{padding:0;flex:1}#fuss nav{flex:1.4}#band{visibility:hidden}}
 @media(min-width:700px){.reiter{grid-template-columns:repeat(6,1fr)}.karten{flex-direction:row}.koerper.detail{flex:1.4 1 0}}
 @media(prefers-reduced-motion:reduce){*,dialog{transition:none!important}}

@@ -208,5 +208,15 @@
  "lachgas": "Laughing gas",
  "spice": "Synthetic cannabis (Spice)",
  "frage_4.14": "Which drugs have you taken? This is important so that we can treat you correctly.",
- "frage_4.15": "When did you last take the drugs?"
+ "frage_4.15": "When did you last take the drugs?",
+ "frage_8.1": "Do you have a serious liver disease, such as cirrhosis?",
+ "frage_8.2": "Do your kidneys work poorly, or do you need dialysis?",
+ "frage_8.3": "Do you have glaucoma? That means the pressure in your eye is too high.",
+ "frage_8.4": "Do you have an enlarged prostate or trouble passing urine?",
+ "frage_8.6": "Do you have porphyria? It is a rare metabolic disease that often runs in families.",
+ "frage_8.7": "Do you take MAO inhibitors, or have you taken them in the last 2 weeks? These are certain medicines for depression or Parkinson's disease, such as tranylcypromine, moclobemide, selegiline or rasagiline.",
+ "frage_8.8": "Do you have a heart valve problem or an artificial heart valve?",
+ "frage_8.9": "Do you have a disease that makes your muscles weak, such as myasthenia gravis or muscular dystrophy?",
+ "frage_8.10": "Do you have a disease of the brain or spinal cord, such as epilepsy, Parkinson's disease, multiple sclerosis or a stroke in the past?",
+ "ansage": "I will now read the answers. If an answer is right for you, please show a thumbs up. If it is not, show a thumbs down. If you cannot do that, nod or shake your head."
 }

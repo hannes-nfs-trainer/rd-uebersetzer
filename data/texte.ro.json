@@ -208,5 +208,15 @@
  "lachgas": "Gaz ilariant",
  "spice": "Canabis sintetic (Spice)",
  "frage_4.14": "Ce droguri ați luat? Este important ca să vă putem trata corect.",
- "frage_4.15": "Când ați luat droguri ultima dată?"
+ "frage_4.15": "Când ați luat droguri ultima dată?",
+ "frage_8.1": "Aveți o boală gravă de ficat, de exemplu ciroză?",
+ "frage_8.2": "Vă funcționează rău rinichii sau aveți nevoie de dializă?",
+ "frage_8.3": "Aveți glaucom? Asta înseamnă că presiunea din ochi este prea mare.",
+ "frage_8.4": "Aveți prostata mărită sau probleme la urinat?",
+ "frage_8.6": "Aveți porfirie? Este o boală rară de metabolism, adesea moștenită în familie.",
+ "frage_8.7": "Luați inhibitori MAO sau ați luat în ultimele 2 săptămâni? Sunt anumite medicamente pentru depresie sau boala Parkinson, de exemplu tranilcipromină, moclobemidă, selegilină sau rasagilină.",
+ "frage_8.8": "Aveți o problemă la valvele inimii sau o valvă artificială la inimă?",
+ "frage_8.9": "Aveți o boală care vă slăbește mușchii, de exemplu miastenia gravis sau distrofie musculară?",
+ "frage_8.10": "Aveți o boală a creierului sau a măduvei spinării, de exemplu epilepsie, boala Parkinson, scleroză multiplă sau un accident vascular cerebral în trecut?",
+ "ansage": "Acum citesc răspunsurile. Dacă un răspuns este potrivit pentru dumneavoastră, vă rog să arătați degetul mare în sus. Dacă nu este potrivit, arătați degetul mare în jos. Dacă nu puteți, dați din cap pentru da sau clătinați din cap pentru nu."
 }

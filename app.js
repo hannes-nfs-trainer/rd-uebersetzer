@@ -3,6 +3,7 @@
 const $ = s => document.querySelector(s);
 const main = $('#inhalt');
 let daten, sprachen, texte = {}, fragen, offen = null, installieren = null; // offen: Frage, die gerade zu sehen ist
+let entwurf = null, weg = []; // entwurf: sichert eine angetippte, noch nicht bestätigte Mehrfachauswahl. weg: bisher durchlaufene Fragen
 const leer = () => ({ sprache: null, bereich: null, antworten: {}, vorlesen: false });
 let z = leer();
 try { z = { ...z, ...JSON.parse(sessionStorage.getItem('einsatz')) }; } catch { /* leer beginnen */ }
@@ -32,13 +33,21 @@ const woher = { vor: 'translateX(18px)', zurueck: 'translateX(-18px)', neu: 'tra
 function blende(e, art) {
   if (!ruhig.matches) e.animate?.([{ opacity: 0, transform: woher[art] }, { opacity: 1, transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.2,.7,.2,1)' });
 }
+function zeigeStand() {
+  $('#zahl').textContent = Bericht.anzahl();
+  $('#band').innerHTML = Bericht.band();
+  $('#zurueck').hidden = $('#vor').hidden = !offen;
+  if (!offen) return;
+  $('#zurueck').disabled = !main.querySelector('.fertigblatt') && !vorige(offen);
+  $('#vor').disabled = !naechste(offen);
+}
 function zeige(art, ...k) {
   Ton.stopp();
+  entwurf?.(); entwurf = null;
   main.replaceChildren(...k);
   main.scrollTop = 0;
   $('#fuss').hidden = !z.sprache || ort() === 'start';
-  $('#zahl').textContent = Bericht.anzahl();
-  $('#band').innerHTML = Bericht.band();
+  zeigeStand();
   k.filter(x => !('fest' in x.dataset)).forEach(x => blende(x, art));
 }
 
@@ -70,7 +79,7 @@ function zurueck(o) { const n = tiefe[o] - tiefe[ort()]; if (n < 0) history.go(n
 addEventListener('popstate', () => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (ort() === 'start' || !z.sprache) start('zurueck'); else liste('zurueck'); });
 
 function start(art = 'neu') {
-  offen = null; nochmal = null;
+  offen = null; weg = []; nochmal = null;
   const stand = el('p', { class: 'leise', id: 'tonstand', role: 'status' });
   const appleTipp = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
   zeige(art, el('section', { class: 'start' },
@@ -96,7 +105,7 @@ async function waehle(id) {
 
 let vorher = null;
 function liste(art = 'neu') {
-  offen = null; gehe('liste');
+  offen = null; weg = []; gehe('liste');
   const b = daten.bereiche.find(x => x.id === z.bereich), oben = b.unter || b.id;
   const teile = daten.bereiche.filter(x => x.id === oben || x.unter === oben);
   const reiter = (x, name, an) => el('button', { 'data-b': x.id, 'aria-current': an && 'true', klick: () => {
@@ -119,6 +128,22 @@ function liste(art = 'neu') {
   passeEin({ min: 14, max: 16, spalten: [2, 3], eng: '.unterfrage, .hauptfrage' });
 }
 
+// Blättern: „Vor“ folgt wie „Weiter“ den gegebenen Antworten, „Zurück“ dem Weg, auf dem man gekommen ist.
+function folgefrage(f, wert) {
+  return frage(wert.map(x => f.folge?.[x]).find(Boolean) || (!wert.includes('unverstanden') && f.folge?.['*']));
+}
+function naechste(f, wert = z.antworten[f.id]?.wert || []) {
+  return folgefrage(f, wert) || frage(f.springe?.[wert[0]] || f.weiter) || fragen[fragen.indexOf(f) + 1];
+}
+const vorige = f => weg.at(-1) || fragen[fragen.indexOf(f) - 1];
+function weiter(f) { weg.push(offen); stelle(f); }
+function blaettere(vor) {
+  entwurf?.(); entwurf = null; // erst sichern, denn die Antwort bestimmt, wohin es weitergeht
+  if (vor) return weiter(naechste(offen));
+  if (main.querySelector('.fertigblatt')) return stelle(offen, 'zurueck');
+  const f = vorige(offen); weg.pop(); stelle(f, 'zurueck');
+}
+
 function stelle(f, art = 'vor') {
   offen = f; z.bereich = f.bereich; merken(); gehe('frage');
   if (f.typ !== 'personalwahl') return patient(f, undefined, art);
@@ -137,14 +162,19 @@ function patient(f, gewaehlt, art) {
     if (k.classList.contains('spielt')) return Ton.stopp();
     const alle = mitAntworten ? liste : [], zeig = e => { main.querySelectorAll('.liest').forEach(x => x.classList.remove('liest')); e?.classList.add('liest'); };
     meldung.hidden = true;
-    const lauf = Ton.lies([...texteFrage, ...alle.map(t)], s, {
-      markiere: i => { const e = i < texteFrage.length ? null : main.querySelector(`.antworten [data-a="${alle[i - texteFrage.length]}"]`); zeig(e); e?.scrollIntoView({ block: 'nearest' }); },
-      ende: () => { k.classList.remove('spielt'); zeig(); },
+    // Mit Antworten: erst die Frage, dann die Ansage der Handzeichen, dann die Antworten mit Zeit zum Reagieren
+    const vorweg = alle.length ? [...texteFrage, t('ansage')] : texteFrage, deutsch = main.querySelector('.deutsch');
+    if (alle.length && deutsch) deutsch.textContent = `Ansage an den Patienten: ${s.geste}`;
+    const lauf = Ton.lies([...vorweg, ...alle.map(t)], s, {
+      pause: i => i < texteFrage.length ? 300 : i <= vorweg.length ? 1200 : 2200,
+      markiere: i => { const e = i < vorweg.length ? null : main.querySelector(`.antworten [data-a="${alle[i - vorweg.length]}"]`); zeig(e); e?.scrollIntoView({ block: 'nearest' }); },
+      ende: () => { k.classList.remove('spielt'); zeig(); if (deutsch) deutsch.textContent = de('frage_' + f.id); },
     });
     k.classList.add('spielt');
     lauf.then(gut => { if (!gut) meldung.hidden = false; });
   };
   const hoeren = (name, alle) => el('button', { class: 'hoeren', klick: ev => lies(ev.currentTarget, alle) }, name);
+  const gegeben = z.antworten[f.id]?.wert || [];
   const auf = () => {
     if (mehrere) main.querySelectorAll('[data-a]').forEach(b => b.setAttribute('aria-pressed', wahl.has(b.dataset.a)));
     main.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('an', wahl.has(b.dataset.r)));
@@ -154,6 +184,7 @@ function patient(f, gewaehlt, art) {
   };
   const tippe = a => {
     if (!mehrere) return speichere(f, [a]);
+    entwurf = () => { if (wahl.size) sichere(f, f.antworten.filter(x => wahl.has(x))); };
     if (wahl.has(a)) wahl.delete(a);
     else {
       if (daten.schliesst_aus.includes(a)) wahl.clear();
@@ -162,12 +193,12 @@ function patient(f, gewaehlt, art) {
     }
     auf();
   };
-  const knopf = a => el('button', { 'data-a': a, klick: () => tippe(a) }, t(a), klein(a));
+  const knopf = a => el('button', { 'data-a': a, 'aria-pressed': !mehrere && String(gegeben.includes(a)), klick: () => tippe(a) }, t(a), klein(a));
   const teil = [];
   if (f.typ === 'skala') {
     teil.push(el('div', { class: 'skala', dir: 'ltr' }, ...Array.from({ length: f.bis - f.von + 1 }, (_, i) => {
       const n = f.von + i;
-      return el('button', { style: `border-bottom-color:hsl(${130 - 130 * i / (f.bis - f.von)} 30% 52%)`, klick: () => tippe(n) }, String(n));
+      return el('button', { 'aria-pressed': String(gegeben.includes(n)), style: `border-bottom-color:hsl(${130 - 130 * i / (f.bis - f.von)} 30% 52%)`, klick: () => tippe(n) }, String(n));
     })));
   } else if (gewaehlt) {
     teil.push(el('p', { class: 'frage ziel' }, t(gewaehlt)),
@@ -178,7 +209,7 @@ function patient(f, gewaehlt, art) {
   }
   if (mehrere) teil.push(el('button', { class: 'haupt fertig', klick: () => speichere(f, f.antworten.filter(a => wahl.has(a))) }, t('fertig'), klein('fertig')));
   const immer = f.typ === 'info' || gewaehlt ? ['unverstanden'] : daten.immer;
-  teil.push(el('div', { class: 'immer' }, ...immer.map(a => el('button', { klick: () => speichere(f, [a]) }, t(a), klein(a)))));
+  teil.push(el('div', { class: 'immer' }, ...immer.map(a => el('button', { 'aria-pressed': String(gegeben.includes(a)), klick: () => speichere(f, [a]) }, t(a), klein(a)))));
   zeige(art, el('section', { class: 'patient', lang: s.id, dir: s.dir },
     el('div', { class: 'kopf', lang: 'de', dir: 'ltr' }, hoeren('Vorlesen'), liste.length ? hoeren('mit Antworten', true) : null, el('span', { class: 'leise' }, f.kurz)),
     meldung,
@@ -190,28 +221,31 @@ function patient(f, gewaehlt, art) {
   if (z.vorlesen) lies(main.querySelectorAll('.hoeren')[liste.length ? 1 : 0], true);
 }
 
-function speichere(f, wert) {
+function sichere(f, wert) {
   const alt = z.antworten[f.id];
-  const frueher = alt ? [...alt.frueher] : [];
-  if (alt && alsText(f, alt.wert) !== alsText(f, wert)) frueher.push({ wert: alt.wert, zeit: alt.zeit });
+  if (alt && alsText(f, alt.wert) === alsText(f, wert)) return;
+  const frueher = alt ? [...alt.frueher, { wert: alt.wert, zeit: alt.zeit }] : [];
   z.antworten[f.id] = { wert, frueher, nr: Date.now(), zeit: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) };
   if (f.vorlesen_bei) z.vorlesen = wert.includes(f.vorlesen_bei);
   merken();
-  // Manche Antworten öffnen sofort eine Folgefrage, z. B. „Drogen“
-  const folge = wert.map(x => f.folge?.[x]).find(Boolean) || (!wert.includes('unverstanden') && f.folge?.['*']);
-  if (folge) stelle(frage(folge)); else ergebnis(f, wert);
+}
+function speichere(f, wert) {
+  entwurf = null; sichere(f, wert);
+  // Manche Antworten öffnen sofort eine Folgefrage, z. B. „Drogen“. In einer Reihe kommt gleich die nächste Frage.
+  const b = daten.bereiche.find(x => x.id === f.bereich);
+  const folge = folgefrage(f, wert) || (b.reihe && !wert.includes('unverstanden') && b.fragen[b.fragen.indexOf(f) + 1]);
+  if (folge) weiter(folge); else ergebnis(f, wert);
 }
 
 function ergebnis(f, wert) {
-  const ziel = f.springe?.[wert[0]] || f.weiter;
-  const next = ziel ? frage(ziel) : fragen[fragen.indexOf(f) + 1];
+  const next = naechste(f, wert);
   const extra = Object.entries(f.angebot || {}).filter(([a]) => wert.includes(a)).map(([, id]) => frage(id));
   nochmal = null;
   zeige('vor', el('section', { class: 'fertigblatt' }, el('div', { class: 'ergebnis' + (istWarnung(f, wert) ? ' warn' : ''), role: 'status' },
       el('p', {}, f.kurz), el('p', { class: 'gross' }, alsText(f, wert))),
     el('div', { class: 'stapel' },
-      ...extra.map(x => el('button', { class: 'haupt', klick: () => stelle(x) }, `Weiter zu ${daten.bereiche.find(b => b.id === x.bereich).name}`)),
-      next ? el('button', { class: 'haupt', klick: () => stelle(next) }, `Weiter: ${next.kurz}`) : null,
+      ...extra.map(x => el('button', { class: 'haupt', klick: () => weiter(x) }, `Weiter zu ${daten.bereiche.find(b => b.id === x.bereich).name}`)),
+      next ? el('button', { class: 'haupt', klick: () => weiter(next) }, `Weiter: ${next.kurz}`) : null,
       el('button', { klick: () => stelle(f, 'zurueck') }, 'Frage noch einmal stellen'),
       el('button', { klick: () => zurueck('liste') }, 'Andere Frage wählen'))));
 }
@@ -259,13 +293,15 @@ function dialog(klasse, html, klick) {
   document.body.append(d); d.showModal();
 }
 function zeigeBericht() {
-  Ton.stopp();
-  dialog('voll', Bericht.seite(), b => { if (b.dataset.frage) stelle(frage(b.dataset.frage)); else if ('sprache' in b.dataset) zurueck('start'); });
+  Ton.stopp(); entwurf?.(); zeigeStand();
+  dialog('voll', Bericht.seite(), b => { if (b.dataset.frage) weg = [], stelle(frage(b.dataset.frage)); else if ('sprache' in b.dataset) zurueck('start'); });
 }
 function fragNeu() {
   dialog('klein', '<h2>Alle Antworten löschen?</h2><p>Das lässt sich nicht rückgängig machen.</p><button class="gefahr" data-neu>Löschen und neu beginnen</button><button>Abbrechen</button>',
-    b => { if (!('neu' in b.dataset)) return; z = leer(); merken(); zurueck('start'); });
+    b => { if (!('neu' in b.dataset)) return; entwurf = null; z = leer(); merken(); zurueck('start'); });
 }
+$('#zurueck').onclick = () => blaettere(false);
+$('#vor').onclick = () => blaettere(true);
 $('#alle').onclick = () => zurueck('liste');
 $('#bericht').onclick = $('#band').onclick = zeigeBericht;
 $('#neu').onclick = fragNeu;

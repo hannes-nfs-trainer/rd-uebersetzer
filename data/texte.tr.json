@@ -208,5 +208,15 @@
  "lachgas": "Gülme gazı",
  "spice": "Sentetik esrar (Bonzai, Spice)",
  "frage_4.14": "Hangi uyuşturucuları aldınız? Sizi doğru tedavi edebilmemiz için bu önemlidir.",
- "frage_4.15": "Uyuşturucuyu en son ne zaman aldınız?"
+ "frage_4.15": "Uyuşturucuyu en son ne zaman aldınız?",
+ "frage_8.1": "Ciddi bir karaciğer hastalığınız var mı, örneğin siroz?",
+ "frage_8.2": "Böbrekleriniz kötü çalışıyor mu veya diyalize ihtiyacınız var mı?",
+ "frage_8.3": "Glokom (göz tansiyonu) hastalığınız var mı? Bu, gözün içindeki basıncın çok yüksek olması demektir.",
+ "frage_8.4": "Prostatınız büyümüş mü veya idrar yapmakta zorlanıyor musunuz?",
+ "frage_8.6": "Porfiri hastalığınız var mı? Bu, çoğu zaman kalıtsal olan nadir bir metabolizma hastalığıdır.",
+ "frage_8.7": "MAO inhibitörü kullanıyor musunuz veya son 2 hafta içinde kullandınız mı? Bunlar depresyon veya Parkinson için kullanılan bazı ilaçlardır, örneğin tranilsipromin, moklobemid, selejilin veya rasajilin.",
+ "frage_8.8": "Kalp kapağı hastalığınız veya yapay kalp kapağınız var mı?",
+ "frage_8.9": "Kaslarınızı zayıflatan bir hastalığınız var mı, örneğin myastenia gravis veya kas erimesi?",
+ "frage_8.10": "Beyin veya omurilik hastalığınız var mı, örneğin epilepsi (sara), Parkinson, multipl skleroz (MS) veya geçirilmiş inme (felç)?",
+ "ansage": "Şimdi cevapları okuyorum. Cevap sizin için doğruysa lütfen başparmağınızı yukarı kaldırın. Doğru değilse başparmağınızı aşağı çevirin. Bunu yapamıyorsanız evet veya hayır deyin."
 }

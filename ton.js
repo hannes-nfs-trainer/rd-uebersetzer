@@ -64,8 +64,9 @@ const Ton = (() => {
     const f = beiEnde; beiEnde = null; f?.();
   }
   // Liest die Texte nacheinander. markiere(i) kommt vor jedem Text, ende() genau einmal am Schluss oder beim Abbruch.
+  // pause(i) sagt, wie viele Millisekunden vor Text i Ruhe ist.
   // Ergebnis: false, wenn etwas nicht vorgelesen werden konnte.
-  async function lies(texte, s, { markiere, ende } = {}) {
+  async function lies(texte, s, { markiere, ende, pause } = {}) {
     stopp(); beiEnde = ende;
     const dies = lauf;
     let paket = pakete[s.id]?.fertig;
@@ -77,6 +78,8 @@ const Ton = (() => {
     }
     let gut = true;
     for (let i = 0; i < texte.length; i++) {
+      const ruhe = i ? pause?.(i) : 0;
+      if (ruhe) { await new Promise(f => setTimeout(f, ruhe)); if (dies !== lauf) return true; }
       markiere?.(i);
       const x = paket?.stellen[texte[i]];
       const ok = x && await datei(new Blob([new Uint8Array(paket.daten, paket.ab + x[0], x[1])], { type: 'audio/mpeg' }));

@@ -15,11 +15,11 @@ Die App läuft nach dem ersten Öffnen offline und sendet keine Antworten. Adres
 - `app.js`: Ablauf und Darstellung
 - `bericht.js`: Kurzbericht und „Brustschmerz einordnen“
 - `ton.js`: Vorlesen
-- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage.
+- `data/fragen.json`: Fragen, Antworten, Warnhinweise. `unter` ordnet eine Detailfrage ihrer Hauptfrage zu, `folge` öffnet bei einer Antwort sofort eine weitere Frage, `reihe` stellt die Fragen eines Bereichs direkt nacheinander.
 - `data/texte.<sprache>.json`: Texte je Sprache
 - `data/bericht.json`: Reihenfolge und Kurztexte im Bericht. Jede neue Frage braucht hier einen Eintrag. `null` lässt eine Antwort in der Kurzfassung weg.
 - `data/hinweise.json`: Gruppen und Warntext der Übersicht „Brustschmerz einordnen“
-- `data/sprachen.json`: Sprachen und ihr Tonpaket
+- `data/sprachen.json`: Sprachen, ihr Tonpaket und die Handzeichen (`geste`), die beim Vorlesen „mit Antworten“ angesagt werden. Die Ansage selbst steht als `ansage` in den Textdateien. Für Arabisch und Persisch ohne Daumen, weil das Zeichen dort beleidigend wirken kann.
 - `ton/`: ein Tonpaket je Sprache, erzeugt mit `werkzeug/ton.py`
 
 ## Inhalte ändern

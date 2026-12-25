@@ -208,5 +208,15 @@
  "lachgas": "Gaz hilarant (protoxyde d'azote)",
  "spice": "Cannabis de synthèse (Spice)",
  "frage_4.14": "Quelles drogues avez-vous prises ? C'est important pour que nous puissions bien vous soigner.",
- "frage_4.15": "Quand avez-vous pris ces drogues pour la dernière fois ?"
+ "frage_4.15": "Quand avez-vous pris ces drogues pour la dernière fois ?",
+ "frage_8.1": "Avez-vous une maladie grave du foie, par exemple une cirrhose ?",
+ "frage_8.2": "Vos reins fonctionnent-ils mal ou avez-vous besoin de dialyses ?",
+ "frage_8.3": "Avez-vous un glaucome ? Cela veut dire que la pression dans l'œil est trop élevée.",
+ "frage_8.4": "Avez-vous une prostate augmentée de volume ou des difficultés à uriner ?",
+ "frage_8.6": "Avez-vous une porphyrie ? C'est une maladie rare du métabolisme, souvent héréditaire.",
+ "frage_8.7": "Prenez-vous des IMAO ou en avez-vous pris au cours des 2 dernières semaines ? Ce sont certains médicaments contre la dépression ou la maladie de Parkinson, par exemple la tranylcypromine, le moclobémide, la sélégiline ou la rasagiline.",
+ "frage_8.8": "Avez-vous une maladie des valves du cœur ou une valve cardiaque artificielle ?",
+ "frage_8.9": "Avez-vous une maladie qui affaiblit les muscles, par exemple une myasthénie ou une myopathie ?",
+ "frage_8.10": "Avez-vous une maladie du cerveau ou de la moelle épinière, par exemple une épilepsie, la maladie de Parkinson, une sclérose en plaques ou un ancien AVC ?",
+ "ansage": "Je vais maintenant lire les réponses. Si une réponse est juste pour vous, levez le pouce, s'il vous plaît. Si elle n'est pas juste, baissez le pouce. Si ce n'est pas possible, faites oui ou non de la tête."
 }

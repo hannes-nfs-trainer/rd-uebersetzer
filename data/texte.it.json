@@ -208,5 +208,15 @@
  "lachgas": "Gas esilarante",
  "spice": "Cannabis sintetica (Spice)",
  "frage_4.14": "Quali droghe ha preso? È importante per poterla curare nel modo giusto.",
- "frage_4.15": "Quando ha preso le droghe l'ultima volta?"
+ "frage_4.15": "Quando ha preso le droghe l'ultima volta?",
+ "frage_8.1": "Ha una malattia grave del fegato, per esempio la cirrosi?",
+ "frage_8.2": "I Suoi reni funzionano male o ha bisogno della dialisi?",
+ "frage_8.3": "Ha il glaucoma? Significa che la pressione nell'occhio è troppo alta.",
+ "frage_8.4": "Ha la prostata ingrossata o difficoltà a urinare?",
+ "frage_8.6": "Ha la porfiria? È una malattia rara del metabolismo, spesso ereditaria.",
+ "frage_8.7": "Prende farmaci IMAO o li ha presi nelle ultime 2 settimane? Sono alcuni farmaci contro la depressione o il Parkinson, per esempio tranilcipromina, moclobemide, selegilina o rasagilina.",
+ "frage_8.8": "Ha un problema alle valvole del cuore o una valvola cardiaca artificiale?",
+ "frage_8.9": "Ha una malattia che indebolisce i muscoli, per esempio la miastenia grave o la distrofia muscolare?",
+ "frage_8.10": "Ha una malattia del cervello o del midollo spinale, per esempio epilessia, Parkinson, sclerosi multipla o un ictus in passato?",
+ "ansage": "Ora leggo le risposte. Se una risposta è giusta per Lei, mostri il pollice in su, per favore. Se non è giusta, mostri il pollice in giù. Se non riesce, faccia sì o no con la testa."
 }

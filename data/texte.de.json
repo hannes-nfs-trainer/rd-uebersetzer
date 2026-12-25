@@ -208,5 +208,15 @@
  "lachgas": "Lachgas",
  "spice": "Künstliches Cannabis (Spice)",
  "frage_4.14": "Welche Drogen haben Sie genommen? Das ist wichtig, damit wir Sie richtig behandeln können.",
- "frage_4.15": "Wann haben Sie die Drogen zuletzt genommen?"
+ "frage_4.15": "Wann haben Sie die Drogen zuletzt genommen?",
+ "frage_8.1": "Haben Sie eine schwere Leberkrankheit, zum Beispiel Leberzirrhose?",
+ "frage_8.2": "Arbeiten Ihre Nieren schlecht oder brauchen Sie Dialyse (Blutwäsche)?",
+ "frage_8.3": "Haben Sie Grünen Star (Glaukom)? Das heißt, der Druck im Auge ist zu hoch.",
+ "frage_8.4": "Haben Sie eine vergrößerte Prostata oder Probleme beim Wasserlassen?",
+ "frage_8.6": "Haben Sie Porphyrie? Das ist eine seltene Stoffwechselkrankheit, die oft vererbt wird.",
+ "frage_8.7": "Nehmen Sie MAO-Hemmer oder haben Sie sie in den letzten 2 Wochen genommen? Das sind bestimmte Medikamente gegen Depression oder Parkinson, zum Beispiel Tranylcypromin, Moclobemid, Selegilin oder Rasagilin.",
+ "frage_8.8": "Haben Sie einen Herzklappenfehler oder eine künstliche Herzklappe?",
+ "frage_8.9": "Haben Sie eine Krankheit, die Ihre Muskeln schwach macht, zum Beispiel Myasthenia gravis oder Muskelschwund?",
+ "frage_8.10": "Haben Sie eine Krankheit des Gehirns oder des Rückenmarks, zum Beispiel Epilepsie, Parkinson, Multiple Sklerose oder einen früheren Schlaganfall?",
+ "ansage": "Ich lese jetzt die Antworten vor. Wenn eine Antwort zutrifft, zeigen Sie bitte den Daumen nach oben. Wenn sie nicht zutrifft, zeigen Sie den Daumen nach unten. Wenn das nicht geht, nicken Sie oder schütteln Sie den Kopf."
 }

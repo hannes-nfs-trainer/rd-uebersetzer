@@ -5,7 +5,8 @@
   "deutsch": "Englisch",
   "dir": "ltr",
   "zeichen": "🇬🇧",
-  "ton": "ton/en-f2498a8c.bin"
+  "ton": "ton/en-dddb6e0a.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "fr",
@@ -13,7 +14,8 @@
   "deutsch": "Französisch",
   "dir": "ltr",
   "zeichen": "🇫🇷",
-  "ton": "ton/fr-53b07f42.bin"
+  "ton": "ton/fr-8085eb72.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "ar",
@@ -21,7 +23,8 @@
   "deutsch": "Arabisch",
   "dir": "rtl",
   "zeichen": "ع",
-  "ton": "ton/ar-8e7c72a5.bin"
+  "ton": "ton/ar-0fc8c246.bin",
+  "geste": "Hand heben: trifft zu. Hand unten: trifft nicht zu. Oder „ja“ und „nein“ sagen."
  },
  {
   "id": "uk",
@@ -29,7 +32,8 @@
   "deutsch": "Ukrainisch",
   "dir": "ltr",
   "zeichen": "🇺🇦",
-  "ton": "ton/uk-1e56f6a2.bin"
+  "ton": "ton/uk-f6838291.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "ru",
@@ -37,7 +41,8 @@
   "deutsch": "Russisch",
   "dir": "ltr",
   "zeichen": "🇷🇺",
-  "ton": "ton/ru-bbf498d1.bin"
+  "ton": "ton/ru-d1e222bc.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "tr",
@@ -45,7 +50,8 @@
   "deutsch": "Türkisch",
   "dir": "ltr",
   "zeichen": "🇹🇷",
-  "ton": "ton/tr-16e3a877.bin"
+  "ton": "ton/tr-37658606.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder „evet“ (ja) und „hayır“ (nein) sagen."
  },
  {
   "id": "fa",
@@ -53,7 +59,8 @@
   "deutsch": "Persisch",
   "dir": "rtl",
   "zeichen": "فا",
-  "ton": "ton/fa-e5e06909.bin"
+  "ton": "ton/fa-0bbff8af.bin",
+  "geste": "Hand heben: trifft zu. Hand unten: trifft nicht zu. Oder „ja“ und „nein“ sagen."
  },
  {
   "id": "ro",
@@ -61,7 +68,8 @@
   "deutsch": "Rumänisch",
   "dir": "ltr",
   "zeichen": "🇷🇴",
-  "ton": "ton/ro-748e6df3.bin"
+  "ton": "ton/ro-d5b01aa5.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "it",
@@ -69,7 +77,8 @@
   "deutsch": "Italienisch",
   "dir": "ltr",
   "zeichen": "🇮🇹",
-  "ton": "ton/it-12985bea.bin"
+  "ton": "ton/it-3605e691.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "es",
@@ -77,7 +86,8 @@
   "deutsch": "Spanisch",
   "dir": "ltr",
   "zeichen": "🇪🇸",
-  "ton": "ton/es-aa25ab3d.bin"
+  "ton": "ton/es-110c4f84.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  },
  {
   "id": "de",
@@ -85,6 +95,7 @@
   "deutsch": "Deutsch",
   "dir": "ltr",
   "zeichen": "🇩🇪",
-  "ton": "ton/de-add13019.bin"
+  "ton": "ton/de-8965a6bd.bin",
+  "geste": "Daumen hoch: trifft zu. Daumen runter: trifft nicht zu. Oder nicken und Kopf schütteln."
  }
 ]
