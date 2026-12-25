@@ -94,3 +94,5 @@ dialog::backdrop{background:#000b}
 
 header button{font-size:15px;line-height:1.15;padding:0 8px}#wechsel{border:2px solid var(--linie)}
 .koerper.detail{flex:none;min-height:0;height:150px;margin-top:4px}.koerper .fest{fill:var(--linie);opacity:.45}
+#register{min-height:0;overflow-y:auto}
+@media(max-height:760px){#buch{grid-template-columns:minmax(0,1fr) 88px}#register button{min-height:44px;margin-right:4px}#register span,#register button[aria-current] span{writing-mode:horizontal-tb;font-size:13px;padding:0}}
