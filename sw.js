@@ -1,6 +1,6 @@
 // Legt alles beim ersten Öffnen ab, danach läuft die App ohne Netz.
 // Bei jeder Änderung an Inhalten oder Code die Versionsnummer erhöhen.
-const V = 'rd-uebersetzer-1';
+const V = 'rd-uebersetzer-2';
 const DATEIEN = ['./', 'index.html', 'gemeinsam.js', 'gemeinsam.css', 'manifest.json', 'icon-180.png', 'icon-512.png',
   'data/sprachen.json', 'data/bericht.json', 'data/hinweise.json',
   'fragen/', 'fragen/style.css', 'fragen/app.js', 'fragen/data/fragen.json',

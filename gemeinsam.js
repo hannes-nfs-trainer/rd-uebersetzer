@@ -25,10 +25,16 @@ const Einsatz = (() => {
     },
     // Aus dem Bericht oder der anderen Version direkt zu einer Stelle springen
     sprungziel() { const h = decodeURIComponent(location.hash.slice(1)); if (h) { history.replaceState(null, '', location.pathname); oeffne(h); } },
-    wechsle(stelle) {
+    // ohneFrage: Es war keine einzelne Frage offen, also nur zum passenden Bereich wechseln
+    wechsle(stelle, ohneFrage) {
       const ziel = andere[version], schl = { fragen: 'fragen', tafeln: 'tafel' };
       const thema = aufbau.flatMap(b => b.themen).find(x => x[schl[version]] === stelle);
-      gehe(ziel, thema?.[schl[ziel]]);
+      let dort = thema?.[schl[ziel]];
+      if (ohneFrage && dort) {
+        if (ziel === 'tafeln') dort = dort.split('.')[0];
+        else { stand.fragen = { ...stand.fragen, bereich: frage[dort].bereich }; sichern(); dort = null; }
+      }
+      gehe(ziel, dort);
     },
     themen, anzahl: () => themen().length, leiste, zeigeBericht, fragNeu,
   };

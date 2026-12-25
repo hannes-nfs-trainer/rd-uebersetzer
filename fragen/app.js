@@ -141,7 +141,7 @@ function ergebnis(f, wert) {
 $('#zurListe').onclick = liste;
 $('#zurUebersicht').onclick = $('#band').onclick = () => Einsatz.zeigeBericht();
 $('#neu').onclick = () => Einsatz.fragNeu();
-$('#wechsel').onclick = () => Einsatz.wechsle((offen || daten.bereiche.find(b => b.id === z.bereich).fragen[0]).id);
+$('#wechsel').onclick = () => Einsatz.wechsle((offen || daten.bereiche.find(b => b.id === z.bereich).fragen[0]).id, !offen);
 
 // Links und rechts sind aus Sicht des Patienten gemeint.
 function koerper(tippe) {

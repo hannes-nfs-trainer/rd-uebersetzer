@@ -95,7 +95,7 @@ const dialogZu = d => { if (d.open) d.close(); };
 function zeigeKarte() {
   const t = tafeln[nr], p = t.punkte.find(x => x.id === karte), e = eintrag(t, p.id), d = $('#karte');
   d.dataset.kapitel = t.kapitel;
-  d.innerHTML = `<div class="kopf"><button data-zu aria-label="Schließen">×</button>${hoeren(p.id)}</div>
+  d.innerHTML = `<div class="kopf"><button data-zu aria-label="Schließen">×</button><button data-bericht lang="de">Bericht <b>${Einsatz.anzahl()}</b></button>${hoeren(p.id)}</div>
     <div class="gross">${bild(p.id)}<p class="${(pt(p.id) || '').length > 150 ? 'lang' : ''}">${paar(p.id)}</p></div>
     <div class="antworten" dir="${sprache.dir}">${p.antworten.map(a => `<button data-antwort="${a}" class="${a}" aria-pressed="${e?.wert === a}">${paar(a)}</button>`).join('')}</div>${extras(t, p.id)}`;
   if (!d.open) d.showModal();
@@ -110,9 +110,9 @@ document.addEventListener('click', e => {
   else if (d.kap) { nr = tafeln.findIndex(x => x.kapitel === d.kap); zeichne(true); }
   else if ('zu' in d) dialogZu(b.closest('dialog'));
   else if (b.id === 'zurueck' || b.id === 'weiter') { nr += b.id === 'weiter' ? 1 : -1; zeichne(true); }
-  else if (b.id === 'zeigverlauf' || b.id === 'leiste') Einsatz.zeigeBericht();
+  else if (b.id === 'zeigverlauf' || 'bericht' in d || b.id === 'leiste') Einsatz.zeigeBericht();
   else if (b.id === 'neu') Einsatz.fragNeu();
-  else if (b.id === 'wechsel') Einsatz.wechsle(hier());
+  else if (b.id === 'wechsel') Einsatz.wechsle(hier(), t.typ === 'zeigen');
 });
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('path[data-wahl]')) { e.preventDefault(); const id = e.target.dataset.wahl; setze(tafeln[nr], id, true); zeichne(); $(`path[data-wahl="${id}"]`)?.focus(); }
